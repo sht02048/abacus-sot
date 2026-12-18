@@ -18,7 +18,7 @@ tags: [reports, cli]
 ## 강제 수단
 
 - 단위 테스트(예정): 인자 배열 → predicate 문자열(`query` 명령 출력과 비교).
-- fixture(예정): query-cases — OR/AND·인자 내 공백·접두어·구역 오류. 참고 `abacus-lab/C/t.dat`
+- fixture: [query-cases](../../rust/tests/fixtures/reports/query-cases/) — OR/AND·인자 내 공백·접두어·구역 오류. 변형 `query-cases-*` 15개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

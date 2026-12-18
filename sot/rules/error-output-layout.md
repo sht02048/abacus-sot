@@ -18,8 +18,13 @@ tags: [journal, cli]
 
 ## 강제 수단
 
-- fixture(예정): error-contexts — 불균형·posting·주기·include·pedantic 오류 stderr 5개. 참고 `abacus-lab/B/t02_multi_err.dat`, `t10_assert.dat`, `t12c_period_assert.dat`, `t15_include_main.dat`, `t40_strict_tags.dat`
-- fixture(예정): init-vs-cli-error — 같은 잘못된 값을 환경 변수와 명령줄로 줌. 참고 `abacus-lab/D/`
+- fixture: [error-contexts](../../rust/tests/fixtures/journal/error-contexts/) — posting 오류 caret
+- fixture: [error-contexts-assertion](../../rust/tests/fixtures/journal/error-contexts-assertion/) — assertion 실패 caret
+- fixture: [error-contexts-periodic](../../rust/tests/fixtures/journal/error-contexts-periodic/) — 주기 거래 posting 인용(들여쓰기 유지)
+- fixture: [error-contexts-periodic-unbalanced](../../rust/tests/fixtures/journal/error-contexts-periodic-unbalanced/) — 주기 거래 불균형 맥락 순서
+- fixture: [error-contexts-include](../../rust/tests/fixtures/journal/error-contexts-include/) — include 체인·없는 include
+- fixture: [error-contexts-pedantic](../../rust/tests/fixtures/journal/error-contexts-pedantic/) — `--pedantic` 의 빈 caret 줄
+- fixture: [init-vs-cli-error](../../rust/tests/fixtures/cli/init-vs-cli-error/) — 같은 잘못된 값을 환경 변수와 명령줄로 줌
 - Rust 오류 문자열 상수는 한 모듈에 모은다(예정).
 
 ## 근거

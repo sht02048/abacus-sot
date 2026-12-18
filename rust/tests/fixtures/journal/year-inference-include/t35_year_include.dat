@@ -1,0 +1,5 @@
+year 2020
+include inc_year.dat
+01/01 after include
+  A  1
+  B

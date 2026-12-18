@@ -1,0 +1,5 @@
+24-Jan-01 Opening Balance       Assets:Bank:Checking      $1,000.00    $1,000.00
+                                Equit:Opening Balances   $-1,000.00            0
+24-Jan-05 Grocery Store With .. Expense:Food:Groceries       $45.67       $45.67
+                                Expenses:Food:Snacks          $4.33       $50.00
+                                Assets:Bank:Checking        $-50.00            0

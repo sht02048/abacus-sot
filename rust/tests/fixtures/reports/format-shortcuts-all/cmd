@@ -1,0 +1,1 @@
+--now 2024-12-31 -f t.dat reg -F '%d|%D|%S|%B|%b|%E|%e|%X|%Y|%C|%P|%a|%A|%t|%T|%N|%%\n' Coffee

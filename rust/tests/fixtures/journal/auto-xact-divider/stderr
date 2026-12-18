@@ -1,0 +1,4 @@
+While parsing file "/tmp/abacus-fx/t11b_divider.dat", line 1:
+While parsing automated transaction:
+> =========
+Error: Lines beginning with '=' are automated transactions, not dividers; for a comment or divider line, use ';' instead

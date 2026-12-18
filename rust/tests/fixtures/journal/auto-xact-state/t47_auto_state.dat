@@ -1,0 +1,8 @@
+= /Food/
+  (Track:$account)  1
+  [Budget]  -1
+  [Assets:Budget]  1
+
+2024/01/01 * X
+  Food  $10
+  Cash

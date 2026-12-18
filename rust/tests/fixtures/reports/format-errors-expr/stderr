@@ -1,0 +1,8 @@
+While calculating format expression:
+  bogus_fn
+While evaluating value expression:
+  bogus_fn
+  ^^^^^^^^
+While handling posting from "/tmp/abacus-fx/t.dat", line 6:
+>     Expenses:Food:Groceries          $45.67
+Error: Unknown identifier 'bogus_fn'

@@ -1,0 +1,2 @@
+While parsing file "/tmp/abacus-fx/t03_two_null.dat", line 4:
+Error: Only one posting with null amount allowed per transaction

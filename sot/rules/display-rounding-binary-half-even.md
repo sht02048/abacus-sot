@@ -15,8 +15,9 @@ tags: [numbers]
 
 ## 강제 수단
 
-- fixture(예정): rounding-ties — 소수 셋째 자리 tie 값들을 `eval` 로 찍은 표. 참고 `abacus-lab/A/empty.dat`
-- fixture(예정): rounding-cost-display — `bal -B` 의 cost 표시 반올림. 참고 `abacus-lab/A/round.dat`
+- fixture: [rounding-ties](../../rust/tests/fixtures/numbers/rounding-ties/) — tie 값들을 `eval` 로 찍은 표
+- fixture: [rounding-cost-display](../../rust/tests/fixtures/numbers/rounding-cost-display/) — `bal -B` 의 cost 표시 반올림
+- fixture: [rounding-cost-register](../../rust/tests/fixtures/numbers/rounding-cost-register/) — `reg -B` 의 cost 표시 반올림
 - 단위 테스트(예정): Rust 표시 반올림 함수를 rounding-ties fixture 값과 비교.
 
 ## 근거

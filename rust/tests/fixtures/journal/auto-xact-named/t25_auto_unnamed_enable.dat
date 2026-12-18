@@ -1,0 +1,7 @@
+= NamedAuto :: /Food/
+  (Track)  1
+= NamedAuto disable
+2024/01/01 X
+  Food  1
+  B
+= Missing enable

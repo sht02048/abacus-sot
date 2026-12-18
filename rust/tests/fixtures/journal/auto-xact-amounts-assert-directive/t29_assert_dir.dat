@@ -1,0 +1,8 @@
+2024/01/01 X
+  A  10
+  B
+  assert amount > 0
+  check account =~ /Z/
+assert account("A").total == 10
+check 1 == 2
+assert 1 == 2

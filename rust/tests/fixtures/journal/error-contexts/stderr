@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t22_unexpected_char.dat", line 2:
+While parsing posting:
+  A  1 + 2
+     ^^^^^
+Error: Unexpected char '+' (Note: inline math requires parentheses)

@@ -16,7 +16,7 @@ tags: [cli]
 
 ## 강제 수단
 
-- fixture(예정): option-lookup — `--a`, `--f FILE`, `--S amount`, `--ba`. 참고 `abacus-lab/D/t.dat`
+- fixture: [option-lookup](../../rust/tests/fixtures/cli/option-lookup/) — `--a`, `--f FILE`, `--S amount`, `--ba`(+ `--v`)
 
 ## 근거
 

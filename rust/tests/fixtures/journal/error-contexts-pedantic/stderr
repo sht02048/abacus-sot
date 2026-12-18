@@ -1,0 +1,10 @@
+While parsing file "/tmp/abacus-fx/t40_strict_tags.dat", line 6:
+While parsing posting:
+  A  1
+
+Error: Unknown account 'A'
+While parsing file "/tmp/abacus-fx/t40_strict_tags.dat", line 9:
+While parsing posting:
+  A  1
+
+Error: Unknown account 'A'

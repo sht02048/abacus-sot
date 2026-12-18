@@ -1,0 +1,10 @@
+While parsing file "/tmp/abacus-fx/bad1.dat", line 3:
+While balancing transaction from "/tmp/abacus-fx/bad1.dat", lines 1-3:
+> 2026/01/01 A
+>     Assets:Cash   10 USD
+>     Equity:Open   5 USD
+Unbalanced remainder is:
+              15 USD
+Amount to balance against:
+              15 USD
+Error: Transaction does not balance

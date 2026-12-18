@@ -1,0 +1,22 @@
+P 2024-06-01 AAPL $130.00
+
+2024-01-15 buy
+    Assets:Broker    10 AAPL @ $105.00
+    Assets:Cash
+
+2024-02-15 buy2
+    Assets:Broker    5 AAPL {$110.00} [2024-02-10] (lotB) @ $110.00
+    Assets:Cash
+
+2024-03-01 buy3
+    Assets:Broker    3 AAPL @@ $350.00
+    Assets:Cash
+
+2024-04-01 sell
+    Assets:Broker    -4 AAPL {$105.00} @ $120.00
+    Assets:Cash      $480.00
+    Income:Gain
+
+2024-05-01 fixed
+    Assets:Broker    2 AAPL {=$100.00}
+    Assets:Cash

@@ -1,0 +1,2570 @@
+While parsing file "/tmp/abacus-fx/bad257.dat", line 3:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1-3:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 7:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 5-7:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 11:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 9-11:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 15:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 13-15:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 19:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 17-19:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 23:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 21-23:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 27:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 25-27:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 31:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 29-31:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 35:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 33-35:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 39:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 37-39:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 43:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 41-43:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 47:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 45-47:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 51:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 49-51:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 55:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 53-55:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 59:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 57-59:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 63:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 61-63:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 67:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 65-67:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 71:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 69-71:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 75:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 73-75:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 79:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 77-79:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 83:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 81-83:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 87:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 85-87:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 91:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 89-91:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 95:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 93-95:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 99:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 97-99:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 103:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 101-103:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 107:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 105-107:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 111:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 109-111:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 115:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 113-115:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 119:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 117-119:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 123:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 121-123:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 127:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 125-127:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 131:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 129-131:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 135:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 133-135:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 139:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 137-139:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 143:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 141-143:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 147:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 145-147:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 151:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 149-151:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 155:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 153-155:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 159:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 157-159:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 163:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 161-163:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 167:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 165-167:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 171:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 169-171:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 175:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 173-175:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 179:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 177-179:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 183:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 181-183:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 187:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 185-187:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 191:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 189-191:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 195:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 193-195:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 199:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 197-199:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 203:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 201-203:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 207:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 205-207:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 211:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 209-211:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 215:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 213-215:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 219:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 217-219:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 223:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 221-223:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 227:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 225-227:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 231:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 229-231:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 235:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 233-235:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 239:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 237-239:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 243:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 241-243:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 247:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 245-247:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 251:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 249-251:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 255:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 253-255:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 259:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 257-259:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 263:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 261-263:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 267:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 265-267:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 271:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 269-271:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 275:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 273-275:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 279:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 277-279:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 283:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 281-283:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 287:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 285-287:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 291:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 289-291:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 295:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 293-295:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 299:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 297-299:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 303:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 301-303:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 307:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 305-307:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 311:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 309-311:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 315:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 313-315:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 319:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 317-319:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 323:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 321-323:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 327:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 325-327:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 331:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 329-331:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 335:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 333-335:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 339:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 337-339:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 343:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 341-343:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 347:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 345-347:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 351:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 349-351:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 355:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 353-355:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 359:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 357-359:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 363:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 361-363:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 367:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 365-367:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 371:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 369-371:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 375:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 373-375:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 379:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 377-379:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 383:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 381-383:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 387:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 385-387:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 391:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 389-391:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 395:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 393-395:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 399:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 397-399:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 403:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 401-403:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 407:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 405-407:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 411:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 409-411:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 415:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 413-415:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 419:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 417-419:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 423:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 421-423:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 427:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 425-427:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 431:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 429-431:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 435:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 433-435:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 439:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 437-439:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 443:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 441-443:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 447:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 445-447:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 451:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 449-451:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 455:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 453-455:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 459:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 457-459:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 463:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 461-463:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 467:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 465-467:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 471:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 469-471:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 475:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 473-475:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 479:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 477-479:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 483:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 481-483:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 487:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 485-487:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 491:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 489-491:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 495:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 493-495:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 499:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 497-499:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 503:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 501-503:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 507:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 505-507:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 511:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 509-511:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 515:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 513-515:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 519:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 517-519:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 523:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 521-523:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 527:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 525-527:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 531:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 529-531:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 535:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 533-535:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 539:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 537-539:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 543:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 541-543:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 547:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 545-547:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 551:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 549-551:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 555:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 553-555:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 559:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 557-559:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 563:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 561-563:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 567:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 565-567:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 571:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 569-571:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 575:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 573-575:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 579:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 577-579:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 583:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 581-583:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 587:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 585-587:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 591:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 589-591:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 595:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 593-595:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 599:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 597-599:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 603:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 601-603:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 607:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 605-607:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 611:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 609-611:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 615:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 613-615:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 619:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 617-619:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 623:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 621-623:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 627:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 625-627:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 631:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 629-631:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 635:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 633-635:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 639:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 637-639:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 643:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 641-643:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 647:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 645-647:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 651:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 649-651:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 655:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 653-655:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 659:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 657-659:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 663:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 661-663:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 667:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 665-667:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 671:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 669-671:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 675:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 673-675:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 679:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 677-679:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 683:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 681-683:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 687:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 685-687:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 691:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 689-691:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 695:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 693-695:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 699:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 697-699:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 703:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 701-703:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 707:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 705-707:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 711:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 709-711:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 715:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 713-715:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 719:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 717-719:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 723:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 721-723:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 727:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 725-727:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 731:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 729-731:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 735:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 733-735:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 739:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 737-739:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 743:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 741-743:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 747:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 745-747:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 751:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 749-751:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 755:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 753-755:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 759:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 757-759:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 763:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 761-763:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 767:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 765-767:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 771:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 769-771:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 775:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 773-775:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 779:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 777-779:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 783:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 781-783:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 787:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 785-787:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 791:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 789-791:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 795:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 793-795:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 799:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 797-799:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 803:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 801-803:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 807:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 805-807:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 811:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 809-811:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 815:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 813-815:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 819:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 817-819:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 823:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 821-823:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 827:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 825-827:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 831:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 829-831:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 835:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 833-835:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 839:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 837-839:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 843:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 841-843:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 847:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 845-847:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 851:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 849-851:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 855:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 853-855:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 859:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 857-859:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 863:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 861-863:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 867:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 865-867:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 871:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 869-871:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 875:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 873-875:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 879:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 877-879:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 883:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 881-883:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 887:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 885-887:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 891:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 889-891:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 895:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 893-895:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 899:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 897-899:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 903:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 901-903:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 907:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 905-907:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 911:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 909-911:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 915:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 913-915:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 919:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 917-919:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 923:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 921-923:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 927:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 925-927:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 931:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 929-931:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 935:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 933-935:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 939:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 937-939:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 943:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 941-943:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 947:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 945-947:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 951:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 949-951:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 955:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 953-955:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 959:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 957-959:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 963:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 961-963:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 967:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 965-967:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 971:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 969-971:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 975:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 973-975:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 979:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 977-979:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 983:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 981-983:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 987:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 985-987:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 991:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 989-991:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 995:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 993-995:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 999:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 997-999:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1003:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1001-1003:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1007:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1005-1007:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1011:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1009-1011:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1015:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1013-1015:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1019:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1017-1019:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1023:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1021-1023:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance
+While parsing file "/tmp/abacus-fx/bad257.dat", line 1027:
+While balancing transaction from "/tmp/abacus-fx/bad257.dat", lines 1025-1027:
+> 2026/01/01 X
+>     A   1 USD
+>     B   1 USD
+Unbalanced remainder is:
+               2 USD
+Amount to balance against:
+               2 USD
+Error: Transaction does not balance

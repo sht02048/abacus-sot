@@ -1,0 +1,12 @@
+24-Jan-15 buy                   Assets:Broker               10 AAPL      10 AAPL
+                                Assets:Cash                $-1050.0     $-1050.0
+                                                                         10 AAPL
+24-Feb-15 buy2                  Assets:Broker                5 AAPL     $-1050.0
+                                                                         15 AAPL
+                                Assets:Cash                 $-560.0     $-1610.0
+                                                                         15 AAPL
+24-Feb-20 euro                  Assets:Euro                 100 EUR     $-1610.0
+                                                                         15 AAPL
+                                                                         100 EUR
+                                Equity                     -100 EUR     $-1610.0
+                                                                         15 AAPL

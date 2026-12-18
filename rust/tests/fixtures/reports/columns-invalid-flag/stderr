@@ -1,0 +1,8 @@
+While evaluating value expression:
+  ansify_if(justify(scrub(display_amount), int(amount_width), ((((((3 + int(meta_width)) + int(date_width)) + int(payee_width)) + int(account_width)) + int(amount_width)) + int(prepend_width)), true, color), (should_bold ? (bold : null)))
+While calling function 'int ':
+While calling function 'justify ($45.67, <#EXPR int(amount_width)>, <#EXPR (((((({3} + int(meta_width)) + int(date_width)) + int(payee_width)) + int(account_width)) + int(amount_width)) + int(prepend_width))>, 1, 0)':
+While calling function 'ansify_if (<#EXPR justify(scrub(display_amount), int(amount_width), (((((({3} + int(meta_width)) + int(date_width)) + int(payee_width)) + int(account_width)) + int(amount_width)) + int(prepend_width)), true, color)>, )':
+While handling posting from "/tmp/abacus-fx/t.dat", line 6:
+>     Expenses:Food:Groceries          $45.67
+Error: bad lexical cast: source type value could not be interpreted as target

@@ -1,0 +1,7 @@
+account Food
+  assert amount < 5
+  check amount < 3
+
+2024/01/01 X
+  Food  $4
+  Cash

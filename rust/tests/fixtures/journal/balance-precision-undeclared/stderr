@@ -1,0 +1,10 @@
+While parsing file "/tmp/abacus-fx/t31b_prec_nodecl.dat", line 6:
+While balancing transaction from "/tmp/abacus-fx/t31b_prec_nodecl.dat", lines 4-6:
+> 2024/01/02 Y
+>   A  10.001 EUR
+>   B  -10 EUR
+Unbalanced remainder is:
+           0.001 EUR
+Amount to balance against:
+          10.001 EUR
+Error: Transaction does not balance

@@ -1,0 +1,6 @@
+= /Food/
+  assert amount < 5
+
+2024/01/01 X
+  Food  $10
+  Cash

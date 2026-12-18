@@ -16,8 +16,8 @@ tags: [journal, cli]
 
 ## 강제 수단
 
-- fixture(예정): exit-error-count — 오류 1·2·3·256·257 개 장부의 종료 코드. 참고 `abacus-lab/D/bad.dat`, `bad4.dat`, `bad256.dat`, `bad257.dat`
-- fixture(예정): exit-report-error — 리포트 단계 오류(잘못된 `-p`)는 1. 참고 `abacus-lab/B/t44_period_cmd.dat`
+- fixture: [exit-error-count](../../rust/tests/fixtures/cli/exit-error-count/) — 오류 1·2·3·256·257 개 장부의 종료 코드
+- fixture: [exit-report-error](../../rust/tests/fixtures/journal/exit-report-error/) — 잘못된 `-p` 는 1
 
 ## 근거
 

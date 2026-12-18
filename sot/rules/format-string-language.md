@@ -17,9 +17,9 @@ format 지시자는 `%[-][min][.max]` 뒤에 `(expr)`, `{expr}`, 한 글자 단�
 
 ## 강제 수단
 
-- fixture(예정): format-shortcuts — 단축 글자 각각.
-- fixture(예정): format-split — `%/` 2분할·3분할.
-- fixture(예정): format-errors — 형식 오류 stderr 4개. 참고 `abacus-lab/C/t.dat`
+- fixture: [format-shortcuts](../../rust/tests/fixtures/reports/format-shortcuts/) — 단축 글자 각각. 변형 `format-shortcuts-all`, `format-braces-error`, `format-braces-amount`. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
+- fixture: [format-split](../../rust/tests/fixtures/reports/format-split/) — `%/` 2분할·3분할. 변형 `format-split-*` 2개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
+- fixture: [format-errors](../../rust/tests/fixtures/reports/format-errors/) — 형식 오류 stderr 4개. 변형 `format-errors-*` 3개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

@@ -1,0 +1,16 @@
+24-Jan-01 Opening Balance       Assets:Bank               $1,000.00    $1,000.00
+                                Equit:Opening Balances   $-1,000.00            0
+24-Jan-05 Grocery Store With .. Assets:Bank                 $-50.00      $-50.00
+                                Expenses:Food                $50.00            0
+24-Jan-10 Coffee Shop           Expenses:Food                 $3.50        $3.50
+                                Liabilities:CreditCard       $-3.50            0
+24-Feb-01 Employer              Assets:Bank               $2,500.00    $2,500.00
+                                Income:Salary            $-2,500.00            0
+24-Feb-03 Broker                Assets:Bank              $-1,500.00   $-1,500.00
+                                Assets:Brokerage            10 AAPL   $-1,500.00
+                                                                         10 AAPL
+24-Feb-15 한글 상점             Expenses:Food               ₩12,000   $-1,500.00
+                                                                         10 AAPL
+                                                                         ₩12,000
+                                Assets:Cash                ₩-12,000   $-1,500.00
+                                                                         10 AAPL

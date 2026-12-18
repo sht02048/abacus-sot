@@ -17,8 +17,8 @@ tags: [reports, cli]
 
 ## 강제 수단
 
-- fixture(예정): register-widths — columns 40/80/132, 폭 옵션 하나, `-M`. 참고 `abacus-lab/C/t.dat`
-- fixture(예정): columns-invalid — `COLUMNS=0` 의 stderr 와 exit 1.
+- fixture: [register-widths](../../rust/tests/fixtures/reports/register-widths/) — columns 40/80/132, 폭 옵션 하나, `-M`. 변형 `register-widths-*` 8개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
+- fixture: [columns-invalid](../../rust/tests/fixtures/reports/columns-invalid/) — `COLUMNS=0` 의 stderr 와 exit 1. 변형 `columns-invalid-*` 3개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

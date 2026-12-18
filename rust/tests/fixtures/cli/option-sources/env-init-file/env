@@ -1,0 +1,4 @@
+TZ=UTC
+LANG=C
+HOME=/tmp/abacus-fx/home
+ABACUS_INIT_FILE=/tmp/abacus-fx/other.rc

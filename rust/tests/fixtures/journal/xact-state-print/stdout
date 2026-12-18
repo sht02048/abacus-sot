@@ -1,0 +1,19 @@
+2024/01/01 * cleared
+    A                                              1
+    B
+
+2024/01/02 ! pending
+    A                                              2
+    B
+
+2024/01/03 uncl
+    * A                                            4
+    B
+
+2024/01/04 * (C1) codefirst
+    A                                              8
+    B
+
+2024/01/05 * (C2) statefirst
+    A                                             16
+    B

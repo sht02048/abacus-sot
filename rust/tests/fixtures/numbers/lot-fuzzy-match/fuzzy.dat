@@ -1,0 +1,13 @@
+2024-03-01 buy3
+    Assets:Broker    3 AAPL @@ $350.00
+    Assets:Cash
+2024-03-02 sell
+    Assets:Broker    -3 AAPL {$116.67} [2024-03-01] @ $120.00
+    Assets:Cash    $360.00
+    Income:Gain
+2024-03-03 buy4
+    Assets:Broker    2 MSFT {$10.00} @ $10.00
+    Assets:Cash
+2024-03-03 buy5
+    Assets:Broker    2 MSFT {$10.001} @ $10.00
+    Assets:Cash

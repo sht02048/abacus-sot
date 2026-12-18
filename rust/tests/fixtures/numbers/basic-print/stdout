@@ -1,0 +1,11 @@
+2024/01/15 buy
+    Assets:Broker                            10 AAPL @ $105.0
+    Assets:Cash
+
+2024/02/15 buy2
+    Assets:Broker                             5 AAPL @@ $560.0
+    Assets:Cash
+
+2024/02/20 euro
+    Assets:Euro                              100 EUR
+    Equity

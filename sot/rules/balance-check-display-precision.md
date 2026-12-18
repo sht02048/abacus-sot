@@ -15,7 +15,9 @@ tags: [journal, numbers]
 
 ## 강제 수단
 
-- fixture(예정): balance-precision — format 선언 유무 × 초과 자리 3개. 참고 `abacus-lab/B/t31_precision.dat`, `t31b_prec_nodecl.dat`
+- fixture: [balance-precision](../../rust/tests/fixtures/journal/balance-precision/) — format 선언 2자리에서 셋째 자리 차이 통과
+- fixture: [balance-precision-undeclared](../../rust/tests/fixtures/journal/balance-precision-undeclared/) — 선언 없으면 셋째 자리 차이 불균형
+- fixture: [balance-precision-visible-diff](../../rust/tests/fixtures/journal/balance-precision-visible-diff/) — 선언 자릿수 안의 차이는 불균형
 
 ## 근거
 

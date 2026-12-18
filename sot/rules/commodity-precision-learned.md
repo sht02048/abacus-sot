@@ -16,9 +16,10 @@ commodity 의 표시 자릿수는 posting 금액을 파싱할 때마다 최댓�
 
 ## 강제 수단
 
-- fixture(예정): precision-backpropagation — 뒤 거래가 앞 출력 자릿수를 바꿈. 참고 `abacus-lab/A/style.dat`
-- fixture(예정): precision-from-price — `P` 만으로 정해지는 자릿수. 참고 `abacus-lab/A/price.dat`
-- fixture(예정): precision-format-fixed — format 고정과 `--decimal-places`. 참고 `abacus-lab/A/fmt.dat`
+- fixture: [precision-backpropagation](../../rust/tests/fixtures/numbers/precision-backpropagation/) — 뒤 거래가 앞 register 자릿수를 바꿈
+- fixture: [precision-from-price](../../rust/tests/fixtures/numbers/precision-from-price/) — `P` 만으로 정해지는 자릿수
+- fixture: [precision-format-fixed](../../rust/tests/fixtures/numbers/precision-format-fixed/) — format 고정과 `--decimal-places`
+- fixture: [precision-default-directive](../../rust/tests/fixtures/numbers/precision-default-directive/) — `D` 지시어
 
 ## 근거
 

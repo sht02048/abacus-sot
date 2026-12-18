@@ -1,0 +1,8 @@
+bal
+reg Food
+# comment
+frob
+--frob bal
+bal --flat Food
+quitx
+bal

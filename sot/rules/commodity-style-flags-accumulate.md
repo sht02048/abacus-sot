@@ -14,8 +14,8 @@ tags: [numbers]
 
 ## 강제 수단
 
-- fixture(예정): style-mixed-prefix-suffix — 접두·접미 혼용 commodity 의 bal. 참고 `abacus-lab/A/style.dat`
-- fixture(예정): style-price-only-commodity — 가격 전용 commodity 의 `-X`. 참고 `abacus-lab/A/price.dat`
+- fixture: [style-mixed-prefix-suffix](../../rust/tests/fixtures/numbers/style-mixed-prefix-suffix/) — 접두·접미 혼용 commodity 의 bal
+- fixture: [style-price-only-commodity](../../rust/tests/fixtures/numbers/style-price-only-commodity/) — 가격 전용 commodity 의 `-X`
 
 ## 근거
 

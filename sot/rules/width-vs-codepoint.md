@@ -15,7 +15,7 @@ register·balance 의 justify 와 truncate 는 화면 폭(한글·CJK 2칸, ANSI
 
 ## 강제 수단
 
-- fixture(예정): hangul-widths — 한글 payee/계정 register 80·40열, 한글 계정 print. 참고 `abacus-lab/C/t.dat`, `abacus-lab/C/k.dat`
+- fixture: [hangul-widths](../../rust/tests/fixtures/reports/hangul-widths/) — 한글 payee/계정 register 80·40열, 한글 계정 print. 변형 `hangul-widths-*` 4개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 - 단위 테스트(예정): wcwidth 표(0폭 결합 문자, 전각 2칸).
 
 ## 근거

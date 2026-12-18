@@ -1,0 +1,12 @@
+2024/01/01 * Opening Balance
+    Assets:Bank:Checking                   $1,000.00
+    Equity:Opening Balances
+
+2024/02/01 * Employer
+    ; :salary:
+    Assets:Bank:Checking                   $2,500.00
+    Income:Salary
+
+2024/02/03 Broker
+    Assets:Brokerage                         10 AAPL @ $150.00
+    Assets:Bank:Checking

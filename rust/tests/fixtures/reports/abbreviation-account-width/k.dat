@@ -1,0 +1,15 @@
+2024/03/01 테스트
+    자산:은행:보통예금                  1,000 KRW
+    수익:급여
+
+2024/03/02 Zero test
+    Assets:A                              $10.00
+    Assets:B                             $-10.00
+
+2024/03/03 Zero back
+    Assets:A                             $-10.00
+    Assets:B                              $10.00
+
+2024/03/04 Long
+    Expenses:Very Long Account Name Segment:Another Long Segment:Leaf   $1.00
+    Assets:A

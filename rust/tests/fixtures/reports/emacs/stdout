@@ -1,0 +1,7 @@
+(("/tmp/abacus-fx/t.dat" 5 (26007 18048 0) "101" "Grocery Store With A Very Long Payee Name Indeed"
+  (6 "Expenses:Food:Groceries" "$45.67" nil)
+  (7 "Expenses:Food:Snacks" "$4.33" nil))
+ ("/tmp/abacus-fx/t.dat" 10 (26013 56832 0) nil "Coffee Shop"
+  (12 "Expenses:Food:Coffee" "$3.50" pending))
+ ("/tmp/abacus-fx/t.dat" 24 (26061 21504 0) nil "한글 상점"
+  (25 "Expenses:Food:Groceries" "₩12,000" t)))

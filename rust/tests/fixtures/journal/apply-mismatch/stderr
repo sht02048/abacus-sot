@@ -1,0 +1,2 @@
+While parsing file "/tmp/abacus-fx/t13b_apply_mismatch.dat", line 3:
+Error: 'end apply account' directive does not match 'apply tag' directive

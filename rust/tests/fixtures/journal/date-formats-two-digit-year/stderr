@@ -1,0 +1,4 @@
+While parsing file "/tmp/abacus-fx/t05b_2digit.dat", line 1:
+While parsing transaction:
+> 24/01/15 two digit
+Error: Year is out of valid range: 1400..9999

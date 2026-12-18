@@ -16,7 +16,10 @@ tags: [journal]
 
 ## 강제 수단
 
-- fixture(예정): auto-xact-amounts — 배수·고정·`$account`·assertion 메시지 4개. 참고 `abacus-lab/B/t11c_auto_mult.dat`, `t47_auto_state.dat`, `t48_auto_assert.dat`, `t29_assert_dir.dat`
+- fixture: [auto-xact-amounts](../../rust/tests/fixtures/journal/auto-xact-amounts/) — 배수 금액과 고정 금액
+- fixture: [auto-xact-amounts-account](../../rust/tests/fixtures/journal/auto-xact-amounts-account/) — `$account` 치환
+- fixture: [auto-xact-amounts-assert](../../rust/tests/fixtures/journal/auto-xact-amounts-assert/) — 자동 거래 assert 메시지(정규화한 식)
+- fixture: [auto-xact-amounts-assert-directive](../../rust/tests/fixtures/journal/auto-xact-amounts-assert-directive/) — 거래 안 assert·assert/check 지시어 메시지(원문 식)
 
 ## 근거
 

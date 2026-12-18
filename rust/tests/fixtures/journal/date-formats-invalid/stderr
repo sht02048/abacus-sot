@@ -1,0 +1,12 @@
+While parsing file "/tmp/abacus-fx/t05c_bad.dat", line 1:
+While parsing transaction:
+> 2024/02/30 bad
+Error: Day of month is not valid for year
+While parsing file "/tmp/abacus-fx/t05c_bad.dat", line 4:
+While parsing transaction:
+> 2024/13/01 bad2
+Error: Invalid date: 2024/13/01
+While parsing file "/tmp/abacus-fx/t05c_bad.dat", line 10:
+While parsing transaction:
+> 2023/02/29 nonleap
+Error: Day of month is not valid for year

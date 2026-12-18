@@ -17,9 +17,12 @@ lot 은 (가격, 날짜, 태그, fixated) 가 모두 같아야 같은 lot 이고
 
 ## 강제 수단
 
-- fixture(예정): lot-options — 옵션별 lot 분리·합침 bal 4개. 참고 `abacus-lab/A/lots.dat`
-- fixture(예정): lot-per-unit-digits — `@@` 나눗셈 자릿수.
-- fixture(예정): lot-fuzzy-match — 계산 lot 과 사용자 lot 매칭. 참고 `abacus-lab/A/fuzzy.dat`
+- fixture: [lot-options](../../rust/tests/fixtures/numbers/lot-options/) — `--lots`
+- fixture: [lot-options-prices](../../rust/tests/fixtures/numbers/lot-options-prices/) — `--lot-prices`
+- fixture: [lot-options-dates](../../rust/tests/fixtures/numbers/lot-options-dates/) — `--lot-dates`
+- fixture: [lot-options-actual](../../rust/tests/fixtures/numbers/lot-options-actual/) — `--lots-actual`
+- fixture: [lot-per-unit-digits](../../rust/tests/fixtures/numbers/lot-per-unit-digits/) — `@@` 나눗셈 자릿수(가격 commodity 자릿수 0)
+- fixture: [lot-fuzzy-match](../../rust/tests/fixtures/numbers/lot-fuzzy-match/) — 계산 lot 과 사용자 lot 매칭
 
 ## 근거
 

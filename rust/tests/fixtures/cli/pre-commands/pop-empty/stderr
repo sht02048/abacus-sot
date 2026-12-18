@@ -1,0 +1,1 @@
+Error: Assertion failed in "/opt/abacus/src/global.h", line 129:void abacus::global_scope_t::pop_report(): !report_stack.empty()

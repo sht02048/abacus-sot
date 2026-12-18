@@ -14,7 +14,7 @@ tags: [cli]
 
 ## 강제 수단
 
-- fixture(예정): pre-command-inputs — `eval` 을 -f 없이·깨진 장부로·깨진 init 으로 3개. 참고 `abacus-lab/D/bad4.dat`
+- fixture: [pre-command-inputs](../../rust/tests/fixtures/cli/pre-command-inputs/) — `eval` 을 -f 없이·깨진 장부로·깨진 init 으로 3개
 
 ## 근거
 

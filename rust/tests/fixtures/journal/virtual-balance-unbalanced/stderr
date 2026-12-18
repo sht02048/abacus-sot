@@ -1,0 +1,11 @@
+While parsing file "/tmp/abacus-fx/t04_virtual.dat", line 11:
+While balancing transaction from "/tmp/abacus-fx/t04_virtual.dat", lines 8-11:
+> 2024/01/02 V2
+>   A  10
+>   B  -10
+>   [D]  3
+Unbalanced remainder is:
+                   3
+Amount to balance against:
+                  13
+Error: Transaction does not balance

@@ -1,0 +1,1 @@
+-i other.rc -f t.dat reg Food

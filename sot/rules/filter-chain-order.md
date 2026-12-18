@@ -15,8 +15,8 @@ tags: [reports]
 
 ## 강제 수단
 
-- fixture(예정): limit-show-only — 같은 질의를 limit·show·only 로 비교 3개. 참고 `abacus-lab/C/t.dat`
-- fixture(예정): quick-reports — 목록형 명령에 `--depth`/`-S` 를 줘 무시되는지.
+- fixture: [limit-show-only](../../rust/tests/fixtures/reports/limit-show-only/) — 같은 질의를 limit·show·only 로 비교 3개. 변형 `limit-show-only-*` 8개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
+- fixture: [quick-reports](../../rust/tests/fixtures/reports/quick-reports/) — 목록형 명령에 `--depth`/`-S` 를 줘 무시되는지. 변형 `quick-reports-*` 2개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

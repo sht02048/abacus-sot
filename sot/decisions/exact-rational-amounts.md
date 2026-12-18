@@ -16,8 +16,8 @@ tags: [numbers]
 ## 강제 수단
 
 - scripts/check.sh (no-c-linkage) — rust/ 에 C 연결 crate 가 들어오지 않게 막는다.
-- fixture(예정): big-amounts — 30자리 정수·20자리 소수가 그대로 나오는지. 참고 `abacus-lab/A/big.dat`
-- fixture(예정): eval-division — 기호 없는 수와 `$` 금액의 나눗셈 자릿수. 참고 `abacus-lab/A/empty.dat`
+- fixture: [big-amounts](../../rust/tests/fixtures/numbers/big-amounts/) — 30자리 정수·20자리 소수
+- fixture: [eval-division](../../rust/tests/fixtures/numbers/eval-division/) — 기호 없는 수와 `$` 금액의 나눗셈 자릿수
 
 ## 근거
 

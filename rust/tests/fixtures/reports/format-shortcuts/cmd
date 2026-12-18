@@ -1,0 +1,1 @@
+--now 2024-12-31 -f t.dat reg -F '%D|%P|%-10A|%10t|%T\n' Food

@@ -1,0 +1,4 @@
+While parsing value expression:
+  {payee}][%8{amount}]\t\\\n
+       ^
+Error: No quantity specified for amount

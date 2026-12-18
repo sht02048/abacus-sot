@@ -1,0 +1,13 @@
+; c1
+# c2
+% c3
+* c4
+| c5
+comment
+anything 2024/01/01
+end comment
+@account Foo
+!account Bar
+2024/01/01 X
+  Foo  1
+  Bar

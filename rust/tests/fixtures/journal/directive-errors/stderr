@@ -1,0 +1,4 @@
+While parsing file "/tmp/abacus-fx/t01_unknown_dir.dat", line 1:
+Error: Directive 'foo' requires an argument
+While parsing file "/tmp/abacus-fx/t01_unknown_dir.dat", line 5:
+Error: Unrecognized source line 'foo bar'

@@ -1,0 +1,2 @@
+Warning: "/tmp/abacus-fx/t49_account_assert.dat", line 5: Transaction check failed: (amount < {3})
+  (check expression at "/tmp/abacus-fx/t49_account_assert.dat", line 1)

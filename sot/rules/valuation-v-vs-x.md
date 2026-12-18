@@ -16,9 +16,12 @@ tags: [numbers, reports]
 
 ## 강제 수단
 
-- fixture(예정): value-primary — `-V` 미변환과 한 단계 정지. 참고 `abacus-lab/A/val.dat`
-- fixture(예정): exchange-multihop — 여러 단계 `-X`. 참고 `abacus-lab/A/price.dat`
-- fixture(예정): exchange-no-path — 경로 없는 `-X`. 참고 `abacus-lab/A/val.dat`
+- fixture: [value-primary](../../rust/tests/fixtures/numbers/value-primary/) — `-V` 미변환(PRIMARY)
+- fixture: [value-primary-one-hop](../../rust/tests/fixtures/numbers/value-primary-one-hop/) — `-V` 한 단계 정지
+- fixture: [value-primary-target](../../rust/tests/fixtures/numbers/value-primary-target/) — 가격 대상 commodity 는 `-V` 에서 안 바뀜
+- fixture: [exchange-multihop](../../rust/tests/fixtures/numbers/exchange-multihop/) — 여러 단계 `-X`
+- fixture: [exchange-no-path](../../rust/tests/fixtures/numbers/exchange-no-path/) — 경로 없는 `-X`
+- fixture: [exchange-list](../../rust/tests/fixtures/numbers/exchange-list/) — `-X` 목록
 
 ## 근거
 

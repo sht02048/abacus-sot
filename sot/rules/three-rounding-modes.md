@@ -15,8 +15,9 @@ tags: [numbers]
 
 ## 강제 수단
 
-- fixture(예정): rounding-modes — 같은 값에 표시·`roundto`·`unrounded` 를 각각 적용한 `eval`. 참고 `abacus-lab/A/empty.dat`
-- fixture(예정): register-adjustment — 작은 cost 누계의 `<Adjustment>` 줄과 `--no-rounding` 대조. 참고 `abacus-lab/A/zero.dat`
+- fixture: [rounding-modes](../../rust/tests/fixtures/numbers/rounding-modes/) — 같은 값에 `roundto`·표시·`unrounded` 를 적용한 `eval`
+- fixture: [register-adjustment](../../rust/tests/fixtures/numbers/register-adjustment/) — 작은 cost 누계의 `<Adjustment>`
+- fixture: [register-adjustment-no-rounding](../../rust/tests/fixtures/numbers/register-adjustment-no-rounding/) — `--no-rounding` 대조
 
 ## 근거
 

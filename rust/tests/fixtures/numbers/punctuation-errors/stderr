@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t.dat", line 9:
+While parsing posting:
+  A:z    1234.5 EUR
+         ^^^^^^^^^^
+Error: Incorrect use of thousand-mark period

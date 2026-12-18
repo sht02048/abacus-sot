@@ -16,9 +16,11 @@ tags: [numbers, reports]
 
 ## 강제 수단
 
-- fixture(예정): negative-prefix — 접두 기호 음수. 참고 `abacus-lab/A/fmt.dat`
-- fixture(예정): display-zero — 표시상 0 인 금액과 합계. 참고 `abacus-lab/A/empty.dat`
-- fixture(예정): quoted-symbol — 따옴표 기호의 bal·print 쌍. 참고 `abacus-lab/A/fmt.dat`
+- fixture: [negative-prefix](../../rust/tests/fixtures/numbers/negative-prefix/) — 접두 기호 음수 금액의 register
+- fixture: [display-zero](../../rust/tests/fixtures/numbers/display-zero/) — 표시상 0 인 `eval` 결과
+- fixture: [display-zero-total](../../rust/tests/fixtures/numbers/display-zero-total/) — 합계가 0 인 balance
+- fixture: [quoted-symbol](../../rust/tests/fixtures/numbers/quoted-symbol/) — 따옴표 기호의 print
+- fixture: [quoted-symbol-bal](../../rust/tests/fixtures/numbers/quoted-symbol-bal/) — 따옴표 기호의 balance
 
 ## 근거
 

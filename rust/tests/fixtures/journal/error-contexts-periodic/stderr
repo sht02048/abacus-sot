@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t12c_period_assert.dat", line 2:
+While parsing posting:
+    Expenses:Rent  $500 = $500
+                   ^^^^^^^^^^^
+Error: Unexpected char '=' (Note: inline math requires parentheses)

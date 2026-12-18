@@ -1,0 +1,22 @@
+2024/03/01 * Shop "Quoted" Name
+    ; first line
+    ; second line
+    Expenses:Misc              $12.50
+    Assets:Cash
+
+2024/03/02 ! (7) Plain
+    Expenses:Misc              10 EUR @ $1.10
+    Assets:Cash
+
+2024/03/03 Long note payee
+    ; this is a fairly long transaction note that should not fit
+    Expenses:Misc              $1.00
+    Assets:Cash
+
+2024/03/04 Short  ; short header note
+    Expenses:Misc              $2.00
+    Assets:Cash
+
+2024/03/05 Another payee here  ; this header note is long enough to pass forty columns
+    Expenses:Misc              $3.00
+    Assets:Cash

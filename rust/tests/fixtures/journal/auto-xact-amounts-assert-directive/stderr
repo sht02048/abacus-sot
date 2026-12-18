@@ -1,0 +1,12 @@
+While parsing file "/tmp/abacus-fx/t29_assert_dir.dat", line 4:
+While parsing transaction:
+> 2024/01/01 X
+>   A  10
+>   B
+>   assert amount > 0
+Error: Transaction assertion failed: amount > 0
+While parsing file "/tmp/abacus-fx/t29_assert_dir.dat", line 6:
+Error: Assertion failed: account("A").total == 10
+Warning: "/tmp/abacus-fx/t29_assert_dir.dat", line 7: Check failed: 1 == 2
+While parsing file "/tmp/abacus-fx/t29_assert_dir.dat", line 8:
+Error: Assertion failed: 1 == 2

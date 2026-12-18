@@ -1,0 +1,5 @@
+include sub/inc1.dat
+include missing.dat
+2024/01/03 main
+  A  1
+  B

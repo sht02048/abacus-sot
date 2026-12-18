@@ -1,0 +1,10 @@
+24-Jan-01 rent                  Expenses:Rent                  $450         $450
+                                Assets:Cash                   $-450            0
+24-Feb-01 rent                  Expenses:Rent                  $550         $550
+                                Assets:Cash                   $-550            0
+24-Feb-01 Forecast transaction  Expenses:Rent                  $500         $500
+24-Feb-01 Forecast transaction  Assets:Cash                   $-500            0
+24-Mar-01 Forecast transaction  Expenses:Rent                  $500         $500
+24-Mar-01 Forecast transaction  Assets:Cash                   $-500            0
+24-Apr-01 Forecast transaction  Expenses:Rent                  $500         $500
+24-Apr-01 Forecast transaction  Assets:Cash                   $-500            0

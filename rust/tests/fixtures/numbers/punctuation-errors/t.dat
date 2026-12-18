@@ -1,0 +1,16 @@
+commodity $
+    format $1,000.000
+commodity EUR
+    format 1.000,00 EUR
+
+2024-01-01 a
+    A:x    $1.5
+    A:y    -$2
+    A:z    1234.5 EUR
+    A:q    "MY FUND 2" 3
+    A:r    10 "ABC"
+    A:s    -5.25 XYZ
+    B
+2024-01-02 b
+    A:x    $1.12345
+    B

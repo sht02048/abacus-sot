@@ -1,0 +1,1 @@
+-f t12_period.dat --now 2024/02/15 reg --forecast 'd<[2024/05/01]'

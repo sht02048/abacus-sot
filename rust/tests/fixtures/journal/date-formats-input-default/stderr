@@ -1,0 +1,4 @@
+While parsing file "/tmp/abacus-fx/t37_input_fmt.dat", line 1:
+While parsing transaction:
+> 15.01.2024 X
+Error: Year is out of valid range: 1400..9999

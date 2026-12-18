@@ -16,8 +16,8 @@ Python 연동과 GPG 는 옮기지 않는다(범위 조건 문장은 아래 READ
 
 ## 강제 수단
 
-- fixture(예정): out-of-scope-cli — `-f t.dat python`, `python`, `--import foo.py bal`. 참고 `abacus-lab/D/t.dat`
-- fixture(예정): python-directive — `python` 지시어가 든 장부.
+- fixture: [out-of-scope-cli](../../rust/tests/fixtures/cli/out-of-scope-cli/) — `-f t.dat python`, `python`, `--import foo.py bal`
+- fixture: [python-directive](../../rust/tests/fixtures/cli/python-directive/) — `python`·`import` 지시어가 든 장부
 
 ## 근거
 

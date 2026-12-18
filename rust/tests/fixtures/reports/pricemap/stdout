@@ -1,0 +1,6 @@
+graph G {
+5[label="$"];
+6[label="AAPL"];
+7[label="₩"];
+6--5 ;
+}

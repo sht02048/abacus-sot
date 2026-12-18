@@ -1,0 +1,5 @@
+push
+--date-format P-%Y
+reg Food
+pop
+reg Food

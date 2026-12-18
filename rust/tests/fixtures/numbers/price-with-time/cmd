@@ -1,0 +1,1 @@
+-f pricetime.dat --now 2024-01-01 bal -V

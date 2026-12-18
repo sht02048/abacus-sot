@@ -17,7 +17,7 @@ tags: [reports]
 
 ## 강제 수단
 
-- fixture(예정): balance-tree — 합치기·필터로 빠진 부모 posting·`--flat`·`--depth`·`-n`·`--collapse-if`·`--no-total`·`-%`. 참고 `abacus-lab/C/p.dat`, `abacus-lab/C/t.dat`
+- fixture: [balance-tree](../../rust/tests/fixtures/reports/balance-tree/) — 합치기·필터로 빠진 부모 posting·`--flat`·`--depth`·`-n`·`--collapse-if`·`--no-total`·`-%`. 변형 `balance-tree-*` 9개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

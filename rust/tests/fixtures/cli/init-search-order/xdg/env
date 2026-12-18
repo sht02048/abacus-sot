@@ -1,0 +1,4 @@
+TZ=UTC
+LANG=C
+HOME=/tmp/abacus-fx/home
+XDG_CONFIG_HOME=/tmp/abacus-fx/xdg

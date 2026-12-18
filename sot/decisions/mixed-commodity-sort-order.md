@@ -16,8 +16,8 @@ tags: [reports]
 
 ## 강제 수단
 
-- fixture(예정): sort-single-commodity — 단일 통화 정렬(필수).
-- fixture(예정): sort-mixed-commodity — Debian 에서 기록한 혼합 통화 `bal -S -total`. 참고 `abacus-lab/C/t.dat`
+- fixture: [sort-single-commodity](../../rust/tests/fixtures/reports/sort-single-commodity/) — 단일 통화 정렬(필수). 변형 `sort-single-commodity-*` 4개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
+- fixture: [sort-mixed-commodity](../../rust/tests/fixtures/reports/sort-mixed-commodity/) — Debian 에서 기록한 혼합 통화 `bal -S -total`. 변형 `sort-mixed-commodity-*` 4개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

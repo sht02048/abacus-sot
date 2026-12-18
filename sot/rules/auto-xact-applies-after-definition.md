@@ -16,8 +16,11 @@ tags: [journal]
 
 ## 강제 수단
 
-- fixture(예정): auto-xact-order — 정의 앞뒤 거래 섞임과 `print --generated`. 참고 `abacus-lab/B/t11_auto.dat`
-- fixture(예정): auto-xact-state — cleared 상속. 참고 `abacus-lab/B/t47_auto_state.dat`
+- fixture: [auto-xact-order](../../rust/tests/fixtures/journal/auto-xact-order/) — 정의 앞뒤 거래가 섞인 balance
+- fixture: [auto-xact-order-print](../../rust/tests/fixtures/journal/auto-xact-order-print/) — 기본 print 는 생성 posting 을 숨김
+- fixture: [auto-xact-order-generated](../../rust/tests/fixtures/journal/auto-xact-order-generated/) — `print --generated`
+- fixture: [auto-xact-state](../../rust/tests/fixtures/journal/auto-xact-state/) — cleared 상속 `bal --cleared`
+- fixture: [auto-xact-state-print](../../rust/tests/fixtures/journal/auto-xact-state-print/) — 상속된 상태의 `print --generated`
 
 ## 근거
 

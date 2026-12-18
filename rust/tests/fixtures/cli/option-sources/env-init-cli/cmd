@@ -1,0 +1,1 @@
+-f t.dat --date-format CLI-%Y reg Food

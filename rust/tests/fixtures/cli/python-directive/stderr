@@ -1,0 +1,4 @@
+While parsing file "/tmp/abacus-fx/py.dat", line 5:
+Error: 'python' directive seen, but Python support is missing
+While parsing file "/tmp/abacus-fx/py.dat", line 8:
+Error: 'import' directive seen, but Python support is missing

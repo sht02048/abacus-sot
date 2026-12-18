@@ -1,0 +1,11 @@
+C 1.00 kg = 1000 g
+C 100 apple = 48 kcal
+
+2024-01-01 a
+    A:x    1.5 kg
+    A:y    250 g
+    A:z    225 apple
+    B
+2024-01-02 b
+    A:w    0.4 kg @ $10.00
+    B

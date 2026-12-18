@@ -1,0 +1,1 @@
+--now 2024-12-31 -f t.dat bal -F '%-20(account)%12(total)\n%/TOTAL %12(total)\n%/====\n' Food

@@ -1,0 +1,10 @@
+While parsing file "/tmp/abacus-fx/t12b_period_bad.dat", line 3:
+Unbalanced remainder is:
+                $100
+Amount to balance against:
+                $500
+While parsing periodic transaction:
+> ~ monthly
+>   Expenses:Rent  $500
+>   Assets:Cash  $-400
+Error: Transaction does not balance

@@ -17,7 +17,7 @@ tags: [reports]
 ## 강제 수단
 
 - 단위 테스트(예정): 원본 출력 20개 이상을 기준으로 한 축약 산식 테스트.
-- fixture(예정): abbreviation — 기본·`--account-width`·`--abbrev-len`·`--truncate` 변형. 참고 `abacus-lab/C/k.dat`
+- fixture: [abbreviation](../../rust/tests/fixtures/reports/abbreviation/) — 기본·`--account-width`·`--abbrev-len`·`--truncate` 변형. 변형 `abbreviation-*` 10개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

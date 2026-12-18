@@ -1,0 +1,1 @@
+-f t.dat --date-format=%Y reg --date-format=%m

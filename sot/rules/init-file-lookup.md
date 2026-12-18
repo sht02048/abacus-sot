@@ -16,9 +16,9 @@ init 파일은 정해진 탐색 순서에서 처음 존재하는 하나만 읽�
 
 ## 강제 수단
 
-- fixture(예정): init-search-order — XDG·config·HOME·cwd 4개. 참고 `abacus-lab/D/xdg/`, `abacus-lab/D/home/`, `abacus-lab/D/cwd/`
-- fixture(예정): init-file-forms — `--init-file PATH`·`=PATH`·`-i` 3개.
-- fixture(예정): init-file-errors — 없는 init·거래 든 init 2개.
+- fixture: [init-search-order](../../rust/tests/fixtures/cli/init-search-order/) — XDG·config·HOME·cwd 4개
+- fixture: [init-file-forms](../../rust/tests/fixtures/cli/init-file-forms/) — `--init-file PATH`·`=PATH`·`-i` 3개
+- fixture: [init-file-errors](../../rust/tests/fixtures/cli/init-file-errors/) — 없는 init·거래 든 init 2개(+ init 안의 잘못된 옵션)
 
 ## 근거
 

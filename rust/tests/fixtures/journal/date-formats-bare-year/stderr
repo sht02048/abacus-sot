@@ -1,0 +1,7 @@
+While parsing file "/tmp/abacus-fx/t39_bare_digit.dat", line 1:
+While parsing transaction:
+> 2024
+Error: Invalid date: 2024
+While parsing file "/tmp/abacus-fx/t39_bare_digit.dat", line 4:
+Error: Posting with null amount's account may be misspelled:
+  "A 1"

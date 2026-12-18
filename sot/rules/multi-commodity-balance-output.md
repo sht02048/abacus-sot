@@ -17,7 +17,7 @@ tags: [reports, numbers]
 
 ## 강제 수단
 
-- fixture(예정): multi-commodity — 3통화 balance·register, 전부 0 합계, `-E`. 참고 `abacus-lab/C/t.dat`, `abacus-lab/C/k.dat`
+- fixture: [multi-commodity](../../rust/tests/fixtures/reports/multi-commodity/) — 3통화 balance·register, 전부 0 합계, `-E`. 변형 `multi-commodity-*` 3개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

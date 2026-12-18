@@ -17,8 +17,9 @@ tags: [numbers, journal]
 
 ## 강제 수단
 
-- fixture(예정): punctuation-ambiguity — 위 판정 경우들의 bal. 참고 `abacus-lab/A/style2.dat`
-- fixture(예정): punctuation-errors — thousand-mark period·Too many periods 오류와 exit 1.
+- fixture: [punctuation-ambiguity](../../rust/tests/fixtures/numbers/punctuation-ambiguity/) — 판정 경우들의 bal
+- fixture: [punctuation-errors](../../rust/tests/fixtures/numbers/punctuation-errors/) — thousand-mark period 오류
+- fixture: [punctuation-errors-periods](../../rust/tests/fixtures/numbers/punctuation-errors-periods/) — Too many periods 오류
 
 ## 근거
 

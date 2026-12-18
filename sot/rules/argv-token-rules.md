@@ -17,7 +17,7 @@ tags: [cli]
 
 ## 강제 수단
 
-- fixture(예정): argv-tokens — `-ft.dat`, `-fE`, `-`, `--`, `bal -1`, `--frob=1`, `--empty=no`, 같은 옵션 중복 8개. 참고 `abacus-lab/D/t.dat`
+- fixture: [argv-tokens](../../rust/tests/fixtures/cli/argv-tokens/) — `-ft.dat`, `-fE`, `-`, `--`, `bal -1`, `--frob=1`, `--empty=no`, 같은 옵션 중복 8개
 
 ## 근거
 

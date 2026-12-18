@@ -1,0 +1,13 @@
+            $-300.00
+              2 AAPL
+               5 QQQ
+              10 XYZ  Assets
+              2 AAPL    Broker
+            $-300.00    Cash
+               5 QQQ
+              10 XYZ    Other
+              -5 QQQ
+             -10 XYZ  Equity
+--------------------
+            $-300.00
+              2 AAPL

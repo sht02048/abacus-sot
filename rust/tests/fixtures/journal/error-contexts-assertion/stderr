@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t10_assert.dat", line 8:
+While parsing posting:
+  A  1 = 99
+         ^^
+Error: Balance assertion off by 83 (expected to see 16)

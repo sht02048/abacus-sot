@@ -15,8 +15,9 @@ tags: [journal, cli]
 
 ## 강제 수단
 
-- fixture(예정): multi-errors — 오류 2~3개 섞인 장부의 stdout(빈 값)·stderr·exit. 참고 `abacus-lab/B/t02_multi_err.dat`, `abacus-lab/B/t27_errflag.dat`
-- fixture(예정): stop-at-first-bad-file — 깨진 파일 뒤 `-f`. 참고 `abacus-lab/D/bad4.dat`
+- fixture: [multi-errors](../../rust/tests/fixtures/journal/multi-errors/) — 불균형 2건 누적, stdout 없음
+- fixture: [multi-errors-skip-rest](../../rust/tests/fixtures/journal/multi-errors-skip-rest/) — 오류 거래의 나머지 줄 무시
+- fixture: [stop-at-first-bad-file](../../rust/tests/fixtures/cli/stop-at-first-bad-file/) — 깨진 파일 뒤 `-f`
 
 ## 근거
 

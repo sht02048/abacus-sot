@@ -15,7 +15,12 @@ tags: [journal]
 
 ## 강제 수단
 
-- fixture(예정): date-formats — 정상 3·오류 문구 3·input-date-format 2. 참고 `abacus-lab/B/t05_dates.dat`, `t05b_2digit.dat`, `t05c_bad.dat`, `t37_input_fmt.dat`
+- fixture: [date-formats](../../rust/tests/fixtures/journal/date-formats/) — `-`·`.`·한 자리 월일 정상
+- fixture: [date-formats-invalid](../../rust/tests/fixtures/journal/date-formats-invalid/) — 없는 날짜·잘못된 월 오류 3개
+- fixture: [date-formats-two-digit-year](../../rust/tests/fixtures/journal/date-formats-two-digit-year/) — 두 자리 연도 오류
+- fixture: [date-formats-bare-year](../../rust/tests/fixtures/journal/date-formats-bare-year/) — 숫자만 있는 줄의 Invalid date
+- fixture: [date-formats-input-default](../../rust/tests/fixtures/journal/date-formats-input-default/) — 기본 형식으로 `15.01.2024` 실패
+- fixture: [date-formats-input-option](../../rust/tests/fixtures/journal/date-formats-input-option/) — `--input-date-format` 으로 성공
 
 ## 근거
 

@@ -1,0 +1,8 @@
+commodity EUR
+  format 1,000.00 EUR
+2024/01/01 X
+  A  10.001 EUR
+  B  -10 EUR
+2024/01/02 Y
+  A  10.004 EUR
+  B  -10.00 EUR

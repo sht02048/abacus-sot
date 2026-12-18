@@ -1,0 +1,33 @@
+상태: 열림
+의존: 01, 02, 03, 04
+
+## 포팅 전 동작
+
+`prices` 와 `pricedb` 는 commodity 가격 이력을 각 기본 format 으로 찍는다(거래 cost 에서 나온 암묵 가격 포함). `pricemap` 은 가격 그래프를 graphviz 형식으로 찍는다.
+
+- fixture: [default-formats-prices](../rust/tests/fixtures/reports/default-formats-prices/)
+- fixture: [default-formats-pricedb](../rust/tests/fixtures/reports/default-formats-pricedb/)
+- fixture: [pricemap](../rust/tests/fixtures/reports/pricemap/)
+- 가격 시점·암묵 가격 fixture 는 numbers 영역에 있다: `../rust/tests/fixtures/numbers/price-*/`, `../rust/tests/fixtures/numbers/implicit-prices/`
+
+원본 근거:
+- src/report.h:1172-1189 prices/pricedb 기본 형식
+- src/report.cc:2273-2280 명령 분기, 1579 pricemap_command
+
+## 목표
+
+- prices·pricedb 를 04 엔진과 기본 format 으로, pricemap 을 원본 출력대로 구현한다.
+
+## 합격 기준
+
+- 아래 fixture 가 모두 통과한다(stdout·stderr·exit_code 바이트 비교, 각 폴더의 `cmd`·`env`·`stdin` 조건 그대로).
+- fixture: [default-formats-prices](../rust/tests/fixtures/reports/default-formats-prices/)
+- fixture: [default-formats-pricedb](../rust/tests/fixtures/reports/default-formats-pricedb/)
+- fixture: [pricemap](../rust/tests/fixtures/reports/pricemap/)
+- numbers 영역의 `price-*`, `implicit-prices` fixture
+- `scripts/check.sh` 가 통과한다.
+
+## 참조 SoT
+
+- [decisions/default-formats-as-data](../sot/decisions/default-formats-as-data.md)
+- [rules/price-lookup-timing](../sot/rules/price-lookup-timing.md)

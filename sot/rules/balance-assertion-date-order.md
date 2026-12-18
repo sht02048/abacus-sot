@@ -16,7 +16,10 @@ tags: [journal]
 
 ## 강제 수단
 
-- fixture(예정): assertion-cases — 날짜 역순·같은 거래 다중 posting·permissive·assignment print 4개. 참고 `abacus-lab/B/t10_assert.dat`, `t10b_assert_date.dat`, `t33_permissive.dat`, `t41_assign_print.dat`
+- fixture: [assertion-cases](../../rust/tests/fixtures/journal/assertion-cases/) — 파일 앞쪽의 늦은 날짜 posting 을 빼고 통과
+- fixture: [assertion-cases-same-xact](../../rust/tests/fixtures/journal/assertion-cases-same-xact/) — 같은 거래 안 앞선 posting 포함
+- fixture: [assertion-cases-permissive](../../rust/tests/fixtures/journal/assertion-cases-permissive/) — `--permissive` 로 실패 건너뜀
+- fixture: [assertion-cases-assign-print](../../rust/tests/fixtures/journal/assertion-cases-assign-print/) — assignment 의 print 원문 유지
 
 ## 근거
 

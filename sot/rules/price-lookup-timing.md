@@ -17,10 +17,12 @@ tags: [numbers, reports]
 
 ## 강제 수단
 
-- fixture(예정): price-same-time — 같은 시각 중복 `P`. 참고 `abacus-lab/A/price.dat`
-- fixture(예정): price-with-time — 시각 있는 `P` 와 `--now` 시각. 참고 `abacus-lab/A/pricetime.dat`
-- fixture(예정): implicit-prices — 거래에서 나온 가격의 `prices`/`pricedb`.
-- fixture(예정): register-revalued — `reg -X`. 참고 `abacus-lab/A/val.dat`
+- fixture: [price-same-time](../../rust/tests/fixtures/numbers/price-same-time/) — 같은 시각 중복 `P` 의 `prices`
+- fixture: [price-with-time](../../rust/tests/fixtures/numbers/price-with-time/) — 날짜만 준 `--now` 는 자정 가격
+- fixture: [price-with-time-latest](../../rust/tests/fixtures/numbers/price-with-time-latest/) — 같은 날 가장 늦은 시각 가격
+- fixture: [price-with-time-list](../../rust/tests/fixtures/numbers/price-with-time-list/) — 시각 있는 `P` 의 `prices`
+- fixture: [implicit-prices](../../rust/tests/fixtures/numbers/implicit-prices/) — 거래에서 나온 가격의 `pricedb`
+- fixture: [register-revalued](../../rust/tests/fixtures/numbers/register-revalued/) — `reg -X` 의 Adjustment·Revalued
 
 ## 근거
 

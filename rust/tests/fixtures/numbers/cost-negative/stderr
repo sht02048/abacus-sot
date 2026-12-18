@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t23_cost_neg.dat", line 2:
+While parsing posting:
+  A  1 AAPL @ $-5
+              ^^^
+Error: A posting's cost may not be negative

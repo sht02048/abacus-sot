@@ -1,0 +1,11 @@
+Abacus 1.0.0-20260930 (Release), the command-line accounting tool
+without support for gpg encrypted journals and without Python support
+
+Internal snapshot for evaluation only.
+              80 USD  Assets:Cash
+            -100 USD  Equity:Opening
+              20 USD  Expenses:Food
+--------------------
+                   0
+26-Jan-05 Grocer                Expenses:Food                20 USD       20 USD
+              20 USD  Expenses:Food

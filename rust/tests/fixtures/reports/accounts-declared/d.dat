@@ -1,0 +1,6 @@
+account Assets:Declared
+account Expenses:Unused
+
+2024/01/01 Start
+    Assets:Cash                $10.00
+    Equity:Opening

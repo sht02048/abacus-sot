@@ -17,7 +17,7 @@ tags: [cli]
 
 ## 강제 수단
 
-- fixture(예정): option-sources — env만·env+init·env+init+cli·`--args-only` 4개와 옛 이름 2개. 참고 `abacus-lab/D/home/`
+- fixture: [option-sources](../../rust/tests/fixtures/cli/option-sources/) — env만·env+init·env+init+cli·`--args-only` 4개와 옛 이름 2개(+ ABACUS_INIT_FILE·ABACUS_FILE·빈 값·불린·모르는 이름)
 
 ## 근거
 

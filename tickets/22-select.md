@@ -1,0 +1,25 @@
+상태: 열림
+의존: 01, 02, 03, 04, 10
+
+## 포팅 전 동작
+
+`select` 는 `열, … from posts where 식` 형태의 SQL 비슷한 질의를 register 식 출력으로 바꿔 찍는다.
+
+- fixture: [select](../rust/tests/fixtures/reports/select/)
+
+원본 근거:
+- src/select.cc:93 select_command (1-450)
+
+## 목표
+
+- select 질의 파서를 원본 문법대로 구현하고 04 엔진으로 출력한다.
+
+## 합격 기준
+
+- 아래 fixture 가 모두 통과한다(stdout·stderr·exit_code 바이트 비교, 각 폴더의 `cmd`·`env`·`stdin` 조건 그대로).
+- fixture: [select](../rust/tests/fixtures/reports/select/)
+- `scripts/check.sh` 가 통과한다.
+
+## 참조 SoT
+
+- [rules/format-string-language](../sot/rules/format-string-language.md)

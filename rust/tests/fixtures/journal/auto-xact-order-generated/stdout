@@ -1,0 +1,10 @@
+2024/01/01 before
+    Expenses:Food                                 10
+    Assets:Cash                                  -10
+
+2024/01/02 after
+    Expenses:Food                                 20
+    Assets:Cash                                  -20
+    (Budget:Food)                                -20
+    [Liab:X]                                      $2
+    [Assets:Y]                                   $-2

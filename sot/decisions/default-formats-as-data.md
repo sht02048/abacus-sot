@@ -17,7 +17,7 @@ balance·register·csv·prices·pricedb·cleared·budget·`--dc` 화면은 repor
 ## 강제 수단
 
 - 단위 테스트(예정): 기본 format 문자열이 report.h 원문과 글자 단위로 같은지.
-- fixture(예정): default-formats — 명령별 기본 출력. 참고 `abacus-lab/C/t.dat`
+- fixture: [default-formats](../../rust/tests/fixtures/reports/default-formats/) — 명령별 기본 출력. 변형 `default-formats-*` 11개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

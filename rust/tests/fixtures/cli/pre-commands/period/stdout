@@ -1,0 +1,21 @@
+--- Period expression tokens ---
+TOK_MONTHLY: monthly
+TOK_SINCE: since
+TOK_DATE:  year 2026 month Jan
+TOK_UNTIL: until
+TOK_DATE:  year 2026 month Mar
+END_REACHED: <EOF>
+
+--- Before stabilization ---
+   range: from year 2026 month Jan to year 2026 month Mar
+duration: 1 month
+
+--- After stabilization ---
+   range: from year 2026 month Jan to year 2026 month Mar
+   start: 26-Jan-01
+  finish: 26-Mar-01
+duration: 1 month
+
+--- Sample dates in range (max. 20) ---
+ 1: 26-Jan-01 -- 26-Jan-31
+ 2: 26-Feb-01 -- 26-Feb-28

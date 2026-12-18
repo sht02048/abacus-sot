@@ -1,0 +1,2 @@
+While parsing file "/tmp/abacus-fx/t18b_shortopt.dat", line 1:
+Error: Short options (e.g., -S) are not supported in configuration files. Please use long options (e.g., --sort) instead

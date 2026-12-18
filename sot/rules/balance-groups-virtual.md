@@ -15,7 +15,10 @@ tags: [journal]
 
 ## 강제 수단
 
-- fixture(예정): virtual-balance — 정상·`[ ]` 불균형·빈 금액 2개·misspelled 4개. 참고 `abacus-lab/B/t04_virtual.dat`, `t03_two_null.dat`, `t42_one_space_acct.dat`
+- fixture: [virtual-balance](../../rust/tests/fixtures/journal/virtual-balance/) — 실제·`[ ]`·`( )` 가 섞인 정상 거래
+- fixture: [virtual-balance-unbalanced](../../rust/tests/fixtures/journal/virtual-balance-unbalanced/) — `[ ]` 단독 불균형
+- fixture: [virtual-balance-two-null](../../rust/tests/fixtures/journal/virtual-balance-two-null/) — 빈 금액 2개
+- fixture: [virtual-balance-misspelled](../../rust/tests/fixtures/journal/virtual-balance-misspelled/) — misspelled 메시지
 
 ## 근거
 

@@ -1,0 +1,9 @@
+While parsing file "/tmp/abacus-fx/t48_auto_assert.dat", line 6:
+While applying automated transaction from "/tmp/abacus-fx/t48_auto_assert.dat", lines 1-2:
+> = /Food/
+>   assert amount < 5
+While extending transaction from "/tmp/abacus-fx/t48_auto_assert.dat", lines 4-6:
+> 2024/01/01 X
+>   Food  $10
+>   Cash
+Error: Transaction assertion failed: (amount < {5})

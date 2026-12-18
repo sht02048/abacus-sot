@@ -16,7 +16,7 @@ fixture 는 고정 폴더 `/tmp/abacus-fx/` 에서 기록한다. 오류 메시�
 ## 강제 수단
 
 - fixture 러너가 입력 파일을 `/tmp/abacus-fx/` 로 복사한 뒤 그 폴더에서 실행한다(예정).
-- fixture(예정): error-absolute-path — 상대 경로 `-f` 의 오류에 절대 경로가 찍히는지 고정.
+- fixture: [error-absolute-path](../../rust/tests/fixtures/cli/error-absolute-path/) — 상대 경로 `-f` 의 오류에 절대 경로가 찍히는지 고정
 
 ## 근거
 

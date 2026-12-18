@@ -15,7 +15,11 @@ tags: [journal, cli]
 
 ## 강제 수단
 
-- fixture(예정): year-inference — year·`--now` 되감기·include 격리·apply year·`Y` 5개. 참고 `abacus-lab/B/t06_year.dat`, `t06b_noyear.dat`, `t35_year_include.dat`, `t36_apply_year.dat`, `t46_legacy.dat`
+- fixture: [year-inference](../../rust/tests/fixtures/journal/year-inference/) — `year` 지시어, 되감기 없음
+- fixture: [year-inference-now](../../rust/tests/fixtures/journal/year-inference-now/) — `--now` 기준 월 되감기
+- fixture: [year-inference-include](../../rust/tests/fixtures/journal/year-inference-include/) — include 안 `year` 격리
+- fixture: [year-inference-apply](../../rust/tests/fixtures/journal/year-inference-apply/) — `apply year` 범위
+- fixture: [year-inference-legacy](../../rust/tests/fixtures/journal/year-inference-legacy/) — `Y` 지시어
 
 ## 근거
 

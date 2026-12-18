@@ -1,0 +1,10 @@
+24-Feb-01 Employer              Assets:Bank:Checking      $2,500.00    $2,500.00
+                                Income:Salary            $-2,500.00            0
+24-Feb-03 Broker                Assets:Brokerage            10 AAPL      10 AAPL
+                                Assets:Bank:Checking     $-1,500.00   $-1,500.00
+                                                                         10 AAPL
+24-Feb-15 한글 상점             Expense:Food:Groceries      ₩12,000   $-1,500.00
+                                                                         10 AAPL
+                                                                         ₩12,000
+                                Assets:Cash:Wallet         ₩-12,000   $-1,500.00
+                                                                         10 AAPL

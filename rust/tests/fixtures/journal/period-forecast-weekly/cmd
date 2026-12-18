@@ -1,0 +1,1 @@
+-f t43_weekly.dat --now 2024/01/03 reg --forecast 'd<[2024/01/25]'

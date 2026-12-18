@@ -14,7 +14,7 @@ Debian 12 에서 빌드한 원본은 ICU 와 연결돼 정규식을 Unicode 문�
 
 ## 강제 수단
 
-- fixture(예정): regex-unicode — 비ASCII 계정·payee 에 대한 `.`, `\w`, 대소문자 무시 매치. Debian 원본(`abacus-linux/run-orig.sh`)으로 기록. 참고 `abacus-lab/LINUX/`
+- fixture: [regex-unicode](../../rust/tests/fixtures/reports/regex-unicode/) — 비ASCII 계정·payee 에 대한 `.`, `\w`, 대소문자 무시 매치. 변형 `regex-unicode-*` 7개. 목록은 [index](../../rust/tests/fixtures/reports/index.md).
 
 ## 근거
 

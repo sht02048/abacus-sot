@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/t.dat", line 2:
+While parsing posting:
+  A    1.2.3 X
+       ^^^^^^^
+Error: Too many periods in amount
