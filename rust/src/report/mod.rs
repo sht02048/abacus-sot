@@ -11,6 +11,7 @@ pub mod args;
 pub mod budget;
 pub mod chain;
 pub mod command;
+pub mod emacs;
 pub mod equity;
 pub mod filters;
 pub mod functions;
@@ -24,6 +25,7 @@ pub mod sort;
 pub mod stats;
 pub mod subtotal;
 pub mod transfer;
+pub mod xml;
 
 use std::cell::RefCell;
 use std::collections::HashMap;

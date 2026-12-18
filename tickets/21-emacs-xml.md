@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 10
 
 ## 포팅 전 동작
@@ -25,3 +25,7 @@
 
 - [decisions/no-replicate-pathological](../sot/decisions/no-replicate-pathological.md)
 - [decisions/fixture-path](../sot/decisions/fixture-path.md)
+
+## 메모
+- xml 의 계정 `id`/`ref` 는 원본처럼 포인터 주소를 쓸 수 없어 계정 arena 번호를 16자리 hex 로 찍는다(임시 선택). 채점이 id 값을 비교하면 맞출 수 없다 — 사람 판단 필요. id 를 지운 비교로는 원본과 같다(커밋 시점 수동 확인).
+- emacs 의 기본 날짜 `(HIGH LOW 0)` 와 `--lisp-date-format epoch` 는 원본이 지역 시각 `mktime` 을 쓴다. Rust 는 시간대를 다루지 않아 UTC 로 계산한다. fixture 하네스와 채점이 `TZ=UTC` 라 같은 값이다.

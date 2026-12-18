@@ -13,7 +13,9 @@ use super::chain::{posts_report, posts_report_quick, Ctx, Handler};
 use super::lists::{ReportAccounts, ReportCommodities, ReportPayees, ReportTags};
 use super::posts::FormatPosts;
 use super::prices::{commodities_report, pricemap, restore_limit, strip_state_limit};
+use super::emacs::FormatEmacsPosts;
 use super::print::PrintXacts;
+use super::xml::FormatPtree;
 use super::stats::ReportStatistics;
 use super::Report;
 
@@ -66,6 +68,7 @@ enum Kind {
     Accounts(FormatAccounts),
     Print(bool),
     Quick(Handler),
+    Handler(Handler),
 }
 
 /// Runs `name` (canonical verb) with its query arguments; output written so far is
@@ -131,6 +134,8 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             sess.option_on("generated", Some("#equity"), None)?;
             Kind::Print(false)
         }
+        "emacs" | "lisp" => Kind::Handler(Box::new(FormatEmacsPosts::default())),
+        "xml" => Kind::Handler(Box::new(FormatPtree::default())),
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
@@ -150,6 +155,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         let mut cx = Ctx { journal: &mut sess.journal, report: &report, out: &mut out };
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
+            Kind::Handler(h) => posts_report(&mut cx, h),
             Kind::Commodities(h) => commodities_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),
             Kind::Print(raw) => posts_report(&mut cx, Box::new(PrintXacts::raw(raw))),
