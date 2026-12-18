@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02
 
 # 32 REPL(명령 없을 때)과 --script FILE
@@ -33,3 +33,9 @@ fixture(모두 `rust/tests/fixtures/cli/` 아래, REPL 은 `stdin` 파일로 줄
 - sot/rules/error-output-layout.md
 - sot/decisions/no-replicate-pathological.md
 - sot/terms/repl.md
+
+## 메모
+
+- 합격 기준 fixture 는 모두 통과. 맥 원본과 push(질의 인자·옵션)/pop, 따옴표·백슬래시 분리, `quit` 접두, 주석 줄을 섞은 REPL·script 입력으로 출력이 같은 것을 확인했다.
+- 줄 옵션은 report → session 순으로 찾는다(`REPL_SCOPES`, 원본 `read_command_arguments(report(), …)`).
+- 재현하지 않은 것: `--script` 에 없는 파일(원본은 끝나지 않음, 여기서는 빈 스크립트로 보고 0), 스택이 빈 상태에서 REPL·script 의 `pop`(Linux 원본은 assert, 맥 원본은 segfault; 여기서는 그 줄만 assert 문구로 실패), readline 의 `!` 기록 확장.

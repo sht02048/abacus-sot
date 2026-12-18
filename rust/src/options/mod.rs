@@ -16,7 +16,7 @@ use std::sync::OnceLock;
 use crate::error::{Error, Result};
 
 pub use handlers::{BUDGET_BUDGETED, BUDGET_NO_BUDGET, BUDGET_UNBUDGETED, BUDGET_WRAP_VALUES};
-pub use process::{find_option, lookup_expr_option, process_arguments, process_environment, process_option, CLI_SCOPES, JOURNAL_SCOPES};
+pub use process::{find_option, lookup_expr_option, process_arguments, process_environment, process_option, CLI_SCOPES, JOURNAL_SCOPES, REPL_SCOPES};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Scope {

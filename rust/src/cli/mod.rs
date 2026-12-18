@@ -2,13 +2,14 @@
 //! init file), command-line options, then one command, a script or the REPL.
 
 pub mod msg;
+mod repl;
 
 use std::io::Write;
 
 use crate::commands;
 use crate::datetime::{self, DateTime};
 use crate::error::{error_context, Error};
-use crate::options::{process_arguments, CLI_SCOPES};
+use crate::options::{process_arguments, Scope, CLI_SCOPES, REPL_SCOPES};
 use crate::session::{Failure, Session};
 use crate::times::DateInterval;
 
@@ -67,19 +68,24 @@ fn prescan_now(args: &[String]) -> Result<(), Error> {
     Ok(())
 }
 
-pub fn read_command_arguments(sess: &mut Session, args: Vec<String>) -> Result<Vec<String>, Error> {
+pub fn read_command_arguments(sess: &mut Session, args: Vec<String>, scopes: &[Scope]) -> Result<Vec<String>, Error> {
     prescan_now(&args)?;
-    process_arguments(sess, args, CLI_SCOPES)
+    process_arguments(sess, args, scopes)
 }
 
-fn execute_command(sess: &mut Session, args: Vec<String>) -> Result<(), Failure> {
+/// One command; at the REPL (or in a script) the line's own options are read first and
+/// the journal, already loaded, is not read again.
+fn execute_command(sess: &mut Session, args: Vec<String>, at_repl: bool) -> Result<(), Failure> {
     sess.flush_on_next_data_file = true;
-    let verb = args[0].as_str();
+    let args = if at_repl { read_command_arguments(sess, args, REPL_SCOPES)? } else { args };
+    let Some(verb) = args.first().map(String::as_str) else { return Ok(()) };
     if let Some(pre) = commands::lookup_precommand(verb) {
         return commands::run_precommand(sess, pre, &args[1..]);
     }
-    sess.journal.use_aux_date = sess.opts.handled("aux-date") && !sess.opts.handled("primary-date");
-    sess.read_journal_files()?;
+    if !at_repl {
+        sess.journal.use_aux_date = sess.opts.handled("aux-date") && !sess.opts.handled("primary-date");
+        sess.read_journal_files()?;
+    }
     sess.normalize_options(verb)?;
     let Some(name) = commands::lookup_command(verb) else {
         return Err(Failure::Error(Error::new(msg::unrecognized_command(verb))));
@@ -88,9 +94,21 @@ fn execute_command(sess: &mut Session, args: Vec<String>) -> Result<(), Failure>
 }
 
 /// Runs one command line: ordinary errors are reported and give 1; parse-error counts
-/// pass through to become the exit status.
-pub fn execute_command_wrapper(sess: &mut Session, args: Vec<String>) -> Result<i32, usize> {
-    match execute_command(sess, args) {
+/// pass through to become the exit status. At the REPL each line gets its own copy of
+/// the report state.
+pub fn execute_command_wrapper(sess: &mut Session, args: Vec<String>, at_repl: bool) -> Result<i32, usize> {
+    if at_repl {
+        sess.push_report();
+    }
+    let mut result = execute_command(sess, args, at_repl);
+    if at_repl {
+        if let Err(e) = sess.pop_report() {
+            if result.is_ok() {
+                result = Err(Failure::Error(e));
+            }
+        }
+    }
+    match result {
         Ok(()) => Ok(0),
         Err(Failure::Error(e)) => {
             report_error(&e);
@@ -115,7 +133,7 @@ pub fn run(args: Vec<String>) -> i32 {
     };
     sess.flush_on_next_data_file = true;
 
-    let remaining = match read_command_arguments(&mut sess, args) {
+    let remaining = match read_command_arguments(&mut sess, args, CLI_SCOPES) {
         Ok(r) => r,
         Err(e) => {
             report_error(&e);
@@ -124,19 +142,13 @@ pub fn run(args: Vec<String>) -> i32 {
     };
 
     if sess.opts.handled("script") {
-        return match sess.read_journal_files() {
-            Ok(()) => 0,
-            Err(Failure::Error(e)) => {
-                report_error(&e);
-                1
-            }
-            Err(Failure::Count(n)) => n as i32,
-        };
+        let path = sess.opts.value("script").to_string();
+        return repl::run_script(&mut sess, &path);
     }
     if remaining.is_empty() {
-        return 0;
+        return repl::run_repl(&mut sess);
     }
-    let status = match execute_command_wrapper(&mut sess, remaining) {
+    let status = match execute_command_wrapper(&mut sess, remaining, false) {
         Ok(code) => code,
         Err(n) => n as i32,
     };

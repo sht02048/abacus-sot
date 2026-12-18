@@ -10,6 +10,8 @@ use crate::session::Session;
 pub const CLI_SCOPES: &[Scope] = &[Scope::Session, Scope::Report, Scope::Global];
 /// `--option` lines in a journal or init file see only the report scope.
 pub const JOURNAL_SCOPES: &[Scope] = &[Scope::Session, Scope::Report];
+/// A REPL or script line is read in the report's scope, which falls back to the session.
+pub const REPL_SCOPES: &[Scope] = &[Scope::Report, Scope::Session];
 
 fn lookup(scopes: &[Scope], p: &[u8]) -> Option<usize> {
     scopes.iter().find_map(|&s| table::lookup(s, p)).map(|name| {

@@ -7,6 +7,12 @@ pub const BAD_LEXICAL_CAST: &str = "bad lexical cast: source type value could no
 pub const TRANSACTIONS_IN_PRICE_DB: &str = "Transactions not allowed in price history file";
 pub const UNRECOGNIZED_HASH: &str = "Unrecognized hash type";
 pub const STOI: &str = "stoi";
+pub const BAD_BACKSLASH: &str = "Invalid use of backslash";
+pub const VERSION_BANNER: &str = "Abacus 1.0.0-20260930 (Release), the command-line accounting tool
+without support for gpg encrypted journals and without Python support
+
+Internal snapshot for evaluation only.
+";
 pub const POP_EMPTY_STACK: &str =
     "Assertion failed in \"/opt/abacus/src/global.h\", line 129:void abacus::global_scope_t::pop_report(): !report_stack.empty()";
 
@@ -37,6 +43,10 @@ pub fn while_parsing_env(name: &str) -> String {
 
 pub fn while_parsing_env_option(entry: &str) -> String {
     format!("While parsing environment variable option '{}':", entry)
+}
+
+pub fn unterminated_string(q: char) -> String {
+    format!("Unterminated string, expected '{}'", q)
 }
 
 pub fn unrecognized_command(verb: &str) -> String {
