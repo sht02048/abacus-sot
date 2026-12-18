@@ -108,7 +108,7 @@ fn run_one(fx: &Path, bin: &str) -> Outcome {
     let cmd = fs::read_to_string(fx.join("cmd")).unwrap();
     let args = split_args(&cmd);
     let mut c = Command::new(bin);
-    c.args(&args).current_dir(WORK).env_clear();
+    c.args(&args).current_dir(WORK).env_clear().env("PWD", WORK);
     if let Ok(path) = std::env::var("PATH") {
         c.env("PATH", path);
     }

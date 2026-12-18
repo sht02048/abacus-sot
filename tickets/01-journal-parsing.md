@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 03
 
 # 01 장부 읽기·파싱·오류 보고
@@ -69,3 +69,12 @@
 - [sot/decisions/fixture-path.md](../sot/decisions/fixture-path.md)
 - [sot/decisions/runtime-over-manual.md](../sot/decisions/runtime-over-manual.md)
 - 용어: [journal-file](../sot/terms/journal-file.md), [transaction](../sot/terms/transaction.md), [posting](../sot/terms/posting.md), [virtual-posting](../sot/terms/virtual-posting.md), [automated-transaction](../sot/terms/automated-transaction.md), [periodic-transaction](../sot/terms/periodic-transaction.md), [transaction-state](../sot/terms/transaction-state.md), [transaction-metadata](../sot/terms/transaction-metadata.md)
+
+## 메모
+
+- 통과(이 티켓만으로): journal 25/59. stdout 이 빈 오류 fixture 전부와 strict-warnings·account-check·auto-xact-named 의 stderr·exit_code 는 맞는다(이 셋은 bal 출력 때문에 fixture 전체로는 아직 실패).
+- 남은 34개는 모두 stdout(bal/reg/print) 차이뿐이고 stderr·exit_code 는 맞는다. 04·11(bal)·12(reg)·13(print)·20(forecast) 이 들어온 뒤 판정한다. 파싱 결과는 `rust/src/textual/tests.rs` 단위 테스트(연도 추론, include 격리, 자동 거래 배수·`$account`·상태 상속, assignment, 상태·코드, 태그)로 확인했다.
+- 임시 CLI(`rust/src/cli.rs`)는 `-f`·`--now`·`--strict`·`--pedantic`·`--permissive`·`--input-date-format`·`-p` 만 안다. 모르는 옵션은 조용히 무시한다. 02 가 교체한다.
+- 아직 없는 것(해당 티켓 몫): 시간 기록 `i`/`o` 지시어(길이·날짜 검사만), lot 매칭 정책(finalize phase 5), 거래 hash, `--effective` 계열, 기간 `stabilize`/반복, 식 함수는 자주 쓰는 일부만(`expr/builtins.rs`), 화면 폭은 근사.
+- 질문: 03 단위 테스트 `price_same_time_later_wins` 가 `P 2024-01-01 10:00 AAPL $100`(초 없음)을 썼는데, 원본 `parse_datetime` 은 `%Y/%m/%d %H:%M:%S` 와 `%m/%d/%Y %H:%M:%S` 만 시도하므로 초가 없으면 `Invalid date/time` 이다. 임시 선택: 원본 소스대로 하고 테스트 입력을 `10:00:00` 으로 바꿨다. fixture(price-with-time*)는 모두 초가 있다.
+- 질문: macOS 에서는 `/tmp` 가 `/private/tmp` 로 풀려 오류 경로가 달라진다. 임시 선택: `$PWD` 가 같은 폴더면 그 표기를 쓰고, fixture 러너가 `PWD=/tmp/abacus-fx` 를 넘긴다. Linux 채점에는 영향이 없다.

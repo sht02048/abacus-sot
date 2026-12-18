@@ -348,9 +348,9 @@ fn value_is_one_hop() {
 #[test]
 fn price_same_time_later_wins() {
     fresh();
-    price("2024-01-01 10:00 AAPL $100");
-    price("2024-01-01 10:00 AAPL $101");
-    price("2024-01-01 18:00 AAPL $105");
+    price("2024-01-01 10:00:00 AAPL $100");
+    price("2024-01-01 10:00:00 AAPL $101");
+    price("2024-01-01 18:00:00 AAPL $105");
     let a = pool::find("AAPL").unwrap();
     let all = a.map_prices(None, None, false);
     let shown: Vec<String> = all.iter().map(|(w, p)| format!("{} {}", w, p)).collect();

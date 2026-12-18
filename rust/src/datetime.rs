@@ -146,39 +146,405 @@ pub fn true_current_time() -> DateTime {
     DateTime { secs }
 }
 
-/// Minimal `Y/M/D` reader (`-` and `.` accepted as separators). Ticket 01 owns the full
-/// date grammar and its error texts and should replace this body.
-pub fn parse_date(s: &str) -> Result<Date, String> {
-    let norm: String = s.trim().chars().map(|c| if c == '-' || c == '.' { '/' } else { c }).collect();
-    let parts: Vec<&str> = norm.split('/').collect();
-    if parts.len() == 3 {
-        if let (Ok(y), Ok(m), Ok(d)) = (parts[0].parse::<i32>(), parts[1].parse::<u32>(), parts[2].parse::<u32>()) {
-            if let Some(date) = Date::from_ymd(y, m, d) {
-                return Ok(date);
+pub const MONTH_ABBREV: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+pub const MONTH_FULL: [&str; 12] = [
+    "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+    "December",
+];
+pub const WEEKDAY_ABBREV: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+pub const WEEKDAY_FULL: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+impl Date {
+    /// 0 = Sunday.
+    pub fn weekday(self) -> u32 {
+        (self.days + 4).rem_euclid(7) as u32
+    }
+
+    pub fn year(self) -> i32 {
+        self.ymd().0
+    }
+
+    pub fn month(self) -> u32 {
+        self.ymd().1
+    }
+
+    pub fn day(self) -> u32 {
+        self.ymd().2
+    }
+
+    pub fn day_of_year(self) -> u32 {
+        let (y, _, _) = self.ymd();
+        (self.days - days_from_civil(y, 1, 1) + 1) as u32
+    }
+
+    /// Calendar month arithmetic: a month-end date stays at month end, other days are
+    /// clamped to the target month's length.
+    pub fn add_months(self, n: i32) -> Date {
+        let (y, m, d) = self.ymd();
+        let total = y * 12 + (m as i32 - 1) + n;
+        let ny = total.div_euclid(12);
+        let nm = (total.rem_euclid(12) + 1) as u32;
+        let eom = days_in_month(ny, nm);
+        let nd = if d == days_in_month(y, m) { eom } else { d.min(eom) };
+        Date { days: days_from_civil(ny, nm, nd) }
+    }
+
+    pub fn add_years(self, n: i32) -> Date {
+        self.add_months(n * 12)
+    }
+
+    pub fn format(self, fmt: &str) -> String {
+        strftime(fmt, self, 0, 0, 0)
+    }
+}
+
+impl DateTime {
+    pub fn format(self, fmt: &str) -> String {
+        let (h, m, s) = self.hms();
+        strftime(fmt, self.date(), h, m, s)
+    }
+}
+
+/// The subset of `strftime` conversions the original's formats use.
+pub fn strftime(fmt: &str, d: Date, h: u32, mi: u32, s: u32) -> String {
+    let (y, m, day) = d.ymd();
+    let mut out = String::new();
+    let mut it = fmt.chars();
+    while let Some(c) = it.next() {
+        if c != '%' {
+            out.push(c);
+            continue;
+        }
+        let Some(spec) = it.next() else {
+            out.push('%');
+            break;
+        };
+        match spec {
+            'Y' => out.push_str(&y.to_string()),
+            'y' => out.push_str(&format!("{:02}", y.rem_euclid(100))),
+            'C' => out.push_str(&format!("{:02}", y.div_euclid(100))),
+            'm' => out.push_str(&format!("{:02}", m)),
+            'd' => out.push_str(&format!("{:02}", day)),
+            'e' => out.push_str(&format!("{:>2}", day)),
+            'b' | 'h' => out.push_str(MONTH_ABBREV[m as usize - 1]),
+            'B' => out.push_str(MONTH_FULL[m as usize - 1]),
+            'a' => out.push_str(WEEKDAY_ABBREV[d.weekday() as usize]),
+            'A' => out.push_str(WEEKDAY_FULL[d.weekday() as usize]),
+            'u' => out.push_str(&(if d.weekday() == 0 { 7 } else { d.weekday() }).to_string()),
+            'w' => out.push_str(&d.weekday().to_string()),
+            'j' => out.push_str(&format!("{:03}", d.day_of_year())),
+            'F' => out.push_str(&format!("{}-{:02}-{:02}", y, m, day)),
+            'D' => out.push_str(&format!("{:02}/{:02}/{:02}", m, day, y.rem_euclid(100))),
+            'H' => out.push_str(&format!("{:02}", h)),
+            'I' => out.push_str(&format!("{:02}", if h % 12 == 0 { 12 } else { h % 12 })),
+            'M' => out.push_str(&format!("{:02}", mi)),
+            'S' => out.push_str(&format!("{:02}", s)),
+            'p' => out.push_str(if h < 12 { "AM" } else { "PM" }),
+            'T' => out.push_str(&format!("{:02}:{:02}:{:02}", h, mi, s)),
+            'R' => out.push_str(&format!("{:02}:{:02}", h, mi)),
+            'n' => out.push('\n'),
+            't' => out.push('\t'),
+            '%' => out.push('%'),
+            other => {
+                out.push('%');
+                out.push(other);
             }
+        }
+    }
+    out
+}
+
+/// Broken-down time as filled by `strptime`; `year` is the full year.
+#[derive(Clone, Copy, Debug)]
+struct Tm {
+    year: i32,
+    mon: u32,
+    mday: u32,
+    hour: u32,
+    min: u32,
+    sec: u32,
+}
+
+fn get_number(s: &[u8], pos: &mut usize, from: u32, to: u32, n: u32) -> Option<u32> {
+    while *pos < s.len() && crate::cursor::is_space(s[*pos]) {
+        *pos += 1;
+    }
+    if *pos >= s.len() || !s[*pos].is_ascii_digit() {
+        return None;
+    }
+    let mut val: u32 = 0;
+    let mut left = n;
+    loop {
+        val = val * 10 + (s[*pos] - b'0') as u32;
+        *pos += 1;
+        left -= 1;
+        if !(left > 0 && val * 10 <= to && *pos < s.len() && s[*pos].is_ascii_digit()) {
+            break;
+        }
+    }
+    if val < from || val > to {
+        return None;
+    }
+    Some(val)
+}
+
+fn match_name(s: &[u8], pos: &mut usize, full: &[&str], abbrev: &[&str]) -> Option<usize> {
+    let rest = &s[*pos..];
+    for (i, name) in full.iter().enumerate() {
+        if rest.len() >= name.len() && rest[..name.len()].eq_ignore_ascii_case(name.as_bytes()) {
+            *pos += name.len();
+            return Some(i);
+        }
+    }
+    for (i, name) in abbrev.iter().enumerate() {
+        if rest.len() >= name.len() && rest[..name.len()].eq_ignore_ascii_case(name.as_bytes()) {
+            *pos += name.len();
+            return Some(i);
+        }
+    }
+    None
+}
+
+/// glibc-style `strptime`: fills `tm` and returns the unparsed remainder offset.
+fn strptime(input: &str, fmt: &str, tm: &mut Tm) -> Option<usize> {
+    let s = input.as_bytes();
+    let f = fmt.as_bytes();
+    let mut pos = 0;
+    let mut fi = 0;
+    while fi < f.len() {
+        let c = f[fi];
+        if crate::cursor::is_space(c) {
+            while pos < s.len() && crate::cursor::is_space(s[pos]) {
+                pos += 1;
+            }
+            fi += 1;
+            continue;
+        }
+        if c != b'%' {
+            if pos >= s.len() || s[pos] != c {
+                return None;
+            }
+            pos += 1;
+            fi += 1;
+            continue;
+        }
+        fi += 1;
+        let Some(&spec) = f.get(fi) else { return None };
+        fi += 1;
+        match spec {
+            b'Y' => tm.year = get_number(s, &mut pos, 0, 9999, 4)? as i32,
+            b'y' => {
+                let v = get_number(s, &mut pos, 0, 99, 2)? as i32;
+                tm.year = if v >= 69 { 1900 + v } else { 2000 + v };
+            }
+            b'm' => tm.mon = get_number(s, &mut pos, 1, 12, 2)?,
+            b'd' | b'e' => tm.mday = get_number(s, &mut pos, 1, 31, 2)?,
+            b'H' => tm.hour = get_number(s, &mut pos, 0, 23, 2)?,
+            b'M' => tm.min = get_number(s, &mut pos, 0, 59, 2)?,
+            b'S' => tm.sec = get_number(s, &mut pos, 0, 61, 2)?,
+            b'b' | b'B' | b'h' => tm.mon = match_name(s, &mut pos, &MONTH_FULL, &MONTH_ABBREV)? as u32 + 1,
+            b'a' | b'A' => {
+                match_name(s, &mut pos, &WEEKDAY_FULL, &WEEKDAY_ABBREV)?;
+            }
+            b'j' => {
+                get_number(s, &mut pos, 1, 366, 3)?;
+            }
+            b'F' => {
+                tm.year = get_number(s, &mut pos, 0, 9999, 4)? as i32;
+                if s.get(pos) != Some(&b'-') {
+                    return None;
+                }
+                pos += 1;
+                tm.mon = get_number(s, &mut pos, 1, 12, 2)?;
+                if s.get(pos) != Some(&b'-') {
+                    return None;
+                }
+                pos += 1;
+                tm.mday = get_number(s, &mut pos, 1, 31, 2)?;
+            }
+            b'T' => {
+                tm.hour = get_number(s, &mut pos, 0, 23, 2)?;
+                if s.get(pos) != Some(&b':') {
+                    return None;
+                }
+                pos += 1;
+                tm.min = get_number(s, &mut pos, 0, 59, 2)?;
+                if s.get(pos) != Some(&b':') {
+                    return None;
+                }
+                pos += 1;
+                tm.sec = get_number(s, &mut pos, 0, 61, 2)?;
+            }
+            b'%' => {
+                if s.get(pos) != Some(&b'%') {
+                    return None;
+                }
+                pos += 1;
+            }
+            b'n' | b't' => {
+                while pos < s.len() && crate::cursor::is_space(s[pos]) {
+                    pos += 1;
+                }
+            }
+            _ => return None,
+        }
+    }
+    Some(pos)
+}
+
+/// The calendar library's constructor checks, with its exact messages.
+pub fn checked_date(y: i32, m: u32, d: u32) -> Result<Date, String> {
+    if !(1400..=9999).contains(&y) {
+        return Err("Year is out of valid range: 1400..9999".to_string());
+    }
+    if !(1..=12).contains(&m) {
+        return Err("Month number is out of range 1..12".to_string());
+    }
+    if !(1..=31).contains(&d) {
+        return Err("Day of month value is out of range 1..31".to_string());
+    }
+    if d > days_in_month(y, m) {
+        return Err("Day of month is not valid for year".to_string());
+    }
+    Ok(Date { days: days_from_civil(y, m, d) })
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct DateTraits {
+    pub has_year: bool,
+    pub has_month: bool,
+    pub has_day: bool,
+}
+
+impl DateTraits {
+    pub fn of_format(fmt: &str) -> DateTraits {
+        let l = fmt.to_ascii_lowercase();
+        DateTraits {
+            has_year: l.contains("%f") || l.contains("%y"),
+            has_month: l.contains("%f") || l.contains("%m") || l.contains("%b"),
+            has_day: l.contains("%f") || l.contains("%d"),
+        }
+    }
+}
+
+const BUILTIN_READERS: [&str; 6] = ["%m/%d", "%Y/%m/%d", "%Y/%m", "%y/%m/%d", "%Y-%m-%d", "%m-%d"];
+
+thread_local! {
+    static YEAR_DIRECTIVE: Cell<Option<i32>> = const { Cell::new(None) };
+    static CUSTOM_READERS: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+    static CONVERT_SEPARATORS: Cell<bool> = const { Cell::new(true) };
+}
+
+/// The year set by `year`/`Y`/`apply year`; takes priority over `--now` for yearless dates.
+pub fn year_directive() -> Option<i32> {
+    YEAR_DIRECTIVE.with(|y| y.get())
+}
+
+pub fn set_year_directive(y: Option<i32>) {
+    YEAR_DIRECTIVE.with(|c| c.set(y));
+}
+
+/// `--input-date-format`: tried before the built-in formats, and stops `.`/`-` rewriting.
+pub fn set_input_date_format(fmt: &str) {
+    CUSTOM_READERS.with(|r| r.borrow_mut().insert(0, fmt.to_string()));
+    CONVERT_SEPARATORS.with(|c| c.set(false));
+}
+
+pub fn reset_date_parsing() {
+    YEAR_DIRECTIVE.with(|y| y.set(None));
+    CUSTOM_READERS.with(|r| r.borrow_mut().clear());
+    CONVERT_SEPARATORS.with(|c| c.set(true));
+}
+
+pub fn current_date() -> Date {
+    current_time().date()
+}
+
+fn parse_date_mask_routine(date_str: &str, fmt: &str) -> Result<Option<(Date, DateTraits)>, String> {
+    if date_str.len() >= 128 {
+        return Err(format!("Invalid date: {}", date_str));
+    }
+    let buf: String = if CONVERT_SEPARATORS.with(|c| c.get()) {
+        date_str.chars().map(|c| if c == '.' || c == '-' { '/' } else { c }).collect()
+    } else {
+        date_str.to_string()
+    };
+    let mut tm = Tm {
+        year: year_directive().unwrap_or_else(|| current_date().year()),
+        mon: 1,
+        mday: 1,
+        hour: 0,
+        min: 0,
+        sec: 0,
+    };
+    if strptime(&buf, fmt, &mut tm).is_none() {
+        return Ok(None);
+    }
+    let mut when = checked_date(tm.year, tm.mon, tm.mday)?;
+
+    let when_str = when.format(fmt);
+    let p = when_str.as_bytes();
+    let q = buf.as_bytes();
+    let (mut i, mut j) = (0, 0);
+    while i < p.len() && j < q.len() {
+        if p[i] != q[j] && p[i] == b'0' {
+            i += 1;
+        }
+        if i >= p.len() || p[i] != q[j] {
+            break;
+        }
+        i += 1;
+        j += 1;
+    }
+    if i < p.len() || j < q.len() {
+        return Err(format!("Invalid date: {}", date_str));
+    }
+
+    let traits = DateTraits::of_format(fmt);
+    if !traits.has_year {
+        let (_, m, d) = when.ymd();
+        if let Some(y) = year_directive() {
+            when = checked_date(y, m, d)?;
+        } else {
+            let reference = current_date();
+            when = checked_date(reference.year(), m, d)?;
+            if m > reference.month() {
+                when = when.add_years(-1);
+            }
+        }
+    }
+    Ok(Some((when, traits)))
+}
+
+/// Tries each input format in order; partial matches that fail the round trip are errors.
+pub fn parse_date_with_traits(s: &str) -> Result<(Date, DateTraits), String> {
+    let mut readers: Vec<String> = CUSTOM_READERS.with(|r| r.borrow().clone());
+    readers.extend(BUILTIN_READERS.iter().map(|s| s.to_string()));
+    for fmt in &readers {
+        if let Some(r) = parse_date_mask_routine(s, fmt)? {
+            return Ok(r);
         }
     }
     Err(format!("Invalid date: {}", s))
 }
 
+pub fn parse_date(s: &str) -> Result<Date, String> {
+    parse_date_with_traits(s).map(|r| r.0)
+}
+
 pub fn parse_datetime(s: &str) -> Result<DateTime, String> {
-    let s = s.trim();
-    let (dpart, tpart) = match s.split_once(' ') {
-        Some((d, t)) => (d, Some(t.trim())),
-        None => (s, None),
-    };
-    let date = parse_date(dpart)?;
-    let Some(t) = tpart else {
-        return Ok(DateTime::from_date(date));
-    };
-    let nums: Vec<Option<u32>> = t.split(':').map(|x| x.parse().ok()).collect();
-    match nums.as_slice() {
-        [Some(h), Some(m)] if *h < 24 && *m < 60 => Ok(DateTime::from_date_hms(date, *h, *m, 0)),
-        [Some(h), Some(m), Some(sec)] if *h < 24 && *m < 60 && *sec < 60 => {
-            Ok(DateTime::from_date_hms(date, *h, *m, *sec))
-        }
-        _ => Err(format!("Invalid date/time: {}", s)),
+    if s.len() > 127 {
+        return Err(format!("Invalid date: {}", s));
     }
+    let buf: String = s.chars().map(|c| if c == '.' || c == '-' { '/' } else { c }).collect();
+    for fmt in ["%Y/%m/%d %H:%M:%S", "%m/%d/%Y %H:%M:%S"] {
+        let mut tm = Tm { year: 1900, mon: 1, mday: 0, hour: 0, min: 0, sec: 0 };
+        if strptime(&buf, fmt, &mut tm).is_some() {
+            let d = checked_date(tm.year, tm.mon, tm.mday)?;
+            return Ok(DateTime::from_date_hms(d, tm.hour, tm.min, tm.sec));
+        }
+    }
+    Err(format!("Invalid date/time: {}", s))
 }
 
 #[cfg(test)]
@@ -192,7 +558,12 @@ mod tests {
         assert_eq!(d.written(), "2024/03/01");
         assert_eq!(Date::from_ymd(1970, 1, 1).unwrap().days_since_epoch(), 0);
         assert!(Date::from_ymd(2023, 2, 29).is_none());
-        let t = parse_datetime("2024-01-01 10:30").unwrap();
-        assert_eq!(t.written(), "2024/01/01 10:30:00");
+        let t = parse_datetime("2024-01-01 10:30:05").unwrap();
+        assert_eq!(t.written(), "2024/01/01 10:30:05");
+        assert_eq!(parse_date("2024/02/30").unwrap_err(), "Day of month is not valid for year");
+        assert_eq!(parse_date("2024/13/01").unwrap_err(), "Invalid date: 2024/13/01");
+        assert_eq!(parse_date("24/01/15").unwrap_err(), "Year is out of valid range: 1400..9999");
+        assert_eq!(parse_date("2024").unwrap_err(), "Invalid date: 2024");
+        assert_eq!(parse_date("2024-1-5").unwrap().written(), "2024/01/05");
     }
 }

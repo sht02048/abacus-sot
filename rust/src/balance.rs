@@ -129,6 +129,67 @@ impl Balance {
         Ok(())
     }
 
+    pub fn to_amount(&self) -> Result<Amount, AmountError> {
+        match self.amounts.len() {
+            0 => Err(AmountError::new("Cannot convert an empty balance to an amount")),
+            1 => Ok(self.amounts.values().next().unwrap().clone()),
+            _ => Err(AmountError::new("Cannot convert a balance with multiple commodities to an amount")),
+        }
+    }
+
+    /// Equality against one amount: a zero amount equals the empty balance.
+    pub fn equals_amount(&self, a: &Amount) -> bool {
+        if a.is_realzero() {
+            self.amounts.is_empty()
+        } else {
+            self.amounts.len() == 1 && self.amounts.values().next() == Some(a)
+        }
+    }
+
+    /// One amount per line in display order, the first padded to `first_width` and the
+    /// rest to `latter_width`; an all-zero balance prints a padded `0`.
+    pub fn print_columns(&self, first_width: i32, latter_width: i32, flags: u8) -> String {
+        use crate::amount::{PRINT_COLORIZE, PRINT_FIT_TO_WIDEST, PRINT_RIGHT_JUSTIFY, PRINT_SHOW_ZEROS};
+        let right = flags & PRINT_RIGHT_JUSTIFY != 0;
+        let mut fw = first_width;
+        let mut lw = if latter_width < 0 { first_width } else { latter_width };
+        let shown: Vec<&Amount> = self
+            .sorted_amounts()
+            .into_iter()
+            .filter(|a| !a.is_zero() || flags & PRINT_SHOW_ZEROS != 0)
+            .collect();
+        if first_width > 0 && right && flags & PRINT_FIT_TO_WIDEST != 0 {
+            let widest = shown.iter().map(|a| crate::unistring::width(&a.print(flags)) as i32).max().unwrap_or(0);
+            let extra = (widest - first_width).max(0);
+            fw += extra;
+            lw += extra;
+        }
+        let mut out = String::new();
+        for (i, a) in shown.iter().enumerate() {
+            if i > 0 {
+                out.push('\n');
+            }
+            let w = if i == 0 { fw } else { lw };
+            out.push_str(&crate::unistring::justify(
+                &a.print(flags),
+                w,
+                right,
+                flags & PRINT_COLORIZE != 0 && a.sign() < 0,
+            ));
+        }
+        if shown.is_empty() {
+            let pad = (fw - 1).max(0) as usize;
+            if right {
+                out.push_str(&" ".repeat(pad));
+                out.push('0');
+            } else {
+                out.push('0');
+                out.push_str(&" ".repeat(pad));
+            }
+        }
+        out
+    }
+
     /// Amounts in commodity creation order; use `sorted_amounts` for display order.
     pub fn amounts(&self) -> impl Iterator<Item = &Amount> {
         self.amounts.values()
@@ -266,5 +327,11 @@ impl Balance {
             ));
         }
         Err(AmountError::new("Cannot divide a multi-commodity balance by a commoditized amount"))
+    }
+}
+
+impl std::fmt::Display for Balance {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.print_columns(-1, -1, 0))
     }
 }
