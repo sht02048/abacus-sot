@@ -14,6 +14,7 @@ tags: [reports, cli]
 - 날짜 구역은 `show bold for since until` 에서만 끝나고 `only` 에서는 끝나지 않는다. 그래서 `for … only …` 는 오류다.
 - print 계열은 limit 을 `any(...)` 로 감싸 거래 단위로 거른다.
 - 계정 alias 는 질의 전에 펼친다.
+- 날짜 구역 문자열은 period lexer 로 가는데, 이 lexer 는 peek 한 UNKNOWN 토큰을 캐시하지 못하고 버린다(빈 캐시 표시가 UNKNOWN). 그래서 `for jan only Coffee` 는 `only` 가 아니라 소문자 `'coffee'` 로 오류가 난다([query-cases-period-only](../../rust/tests/fixtures/reports/query-cases-period-only/), 근거 [src/times.cc:912-916](../../src/times.cc#L912)).
 
 ## 강제 수단
 

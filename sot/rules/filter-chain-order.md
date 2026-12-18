@@ -12,6 +12,8 @@ tags: [reports]
 
 - `accounts`·`payees`·`commodities`·`tags`·`stats` 는 바깥 체인만 타고 depth·sort·head 같은 안쪽 체인은 타지 않는다.
 - register 의 `-n`/`--depth` 는 거래 안 posting 을 합친다.
+- `--depth N` 의 합친 posting 은 계정 포인터 순(= 계정이 처음 생긴 순서)으로 나온다. `-n` 은 표시될 posting 이 하나뿐이면 합치지 않고 거래의 마지막 posting 을 그대로 넘긴다([limit-show-only-depth](../../rust/tests/fixtures/reports/limit-show-only-depth/), [limit-show-only-collapse](../../rust/tests/fixtures/reports/limit-show-only-collapse/)).
+- `--sort` 식은 사슬을 만들 때 파싱하므로 식 오류는 출력 한 줄 없이 난다([sort-single-commodity-error](../../rust/tests/fixtures/reports/sort-single-commodity-error/)).
 
 ## 강제 수단
 
