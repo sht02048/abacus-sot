@@ -8,7 +8,7 @@ use crate::session::{lexical_cast_long, Session};
 
 use super::accounts::{accounts_report, FormatAccounts};
 use super::chain::{posts_report, posts_report_quick, Ctx, Handler};
-use super::lists::{ReportAccounts, ReportPayees};
+use super::lists::{ReportAccounts, ReportCommodities, ReportPayees, ReportTags};
 use super::posts::FormatPosts;
 use super::print::PrintXacts;
 use super::Report;
@@ -91,6 +91,8 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         "print" => Kind::Print,
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
+        "tags" => Kind::Quick(Box::new(ReportTags::default())),
+        "commodities" => Kind::Quick(Box::new(ReportCommodities::default())),
         _ => return Ok(false),
     };
     sess.parse_query_args(args, &format!("#{}", name))?;

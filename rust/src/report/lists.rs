@@ -1,11 +1,13 @@
-//! Listing commands run through `posts_report_quick` (outer chain only): `accounts` and
-//! `payees` (`output.cc` `report_accounts`, `report_payees`).
+//! Listing commands run through `posts_report_quick` (outer chain only): `accounts`,
+//! `payees`, `tags`, `commodities` (`output.cc` `report_*`).
 
 use std::collections::BTreeMap;
 
 use crate::error::Result;
 use crate::format::Format;
+use crate::commodity::Commodity;
 use crate::journal::account::ACCOUNT_KNOWN;
+use crate::journal::item::Metadata;
 use crate::journal::{AccountId, ObjRef, PostId};
 
 use super::chain::{Ctx, PostHandler};
@@ -101,6 +103,93 @@ impl PostHandler for ReportPayees {
                 cx.out.push_str(&format!("{} ", count));
             }
             cx.out.push_str(payee);
+            cx.out.push('\n');
+        }
+        Ok(())
+    }
+}
+
+/// `report_tags`: the tags of each posting's transaction and of the posting itself
+/// (`--values` appends `: value`), in byte order.
+#[derive(Default)]
+pub struct ReportTags {
+    tags: BTreeMap<String, usize>,
+}
+
+impl ReportTags {
+    fn gather(&mut self, values: bool, metadata: Option<&Metadata>) {
+        let Some(m) = metadata else { return };
+        for (key, data) in m.iter() {
+            let mut tag = key.clone();
+            if values {
+                if let Some(v) = &data.value {
+                    tag.push_str(": ");
+                    tag.push_str(&v.to_string());
+                }
+            }
+            *self.tags.entry(tag).or_insert(0) += 1;
+        }
+    }
+}
+
+impl PostHandler for ReportTags {
+    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
+        let values = cx.report.handled("values");
+        let p = &cx.journal.posts[post];
+        if let Some(x) = p.xact {
+            self.gather(values, cx.journal.xacts[x].item.metadata.as_ref());
+        }
+        self.gather(values, p.item.metadata.as_ref());
+        Ok(())
+    }
+
+    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
+        for (tag, count) in &self.tags {
+            if cx.report.handled("count") {
+                cx.out.push_str(&format!("{} ", count));
+            }
+            cx.out.push_str(tag);
+            cx.out.push('\n');
+        }
+        Ok(())
+    }
+}
+
+/// `report_commodities`: posting amount, lot price and cost commodities, keyed (and
+/// ordered) by symbol bytes, so lots of one commodity count together.
+#[derive(Default)]
+pub struct ReportCommodities {
+    commodities: BTreeMap<String, usize>,
+}
+
+impl ReportCommodities {
+    fn count(&mut self, comm: Option<&Commodity>) {
+        let sym = comm.map(|c| c.symbol().to_string()).unwrap_or_default();
+        *self.commodities.entry(sym).or_insert(0) += 1;
+    }
+}
+
+impl PostHandler for ReportCommodities {
+    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
+        let keep = cx.report.what_to_keep();
+        let p = &cx.journal.posts[post];
+        let amount = p.amount.as_ref().map(|a| a.strip_annotations(&keep));
+        self.count(amount.as_ref().and_then(|a| a.commodity()));
+        if let Some(price) = amount.as_ref().and_then(|a| a.annotation()).and_then(|a| a.price.as_ref()) {
+            self.count(price.commodity());
+        }
+        if let Some(cost) = &p.cost {
+            self.count(cost.strip_annotations(&keep).commodity());
+        }
+        Ok(())
+    }
+
+    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
+        for (sym, count) in &self.commodities {
+            if cx.report.handled("count") {
+                cx.out.push_str(&format!("{} ", count));
+            }
+            cx.out.push_str(sym);
             cx.out.push('\n');
         }
         Ok(())
