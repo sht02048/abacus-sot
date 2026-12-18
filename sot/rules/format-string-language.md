@@ -15,6 +15,7 @@ format 지시자는 `%[-][min][.max]` 뒤에 `(expr)`, `{expr}`, 한 글자 단�
 - 뒤쪽 형식의 `%$N` 은 첫 형식의 N 번째 식을 복사한다.
 - balance 합계는 구분선 형식 → 합계 줄 순서다. `%/` 가 없으면 합계 줄도 같은 형식에 계정 이름은 빈 문자열이다.
 - 형식 끝에 `\n` 이 없으면 줄바꿈 없이 이어 붙는다. 형식 오류는 exit 1.
+- `While calculating format expression:` 문맥은 calc_error(없는 이름·인자 부족 등)일 때만 붙는다. 변환 오류(`bad lexical cast`)에는 없다([format-errors-expr](../../rust/tests/fixtures/reports/format-errors-expr/), [columns-invalid](../../rust/tests/fixtures/reports/columns-invalid/)).
 
 ## 강제 수단
 

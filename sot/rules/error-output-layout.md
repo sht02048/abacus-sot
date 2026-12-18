@@ -16,6 +16,8 @@ tags: [journal, cli]
 - 주기 거래 불균형은 finalize 때 위치 정보가 없어 맥락 줄 순서가 일반 거래와 다르다.
 - Boost lexical cast 문구 같은 라이브러리 문구도 글자 그대로 맞춘다.
 - 빈 맥락 문자열은 버퍼가 비어 있을 때만 흔적 없이 사라지고, 이미 맥락이 있으면 빈 줄이 된다(`add_error_context` 의 tellp 검사). 주기 거래 불균형에서 맨 앞 `While balancing transaction` 줄이 없는 이유다([error-contexts-periodic-unbalanced](../../rust/tests/fixtures/journal/error-contexts-periodic-unbalanced/)).
+- 함수 호출 문맥 `While calling function 'f (…)':` 은 이미 평가된 인자만 값으로, 아직 안 꺼낸 인자는 `<#EXPR …>`(금액은 `{3}`)로 찍는다. 인자는 함수가 꺼낼 때 평가되고 `justify` 는 GCC 의 오른쪽→왼쪽 순서(3·4·5 → 0 → 2 → 1)라 열 폭이 비면 `int(meta_width)` 가 먼저 터진다([columns-invalid](../../rust/tests/fixtures/reports/columns-invalid/)).
+- `While evaluating value expression:` 아래 식은 relaxed(`3`)로 찍고, 오류 위치가 함수 인자 목록의 중간 인자면 `^` 줄이 없다(원본 `print_cons` 가 찾음 표시를 뒤 인자 결과로 덮어씀).
 
 ## 강제 수단
 
