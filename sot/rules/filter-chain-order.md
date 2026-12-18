@@ -14,6 +14,7 @@ tags: [reports]
 - register 의 `-n`/`--depth` 는 거래 안 posting 을 합친다.
 - `--depth N` 의 합친 posting 은 계정 포인터 순(= 계정이 처음 생긴 순서)으로 나온다. `-n` 은 표시될 posting 이 하나뿐이면 합치지 않고 거래의 마지막 posting 을 그대로 넘긴다([limit-show-only-depth](../../rust/tests/fixtures/reports/limit-show-only-depth/), [limit-show-only-collapse](../../rust/tests/fixtures/reports/limit-show-only-collapse/)).
 - 필터가 만든 posting(subtotal·interval·`<Adjustment>`·`<Revalued>`)은 늘 그 계정의 posting 목록에 붙는다. 그래서 `bal -M` 은 원래 posting 대신 기간별 생성 posting 으로 합계를 낸다. `--date`·`--account`·`--payee`·`--pivot` 이 만드는 거래 복사본은 posting 목록이 빈 채 시작하므로 `print --payee …` 는 머리줄만 찍는다.
+- budget 은 바깥 사슬에서 limit → date 정렬 → budget → limit 순이다. 예산 계정의 하위 계정 posting 은 예산 계정으로 "보고 계정"이 바뀌어 register 의 계정 이름·balance 합계·`-M` subtotal 이 모두 부모 계정으로 나온다(하위 계정 줄은 사라진다). forecast 는 마지막 거래 뒤가 아니라 `--now` 가 든 기간부터 만든다([forecast-register](../../rust/tests/fixtures/reports/forecast-register/)).
 - `--sort` 식은 사슬을 만들 때 파싱하므로 식 오류는 출력 한 줄 없이 난다([sort-single-commodity-error](../../rust/tests/fixtures/reports/sort-single-commodity-error/)).
 
 ## 강제 수단
