@@ -109,7 +109,10 @@ impl Value {
         match self {
             Value::Integer(i) => Ok(Amount::from_i64(*i)),
             Value::Amount(a) => Ok(a.clone()),
-            Value::Balance(b) => b.to_amount().map_err(amt_err),
+            Value::Balance(b) => b.to_amount().map_err(|e| {
+                add_error_context(&format!("While converting {} to an amount:", self.print(-1, -1, 0)));
+                amt_err(e)
+            }),
             Value::Null => Ok(Amount::zero()),
             Value::Bool(b) => Ok(Amount::from_i64(*b as i64)),
             Value::String(s) => Amount::parse_str(s, 0).map_err(amt_err),

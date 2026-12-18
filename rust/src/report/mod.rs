@@ -150,7 +150,8 @@ impl<'s> Report<'s> {
         if let Some(e) = self.exprs.borrow().get(name) {
             return Ok(e.clone());
         }
-        let e = Expr::parse(&self.opts.expr(name).text())?;
+        let mut e = Expr::parse(&self.opts.expr(name).text())?;
+        e.merged = true;
         self.exprs.borrow_mut().insert(name.to_string(), e.clone());
         Ok(e)
     }

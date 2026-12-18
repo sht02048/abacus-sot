@@ -34,6 +34,9 @@ struct Inner {
 pub struct Expr {
     inner: Rc<RefCell<Inner>>,
     pub text: String,
+    /// A merged option expression (`--amount`, `--total`, ...): its errors get no
+    /// "While evaluating value expression" context, as in the original.
+    pub merged: bool,
 }
 
 impl fmt::Debug for Expr {
@@ -44,7 +47,7 @@ impl fmt::Debug for Expr {
 
 impl Expr {
     pub fn from_op(op: Option<Rc<Op>>, text: &str) -> Expr {
-        Expr { inner: Rc::new(RefCell::new(Inner { op, compiled: false })), text: text.to_string() }
+        Expr { inner: Rc::new(RefCell::new(Inner { op, compiled: false })), text: text.to_string(), merged: false }
     }
 
     /// Parses a whole string; parse errors get the "While parsing value expression" caret.
@@ -97,7 +100,7 @@ impl Expr {
         match eval::calc(&op, env, &mut locus) {
             Ok(v) => Ok(v),
             Err(e) => {
-                if let Some(l) = &locus {
+                if let (Some(l), false) = (&locus, self.merged) {
                     let current = error_context();
                     add_error_context("While evaluating value expression:");
                     add_error_context(&op_context(&op, Some(l)));

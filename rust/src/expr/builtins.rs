@@ -17,17 +17,17 @@ const POST_NAMES: &[&str] = &[
 ];
 const XACT_NAMES: &[&str] = &["p", "payee", "code", "magnitude", "any", "all", "d", "date", "note"];
 const ITEM_NAMES: &[&str] = &[
-    "actual", "aux_date", "beg_line", "beg_pos", "cleared", "end_line", "end_pos", "effective_date", "filename",
+    "actual", "L", "aux_date", "beg_line", "beg_pos", "cleared", "end_line", "end_pos", "effective_date", "filename",
     "has_tag", "has_meta", "meta", "pending", "primary_date", "status", "state", "seq", "tag", "uncleared", "uuid",
     "comment", "note", "date", "d",
 ];
 const ACCOUNT_NAMES: &[&str] = &[
     "amount", "account", "account_base", "depth", "has_tag", "has_meta", "meta", "tag", "note", "parent", "total",
     "count", "subcount", "is_account", "depth_spacer", "depth_parent", "partial_account", "has_children_to_display",
-    "display_parent", "use_direct_amount", "latest_cleared", "earliest", "latest",
+    "display_parent", "use_direct_amount", "latest_cleared", "earliest", "latest", "date", "d",
 ];
 const GLOBAL_NAMES: &[&str] = &[
-    "account", "min", "max", "abs", "now", "today", "str", "int", "quantity", "roundto", "floor", "ceiling",
+    "account", "min", "max", "abs", "now", "today", "str", "int", "roundto", "floor", "ceiling",
     "strip", "is_seq", "to_amount", "to_string", "to_int", "to_boolean", "to_date",
 ];
 
@@ -397,7 +397,7 @@ fn item_fn(_j: &Journal, item: &Item, name: &str) -> Result<Value> {
         "pending" => Value::Bool(item.state == State::Pending),
         "uncleared" => Value::Bool(item.state == State::Uncleared),
         "status" | "state" => state_value(item.state),
-        "actual" => Value::Bool(!item.has_any(crate::journal::post::POST_VIRTUAL)),
+        "actual" | "L" => Value::Bool(!item.has_any(crate::journal::item::ITEM_GENERATED)),
         "note" | "comment" => item.note.clone().map(Value::String).unwrap_or(Value::Null),
         "d" | "date" | "primary_date" => item.date.map(Value::Date).unwrap_or(Value::Null),
         "aux_date" | "effective_date" => item.date_aux.map(Value::Date).unwrap_or(Value::Null),
@@ -459,11 +459,6 @@ fn call_global(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Optio
             Value::Date(d) => Value::Date(d),
             Value::DateTime(d) => Value::Date(d.date()),
             other => Value::Date(crate::datetime::parse_date(&other.to_string()).map_err(Error::new)?),
-        },
-        "quantity" => match a0 {
-            Value::Amount(a) => Value::Amount(a.number()),
-            Value::Balance(b) => Value::Amount(b.to_amount()?.number()),
-            other => other,
         },
         "roundto" => {
             let places = arg(env, args, 1, locus)?.to_long()? as i32;

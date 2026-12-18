@@ -155,6 +155,13 @@ fn account_fn(
     Ok(Some(match name {
         "total" => simplified_or_zero(rep.account_total(j, a)?),
         "amount" => simplified_or_zero(rep.account_amount(j, a)?),
+        "date" | "d" => {
+            fn family_latest(rep: &Report, j: &Journal, a: AccountId) -> Option<crate::datetime::Date> {
+                let own = j.accounts[a].posts.iter().map(|&p| rep.post_date(j, p)).max();
+                j.accounts[a].children.values().filter_map(|&c| family_latest(rep, j, c)).chain(own).max()
+            }
+            family_latest(rep, j, a).map(Value::Date).unwrap_or(Value::Null)
+        }
         "latest_cleared" | "earliest" | "latest" => {
             let dates = j.accounts[a]
                 .posts

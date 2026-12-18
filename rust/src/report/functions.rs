@@ -404,8 +404,9 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
             }
         }
         "percent" => {
-            let a = args.get(env, 0, locus)?.to_amount()?.reduced();
+            // GCC evaluates the divisor first.
             let b = args.get(env, 1, locus)?.to_amount()?.reduced();
+            let a = args.get(env, 0, locus)?.to_amount()?.reduced();
             let ratio = a.divided_by(&b).map_err(|e| Error::new(e.msg))?.number();
             let hundred = crate::amount::Amount::parse_str("100.00%", 0).map_err(|e| Error::new(e.msg))?;
             Value::Amount(hundred.times(&ratio))
