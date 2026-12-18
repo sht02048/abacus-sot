@@ -151,3 +151,28 @@ fn compile(op: &Rc<Op>) -> Rc<Op> {
         }
     }
 }
+
+/// Price from a commodity's valuation expression (`((expr))` lots, `-H`): the expression's
+/// value, or, when it yields a function, that function called with the commodity's
+/// symbol, the moment and the target symbol.
+pub fn valuation_price(
+    text: &str,
+    comm: &crate::commodity::Commodity,
+    when: crate::datetime::DateTime,
+    target: Option<&crate::commodity::Commodity>,
+) -> Option<crate::amount::Amount> {
+    let expr = Expr::parse(text).ok()?;
+    let mut env = Env::empty();
+    let mut result = expr.calc(&mut env).ok()?;
+    if let Value::Expr(op) = &result {
+        let mut args = vec![Value::String(comm.base_symbol().to_string()), Value::DateTime(when)];
+        if let Some(t) = target {
+            args.push(Value::String(t.base_symbol().to_string()));
+        }
+        let mut locus = None;
+        result = eval::call_lambda(op, &mut env, &args, &mut locus).ok()?;
+    }
+    let _ = error_context();
+    result.to_amount().ok()
+}
+

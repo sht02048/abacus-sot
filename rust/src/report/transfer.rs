@@ -151,3 +151,75 @@ impl PostHandler for TransferDetails {
         self.next.flush(cx)
     }
 }
+
+/// `rewrite_posts` (`--payee-rewrite`, `--account-rewrite`): the first matching rule of
+/// each kind gives a posting a copied transaction with the new payee and/or a temporary
+/// account at the new path.
+pub struct RewritePosts {
+    next: Handler,
+}
+
+impl RewritePosts {
+    pub fn new(next: Handler) -> RewritePosts {
+        RewritePosts { next }
+    }
+}
+
+impl PostHandler for RewritePosts {
+    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
+        let orig_xact = cx.journal.posts[post].xact.expect("posting in a transaction");
+        let payee = cx.journal.xacts[orig_xact].payee().to_string();
+        let new_payee =
+            cx.journal.payee_rewrite_mappings.iter().find(|(m, _)| m.is_match(&payee)).map(|(_, r)| r.clone());
+        let fullname = cx.journal.fullname(cx.journal.posts[post].account).to_string();
+        let new_account =
+            cx.journal.account_rewrite_mappings.iter().find(|(m, _)| m.is_match(&fullname)).map(|(_, r)| r.clone());
+        let new_payee = new_payee.filter(|p| !p.is_empty());
+        let new_account = new_account.filter(|a| !a.is_empty());
+        if new_payee.is_none() && new_account.is_none() {
+            return self.next.handle(cx, post);
+        }
+
+        let mut xact = cx.journal.xacts[orig_xact].clone();
+        xact.posts.clear();
+        xact.item.flags |= ITEM_TEMP;
+        xact.item.date = Some(cx.report.post_date(cx.journal, post));
+        if let (Some(p), XactKind::Plain { payee, .. }) = (&new_payee, &mut xact.kind) {
+            *payee = p.clone();
+        }
+        let xid = cx.journal.xacts.len();
+        cx.journal.xacts.push(xact);
+
+        let mut temp = cx.journal.posts[post].clone();
+        temp.xact = Some(xid);
+        temp.item.flags |= ITEM_TEMP;
+        let prev = temp.account;
+        let tid = cx.journal.posts.len();
+        cx.journal.posts.push(temp);
+        cx.journal.xacts[xid].posts.push(tid);
+        if cx.report.has_post_xdata(post) {
+            let x = cx.report.post(post);
+            cx.report.with_post(tid, |t| *t = x);
+        }
+        match new_account {
+            Some(path) => {
+                let account = temp_account_from_path(cx, &path)?;
+                cx.journal.posts[tid].account = account;
+                cx.journal.accounts[account].posts.push(tid);
+                let flags = cx.journal.accounts[prev].flags;
+                cx.journal.accounts[account].flags |= flags;
+                if cx.report.has_account_xdata(prev) {
+                    let prev_x = cx.report.account(prev).flags;
+                    cx.report.with_account(account, |a| a.flags |= prev_x);
+                }
+            }
+            None => cx.journal.accounts[prev].posts.push(tid),
+        }
+        self.next.handle(cx, tid)
+    }
+
+    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
+        self.next.flush(cx)
+    }
+}
+

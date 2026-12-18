@@ -117,6 +117,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때(10 이후)
 
-- 사슬에 아직 없는 것: balance 의 `--unrealized`(changed_value_posts 의 계정 보고 경로·cost baseline), `rewrite_posts`, `--inject`, `--group-by`(post_splitter), `-H` 의 `nail_down`. `-X` 일 때 정렬 키를 통화 변환하는 단계(`convert_sort_values_for_exchange`)도 없다.
+- 사슬에 아직 없는 것: balance 의 `--unrealized`(changed_value_posts 의 계정 보고 경로·cost baseline), `--inject`, `--group-by`(post_splitter). `-X` 일 때 정렬 키를 통화 변환하는 단계(`convert_sort_values_for_exchange`)도 없다.
+- `--payee-rewrite`·`--account-rewrite` 는 `transfer::RewritePosts`(늘 사슬에 있고 규칙이 없으면 그대로 넘김). `-H` 의 `nail_down` 은 report 함수로, commodity 에 계산된 `value_expr` annotation 을 붙인다. 그 식(과 `((expr))` lot)은 `cli::run` 이 꽂는 `expr::valuation_price` 훅으로 평가한다.
 - (14 에서 반영됨) 목록 네 명령은 `report::lists` + `command::run` 의 `Kind::Quick`. commodities 는 기호 문자열로 묶어(원본 `commodity_compare`) lot 이 기본 commodity 와 한 줄이 된다.
 - 12: `-s` 는 `SubtotalPosts`, `-n`/`--depth` 는 `CollapsePosts` 로 동작한다(`--collapse-if-zero` 포함).

@@ -200,6 +200,10 @@ impl<'s> Report<'s> {
         self.accounts.borrow().get(&id).cloned().unwrap_or_default()
     }
 
+    pub fn has_account_xdata(&self, id: AccountId) -> bool {
+        self.accounts.borrow().contains_key(&id)
+    }
+
     pub fn with_account<R>(&self, id: AccountId, f: impl FnOnce(&mut AccountX) -> R) -> R {
         f(self.accounts.borrow_mut().entry(id).or_default())
     }

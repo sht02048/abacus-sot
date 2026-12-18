@@ -134,6 +134,7 @@ pub fn execute_command_wrapper(sess: &mut Session, args: Vec<String>, at_repl: b
 }
 
 pub fn run(args: Vec<String>) -> i32 {
+    crate::pool::set_value_expr_hook(Some(std::rc::Rc::new(crate::expr::valuation_price)));
     let early = handle_debug_options(&args);
     let env: Vec<(String, String)> = std::env::vars_os()
         .map(|(k, v)| (k.to_string_lossy().into_owned(), v.to_string_lossy().into_owned()))

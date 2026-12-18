@@ -22,7 +22,7 @@ const FUNCTIONS: &[&str] = &[
     "amount_expr", "ansify_if", "abs", "account_prefix", "account_suffix", "account_skip_prefix",
     "account_skip_suffix", "black", "blink", "blue", "bold", "cyan", "commodity", "ceiling", "display_amount",
     "display_total", "display_account", "date", "format_date", "format_datetime", "floor", "get_at", "green",
-    "is_seq", "justify", "join", "market", "magenta", "null", "now", "options", "percent", "post", "quoted", "quoted_rfc",
+    "is_seq", "justify", "join", "market", "magenta", "nail_down", "null", "now", "options", "percent", "post", "quoted", "quoted_rfc",
     "quantity", "rounded", "roundto_commodity", "red", "round", "roundto", "scrub", "strip", "should_bold",
     "truncate", "truncated", "total_expr", "today", "trim", "to_boolean", "to_int", "to_amount", "to_string",
     "underline", "unround", "unrounded", "value_date", "white", "yellow",
@@ -143,6 +143,40 @@ fn scrub(env: &Env, rep: &Report, result: Value) -> Result<Value> {
 
 fn split_account(name: &str) -> Vec<&str> {
     name.split(':').collect()
+}
+
+/// `-H`: fixes each amount's per-unit value at `market` with a calculated valuation
+/// expression on its commodity, so later valuation returns that value.
+fn nail_down(a0: &Value, a1: &Value) -> Result<Value> {
+    match a0 {
+        Value::Amount(tmp) => {
+            let Some(comm) = tmp.commodity().filter(|_| !tmp.is_realzero()) else { return Ok(a0.clone()) };
+            let price = match a1.strip_annotations() {
+                Value::Balance(b) => match b.commodity_amount(Some(comm))? {
+                    Some(a) => a,
+                    None if b.amounts().count() == 1 => b.amounts().next().expect("one amount").clone(),
+                    None => return Ok(a0.clone()),
+                },
+                other => other.to_amount()?,
+            };
+            let per_unit = price.unrounded().divided_by(&tmp.number())?;
+            let mut details = crate::annotate::Annotation::default();
+            details.value_expr = Some(Op::value(Value::Amount(per_unit)).to_text());
+            details.add_flags(crate::annotate::VALUE_EXPR_CALCULATED);
+            let base = comm.referent();
+            Ok(Value::Amount(tmp.with_commodity(Some(crate::pool::find_or_create_annotated(&base, &details)))))
+        }
+        Value::Balance(b) => {
+            let mut total = Value::Null;
+            for a in b.amounts() {
+                let v = nail_down(&Value::Amount(a.clone()), a1)?;
+                super::add_or_set_value(&mut total, &v)?;
+            }
+            Ok(total)
+        }
+        Value::Sequence(items) => Ok(Value::Sequence(items.iter().map(|v| nail_down(v, a1)).collect::<Result<_>>()?)),
+        other => Err(Error::new(format!("Attempting to nail down {}", other.label()))),
+    }
 }
 
 pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<Value> {
@@ -316,6 +350,11 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
             Value::Amount(a) => Value::Amount(a.ceilinged()),
             other => other,
         },
+        "nail_down" => {
+            let a0 = args.get(env, 0, locus)?;
+            let a1 = args.get(env, 1, locus)?;
+            nail_down(&a0, &a1)?
+        }
         "market" => {
             let mut v = args.get(env, 0, locus)?;
             let moment = match args.opt(env, 1, locus)? {
