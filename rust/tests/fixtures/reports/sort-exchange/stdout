@@ -1,0 +1,14 @@
+26-Feb-05 Buy                   Assets:Cash                 $-25.00      $-25.00
+26-Jan-05 Buy                   Assets:Cash                 $-20.00      $-45.00
+26-Feb-07 Lot                   Assets:Cash                 $-14.00      $-59.00
+26-Feb-06 Swap                  Assets:Cash                 $-11.00      $-70.00
+                                Assets:Euro                  $11.00      $-59.00
+26-Feb-05 Buy                   Assets:Broker                $25.00      $-34.00
+26-Feb-07 Commodities revalued  <Revalued>                  $-11.00      $-45.00
+26-Feb-07 Lot                   Assets:Broker                $14.00      $-31.00
+26-Jan-05 Buy                   <Adjustment>                 $-8.00      $-39.00
+                                Assets:Broker                $20.00      $-19.00
+26-Feb-01 Commodities revalued  <Revalued>                   $40.00       $21.00
+26-Feb-05 Commodities revalued  <Revalued>                   $20.00       $41.00
+26-Feb-07 Commodities revalued  <Revalued>                  $-44.00       $-3.00
+26-Mar-01 Commodities revalued  <Revalued>                   $64.00       $61.00

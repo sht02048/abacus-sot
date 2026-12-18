@@ -1,0 +1,1 @@
+-f t.dat --force-pager --pager nosuchpager bal

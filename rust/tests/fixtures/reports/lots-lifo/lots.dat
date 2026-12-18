@@ -1,0 +1,15 @@
+2026/01/01 Buy
+    Assets:Broker     10 AAPL {$100} [2026/01/01]
+    Assets:Cash
+
+2026/02/01 Buy
+    Assets:Broker     5 AAPL {$120} [2026/02/01]
+    Assets:Cash
+
+2026/03/01 Buy
+    Assets:Broker     5 AAPL {$90}
+    Assets:Cash
+
+2026/03/05 Buy
+    Assets:Broker     2 MSFT {$300} [2026/01/15]
+    Assets:Cash

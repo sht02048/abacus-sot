@@ -1,0 +1,18 @@
+--- Input arguments ---
+("2026/01/05", "foo", "code", "12", "note", "hi", "to", "Expenses", "10", "USD", "from", "Assets")
+
+--- Transaction template ---
+Date:       <today>
+Code:       12
+Note:       hi
+Payee mask: foo
+
+[Posting "to"]
+  Account mask: Expenses
+  Amount:       10
+
+[Posting "to"]
+  Account mask: USD
+
+[Posting "from"]
+  Account mask: Assets

@@ -1,0 +1,4 @@
+While evaluating value expression:
+  (1 + x)
+       ^
+Error: Unknown identifier 'x'

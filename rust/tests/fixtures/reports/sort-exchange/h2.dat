@@ -1,0 +1,20 @@
+P 2026/01/01 AAPL $10
+P 2026/02/01 AAPL $20
+P 2026/03/01 AAPL $30
+P 2026/01/01 EUR $1.10
+
+2026/01/05 Buy
+    Assets:Broker     2 AAPL
+    Assets:Cash      $-20
+
+2026/02/05 Buy
+    Assets:Broker     1 AAPL @ $25
+    Assets:Cash
+
+2026/02/06 Swap
+    Assets:Euro     10 EUR
+    Assets:Cash     $-11
+
+2026/02/07 Lot
+    Assets:Broker     1 AAPL ((2 * $7))
+    Assets:Cash      $-14

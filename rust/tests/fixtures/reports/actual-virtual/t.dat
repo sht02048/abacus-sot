@@ -1,0 +1,9 @@
+= /Food/
+    (Budget:Food)  -1
+
+2024/01/01 Grocer
+    Expenses:Food   10 USD
+    (Tracking)       3 USD
+    [Savings]        5 USD
+    [Assets:Cash]   -5 USD
+    Assets:Cash

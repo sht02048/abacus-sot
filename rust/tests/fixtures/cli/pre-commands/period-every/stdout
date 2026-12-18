@@ -1,0 +1,38 @@
+--- Period expression tokens ---
+TOK_EVERY: every
+TOK_INT: 2
+TOK_WEEKS: weeks
+TOK_SINCE: since
+TOK_DATE:  year 2026 month Jan day 1
+END_REACHED: <EOF>
+
+--- Before stabilization ---
+   range: from year 2026 month Jan day 1
+duration: 2 weeks
+
+--- After stabilization ---
+   range: from year 2026 month Jan day 1
+   start: 26-Jan-01
+duration: 2 weeks
+
+--- Sample dates in range (max. 20) ---
+ 1: 26-Jan-01 -- 26-Jan-14
+ 2: 26-Jan-15 -- 26-Jan-28
+ 3: 26-Jan-29 -- 26-Feb-11
+ 4: 26-Feb-12 -- 26-Feb-25
+ 5: 26-Feb-26 -- 26-Mar-11
+ 6: 26-Mar-12 -- 26-Mar-25
+ 7: 26-Mar-26 -- 26-Apr-08
+ 8: 26-Apr-09 -- 26-Apr-22
+ 9: 26-Apr-23 -- 26-May-06
+10: 26-May-07 -- 26-May-20
+11: 26-May-21 -- 26-Jun-03
+12: 26-Jun-04 -- 26-Jun-17
+13: 26-Jun-18 -- 26-Jul-01
+14: 26-Jul-02 -- 26-Jul-15
+15: 26-Jul-16 -- 26-Jul-29
+16: 26-Jul-30 -- 26-Aug-12
+17: 26-Aug-13 -- 26-Aug-26
+18: 26-Aug-27 -- 26-Sep-09
+19: 26-Sep-10 -- 26-Sep-23
+20: 26-Sep-24 -- 26-Oct-07

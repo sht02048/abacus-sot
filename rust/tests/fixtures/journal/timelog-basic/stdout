@@ -1,0 +1,11 @@
+2026/01/01 () Meeting  ;:tag1: note text
+    * Proj:A                                   3600s
+    * Assets:Time                             -3600s
+
+2026/01/02 Lunch
+    Expenses:Food                             10 USD
+    Assets:Cash
+
+2026/01/03 (done) Coding
+    Proj:B                                     6330s
+    Assets:Time                               -6330s

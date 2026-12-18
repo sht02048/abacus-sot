@@ -1,0 +1,8 @@
+26-Jan-05 Buy                   Assets:Broker                $20.00       $20.00
+                                Assets:Cash                 $-20.00            0
+26-Feb-05 Buy                   Assets:Broker                $25.00       $25.00
+                                Assets:Cash                 $-25.00            0
+26-Feb-06 Swap                  Assets:Euro                  $11.00       $11.00
+                                Assets:Cash                 $-11.00            0
+26-Feb-07 Lot                   Assets:Broker                $14.00       $14.00
+                                Assets:Cash                 $-14.00            0

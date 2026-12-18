@@ -1,0 +1,1 @@
+--now 2024-12-31 -f g.dat print --group-by payee

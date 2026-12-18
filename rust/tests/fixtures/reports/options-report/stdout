@@ -1,0 +1,15 @@
+===============================================================================
+[Global scope options]
+
+[Session scope options]
+                  --file = g.dat                                     -f
+
+[Report scope options]
+               --monthly                                             -M
+                   --now = 2024-12-31                                --now
+                --period = monthly                                   -M
+                  --sort = date                                      --sort
+            --sort-xacts =                                           ?normalize
+===============================================================================
+26-Jan-01 - 26-Jan-31  Expenses:Food                  20 USD       20 USD
+26-Feb-01 - 26-Feb-28  Expenses:Food                   7 USD       27 USD

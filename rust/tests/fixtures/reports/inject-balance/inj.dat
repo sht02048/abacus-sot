@@ -1,0 +1,9 @@
+2026/01/01 Opening
+    ; Budget: 50 USD
+    Assets:Cash        100 USD
+    Equity:Opening
+
+2026/01/05 Grocer
+    Expenses:Food       20 USD
+    ; Budget: 30 USD
+    Assets:Cash
