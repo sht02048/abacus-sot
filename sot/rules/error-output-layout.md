@@ -15,6 +15,7 @@ tags: [journal, cli]
 - posting 오류는 인용 줄 아래 오류 위치부터 `^` 를 찍는다. 일반 거래는 들여쓰기를 뺀 줄, 주기 거래는 원래 들여쓰기를 살린 줄을 인용한다.
 - 주기 거래 불균형은 finalize 때 위치 정보가 없어 맥락 줄 순서가 일반 거래와 다르다.
 - Boost lexical cast 문구 같은 라이브러리 문구도 글자 그대로 맞춘다.
+- 빈 맥락 문자열은 버퍼가 비어 있을 때만 흔적 없이 사라지고, 이미 맥락이 있으면 빈 줄이 된다(`add_error_context` 의 tellp 검사). 주기 거래 불균형에서 맨 앞 `While balancing transaction` 줄이 없는 이유다([error-contexts-periodic-unbalanced](../../rust/tests/fixtures/journal/error-contexts-periodic-unbalanced/)).
 
 ## 강제 수단
 

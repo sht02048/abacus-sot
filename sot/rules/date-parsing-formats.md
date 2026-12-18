@@ -12,6 +12,7 @@ tags: [journal]
 
 - Rust 날짜 라이브러리의 오류 문구를 쓰면 틀린다. 원본 문구를 재현한다.
 - `--input-date-format` 을 주면 구분자 변환을 끄고 그 형식을 맨 앞에 넣는다.
+- 숫자는 glibc strptime 식으로 읽는다: 한 자리 읽은 뒤 다음 자리를 붙이면 상한(`%m` 12, `%d` 31)을 넘을 때 멈춘다. 그래서 `%m/%d` 는 `2024/...` 를 `2` 로 읽고 `/` 에서 실패해 다음 형식으로 넘어가고, `24/01/15` 는 `%Y/%m/%d` 에서 24년이 되어 연도 범위 오류가 난다([date-formats-two-digit-year](../../rust/tests/fixtures/journal/date-formats-two-digit-year/)).
 
 ## 강제 수단
 

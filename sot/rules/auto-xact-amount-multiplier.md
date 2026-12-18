@@ -13,6 +13,7 @@ tags: [journal]
 - 계정 이름의 `$account` 같은 `$name` 은 일치한 posting 기준으로 치환한다.
 - 다른 자동 거래가 만든 posting 에는 다시 일치시키지 않지만, 균형용으로 생성된 posting 에는 일치시킨다.
 - 자동 거래 assertion 실패 메시지는 정규화한 식으로, 거래 안 `assert` 는 원문으로 찍혀 서로 다르다.
+- 조건 결과를 계정 이름별로 기억하는 건 조건이 계정 일치(`account =~`, `==`, `!`, `and`, `or`, `?:`)로만 되어 있을 때뿐이다. `expr amount > 5` 같은 조건까지 기억하면 같은 계정의 두 번째 posting 이 첫 결과를 따라가서 틀린다([auto-xact-amounts](../../rust/tests/fixtures/journal/auto-xact-amounts/)).
 
 ## 강제 수단
 
@@ -27,3 +28,4 @@ tags: [journal]
 - [src/xact.cc:1494-1517](../../src/xact.cc#L1494) — 배수/고정
 - [src/xact.cc:1545-1564](../../src/xact.cc#L1545) — $ 치환
 - [src/xact.cc:1477-1479](../../src/xact.cc#L1477) — 정규화된 식 출력
+- [src/xact.cc:1303-1342](../../src/xact.cc#L1303) — post_pred 가 못 다루는 연산자면 빠른 경로와 기억을 끈다
