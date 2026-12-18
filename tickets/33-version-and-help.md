@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 02
 
 # 33 --version 과 --help
@@ -30,3 +30,8 @@ fixture(모두 `rust/tests/fixtures/cli/` 아래):
 - sot/rules/out-of-scope.md
 - sot/rules/behavior-parity.md
 - sot/decisions/fixtures-recorded-on-linux.md
+
+## 메모
+
+- `version/`·`_smoke/version` 통과. `--version` 은 옵션이 처리되는 그 자리에서(명령 뒤, init·환경 변수 안이어도) 배너를 찍고 exit 0.
+- `help/` 는 원본처럼 `man 1 abacus` 를 실제로 실행한다. man 이 없는 환경(채점 환경, `PATH` 에 man 이 없을 때)에서는 통과하고, man 이 있는 맥에서는 man 의 출력이 달라 로컬 하네스에서 실패한다. `PATH=/nonexistent` 로 하네스 바이너리를 돌려 통과를 확인했다.

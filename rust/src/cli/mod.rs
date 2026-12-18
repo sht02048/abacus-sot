@@ -38,6 +38,21 @@ fn handle_debug_options(args: &[String]) -> Early {
     e
 }
 
+/// `--help`: shows `man 1 abacus` and exits 0 whatever happens. A missing `man` is
+/// reported the way the original's forked child does, with `perror("execlp: man")`.
+pub fn visit_man_page() -> ! {
+    let _ = std::io::stdout().flush();
+    match std::process::Command::new("man").args(["1", "abacus"]).status() {
+        Ok(_) => {}
+        Err(e) => {
+            let text = e.to_string();
+            let reason = text.split(" (os error").next().unwrap_or(&text);
+            let _ = writeln!(std::io::stderr(), "execlp: man: {}", reason);
+        }
+    }
+    std::process::exit(0)
+}
+
 /// Prints pending context lines and the message, after flushing stdout.
 pub fn report_error(e: &Error) {
     let _ = std::io::stdout().flush();

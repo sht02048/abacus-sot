@@ -88,7 +88,15 @@ impl Session {
         match defs()[i].name {
             // global
             "init_file_" | "args_only" | "debug_" | "options" | "script_" | "trace_" | "verbose" | "verify"
-            | "verify_memory" | "help" | "version" => {}
+            | "verify_memory" => {}
+            "version" => {
+                use std::io::Write;
+                let mut out = std::io::stdout();
+                let _ = out.write_all(msg::VERSION_BANNER.as_bytes());
+                let _ = out.flush();
+                std::process::exit(0);
+            }
+            "help" => crate::cli::visit_man_page(),
 
             // session
             "check_in_file_order" => self.journal.check_in_file_order = true,
