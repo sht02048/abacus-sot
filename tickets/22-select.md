@@ -26,3 +26,4 @@
 
 ## 메모
 - `group by` 절은 `--group-by` 옵션만 켠다. `--group-by`(post_splitter) 자체가 아직 사슬에 없어서 묶음 출력은 원본과 다르다(10 의 남은 항목).
+- 후속: `--group-by`(post_splitter)를 넣어 `group by` 절도 원본처럼 묶어 찍는다(reports/group-by-* fixture).
