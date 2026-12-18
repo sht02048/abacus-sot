@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 04, 10
 
 ## 포팅 전 동작
@@ -23,3 +23,6 @@
 ## 참조 SoT
 
 - [rules/format-string-language](../sot/rules/format-string-language.md)
+
+## 메모
+- `group by` 절은 `--group-by` 옵션만 켠다. `--group-by`(post_splitter) 자체가 아직 사슬에 없어서 묶음 출력은 원본과 다르다(10 의 남은 항목).

@@ -15,6 +15,7 @@ use super::posts::FormatPosts;
 use super::prices::{commodities_report, pricemap, restore_limit, strip_state_limit};
 use super::emacs::FormatEmacsPosts;
 use super::print::PrintXacts;
+use super::select::Source;
 use super::xml::FormatPtree;
 use super::stats::ReportStatistics;
 use super::Report;
@@ -136,6 +137,12 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         }
         "emacs" | "lisp" => Kind::Handler(Box::new(FormatEmacsPosts::default())),
         "xml" => Kind::Handler(Box::new(FormatPtree::default())),
+        "select" => match super::select::prepare(sess, args)? {
+            Source::Posts(fmt) => Kind::Posts(FormatPosts::new(&fmt, None, 0, None)?),
+            Source::Commodities(fmt) => Kind::Commodities(FormatPosts::new(&fmt, None, 0, None)?),
+            Source::Accounts(fmt) => Kind::Accounts(FormatAccounts::new(&fmt, None, 0, None)?),
+            Source::Xacts => Kind::Print(sess.opts.handled("raw")),
+        },
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
@@ -143,7 +150,9 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         "stats" => Kind::Quick(Box::new(ReportStatistics::default())),
         _ => return Ok(false),
     };
-    sess.parse_query_args(args, &format!("#{}", name))?;
+    if name != "select" {
+        sess.parse_query_args(args, &format!("#{}", name))?;
+    }
     let saved_limit = if matches!(kind, Kind::Commodities(_)) { strip_state_limit(&mut sess.opts) } else { None };
 
     let mut out = String::new();

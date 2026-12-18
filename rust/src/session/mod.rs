@@ -11,7 +11,7 @@ use crate::datetime::{self, Date, DateTime};
 use crate::journal::Journal;
 use crate::options::{formats, Options, BUDGET_NO_BUDGET};
 
-pub use normalize::{lexical_cast_int, lexical_cast_long};
+pub use normalize::{lexical_cast_int, lexical_cast_long, stdin_columns};
 pub use read::Failure;
 
 /// Report-level fields the option handlers write besides option values.

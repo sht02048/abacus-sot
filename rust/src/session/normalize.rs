@@ -86,7 +86,7 @@ fn parse_leeway_seconds(raw: &str) -> Result<i64> {
 }
 
 /// Terminal width of stdin, asked from `stty` since only std is available.
-fn stdin_columns() -> Option<i64> {
+pub fn stdin_columns() -> Option<i64> {
     if !std::io::stdin().is_terminal() {
         return None;
     }

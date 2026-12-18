@@ -21,6 +21,7 @@ pub mod prices;
 pub mod print;
 pub mod revalue;
 pub mod scoped;
+pub mod select;
 pub mod sort;
 pub mod stats;
 pub mod subtotal;
