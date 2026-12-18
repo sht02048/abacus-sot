@@ -27,7 +27,10 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 | `query.rs` | 보고 질의 → 식 트리(`Query::new(args, multiple_args).parse(subexpr)`), `sections`(show/only/bold/for) | query.cc |
 | `journal/` | `Journal`(arena: `accounts`·`posts`·`xacts`, 목록 `xact_list`·`auto_xacts`·`period_xacts`), `item`(상태·날짜·메모·태그 `Metadata`·`Position`), `account`, `post`(플래그·날짜 규칙), `xact`(`XactKind::Plain/Auto/Period`, `item_context`, `magnitude`), `finalize`(null 추론·2통화 가격·fixated·exchange·균형·`verify`), `auto`(`add_xact`·`extend_xact`·자동 거래 적용·태그 검사·`parse_item_tags`) | journal.cc, xact.cc, item.cc, post.cc, account.cc, metadata.cc |
 | `textual/` | 장부 파서: `mod`(줄 읽기·BOM/공백·줄 첫 글자 분기·오류 출력과 개수·`read_journal_file`), `directives`(account/commodity/payee/tag/apply/end/include/assert/check/eval/option/legacy A·C·D·N·P·Y), `xacts`(거래 머리줄·posting·cost·assertion/assignment·자동/주기 거래) | textual*.cc |
-| `cli.rs` | 임시 진입점: `-f`·`--now`·`--strict`·`--pedantic`·`--permissive`·`--input-date-format`·`-p` 만 해석하고 장부를 읽는다(02 가 교체) | main.cc 일부 |
+| `options/` | 옵션 레지스트리: `table`(원본 `lookup_option` 세 개를 순서 그대로 옮긴 표·`is_eq`·`OPT`/`OPT_ALT`/`OPT_`/`OPT_CH` 매칭), `mod`(`Options` 상태 `handled`/`value`/`source`, `MergedExpr`, 이름→id), `handlers`(`Session::option_on` = 원본 `DO()`/`DO_()` 본문, `OTHER(..).on` 연쇄), `process`(`find_option`·argv·환경 변수·장부 `--opt` 줄), `formats`(기본 형식 문자열) | option.cc/h, report.h, session.h, global.h |
+| `session/` | `Session` = global scope + session + 최상위 report 를 하나로: `init`(env → init 파일), `read`(`read_journal_files`: `~/.abacus`·price db·`-f` 차례 읽기, `Failure`), `normalize`(`normalize_options`: 색·pager·열 폭·`--period`·`--meta` 등) | global.cc, session.cc, report.cc 앞부분 |
+| `commands.rs` | 명령·pre-command 이름표(`lookup_command`·`lookup_precommand`)와 실행 진입점 `run_command`/`run_precommand`(아직 `source` 만 동작) | report.cc lookup COMMAND/PRECOMMAND |
+| `cli/` | `mod`(main 흐름: 조기 argv 스캔 → `Session::initialize` → `--now` 선스캔 → 옵션 → script/명령/REPL, 종료 코드), `msg`(옵션·초기화·명령 오류 문구 모음) | main.cc, global.cc |
 
 `amount_tests.rs` 는 numbers fixture 값을 라이브러리로 재현하는 단위 테스트다(rounding-ties 전부 포함).
 
@@ -42,7 +45,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때
 
-- 02: `--now` → `datetime::set_epoch`, `--time-colon` → `commodity::set_time_colon_by_default`(또는 h/m 에 `STYLE_TIME_COLON`), `--decimal-comma` → `commodity::set_decimal_comma_by_default`, `--base` → `pool::set_keep_base`, `--decimal-places N` → `pool::commodities()` 를 돌며 큰 자릿수만 N 으로 낮추고 `STYLE_NO_MIGRATE`.
+- (02 에서 반영됨) `--now` → `datetime::set_epoch`, `--time-colon` → `commodity::set_time_colon_by_default`(또는 h/m 에 `STYLE_TIME_COLON`), `--decimal-comma` → `commodity::set_decimal_comma_by_default`, `--base` → `pool::set_keep_base`, `--decimal-places N` → `pool::commodities()` 를 돌며 큰 자릿수만 N 으로 낮추고 `STYLE_NO_MIGRATE`.
 - 04/10: 표시는 `Amount::print(PRINT_*)`. 값이 표시상 0 이면 value 층이 commodity 없이 `0` 을 찍는다(`is_zero`). 정렬은 `balance::compare_by_commodity`. `-V`/`-X` 는 `Amount::value`/`Balance::value`, `-X A,B` 목록 처리는 value 층(원본 value.cc `exchange_commodities`).
 
 ## 장부 모델(01)
@@ -56,7 +59,25 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때(01 이후)
 
-- 02: `cli.rs` 를 옵션 표로 바꾼다. 장부 안 `--opt` 줄은 `ReadSettings::option_hook` 으로 넘어온다(false 면 `Illegal option --x`). 파일을 차례로 읽다 오류가 난 파일에서 멈추고 오류 개수로 끝나는 흐름은 `cli::read_journal` 에 있다.
+- 장부 안 `--opt` 줄은 `ReadSettings::option_hook` 으로 넘어온다(false 면 `Illegal option --x`). 이 훅은 `Session::read_file` 이 건다.
 - 04/10: 식 출력은 `Expr::print`·`Op::to_text`, 질의는 `query::Query`. 계정 합계는 `builtins::account_total`(보고용 xdata 없음, 확정 posting 합).
 - 12/20: 주기 거래는 `journal.period_xacts`, 기간은 `PeriodData::period`(`DateInterval`). `stabilize`·`find_period`·다음 구간 계산은 아직 없다(원본 times.cc 1783-2100).
 - 13: print 에 필요한 원문 정보는 `Post::amount_expr`·`assigned_amount`·`given_cost`·`Item::note`·`Metadata::from_note`·`POST_CALCULATED` 등으로 남아 있다.
+
+## 옵션과 세션(02)
+
+- 옵션 값은 `sess.opts` 에서 긴 이름으로 읽는다: `handled("flat")`, `value("date-format")`(원값, 없으면 빈 문자열), `str("x")`(비면 `No argument provided for --x` 오류, 원본 `HANDLER(x).str()`), `expr("amount")`(`--amount`·`--total`·`--display-*` 의 `MergedExpr`, 식 문자열은 `text()`). 없는 이름은 panic 이다.
+- 옵션을 켤 때는 `sess.option_on("limit", Some("?normalize"), Some("..."))`(값 있는 옵션) / `option_on("base", whence, None)`(플래그). 원본처럼 핸들러 본문 → 값 저장(핸들러가 값을 안 바꿨을 때만) → handled 순서다. 값만 바꾸는 `HANDLER(x).value = ...` 는 `opts.set_value`, `off()` 는 `opts.off`.
+- 기본값: 형식 옵션들(`balance-format`, `register-format`, …)과 `abbrev-len` 은 처음부터 handled 다(원본 CTOR 의 `on(none, ...)`). `price-exp` 는 값 `24` 지만 handled 아님.
+- 조회 순서: 명령줄 `CLI_SCOPES`(session → report → global), 장부·init 의 `--opt` 줄과 REPL 줄은 `JOURNAL_SCOPES`(global 없음), 환경 변수는 global 한 번 + session/report 한 번.
+- report 상태(`sess.report`): `terminus`(`--now`/`--end`), `origin`, `gain_from`, `budget_flags`(`BUDGET_*`). REPL·script 의 줄마다 push/pop 은 `opts.clone()` + `report.clone()` 을 저장했다가 `opts.restore_scope(&saved, Scope::Report)` 로 되돌린다(전역 상태를 바꾸는 옵션은 원본처럼 남는다).
+- 오류: 일반 오류는 `Failure::Error` → `cli::report_error`(맥락 줄 + `Error: `) → 1, 파싱 오류는 `Failure::Count(n)` → 종료 코드 n. 초기화(env·init) 단계의 일반 오류는 맥락 없이 `Exception during initialization: `.
+- `--date-format`·`--datetime-format` 은 `normalize_options` 가 `datetime::set_date_format` 으로 넘기고, 원본처럼 written(`Date::written`)과 printed(`datetime::printed_date`) 둘 다 바뀐다.
+
+## 이어받을 때(02 이후)
+
+- 04: 출력 스트림(`--output`, `--pager`; pager 는 `normalize_options` 뒤에도 handled 면 쓴다, `LESS` 는 `Session::new` 가 이미 넣음), `--truncate` 스타일(값 검증만 함), `--options` 출력(global.cc `report_options`)은 아직 없다. 열 폭은 `normalize_options` 가 `date-width`·`payee-width`… 값으로 채운다.
+- 10: `limit`·`only`·`display`·`period`·`sort`… 는 원본 핸들러대로 합쳐진 문자열이다. `--bold-if`·`--group-by`·`--revalued-total` 은 문자열만 저장한다(원본은 옵션 처리 때 식을 파싱해서 문법 오류가 그때 난다).
+- 명령 구현은 `commands::run_command`(장부 읽기·`normalize_options` 뒤)와 `run_precommand` 에 이름별로 더한다.
+- 30·32·33: `cli::run` 에서 `--script` 는 장부만 읽고 줄 실행 없이 끝나고, 명령이 없으면(REPL) 바로 0 이다. 줄 실행은 원본 `split_arguments` + `execute_command(at_repl)`(줄 옵션을 `JOURNAL_SCOPES` 로 처리, 장부는 다시 안 읽음) + push/pop 이 필요하다. `--version`·`--help` 핸들러는 비어 있다(`options/handlers.rs` 의 global 줄).
+- 15: price db 경로·`Transactions not allowed in price history file` 은 `read_journal_files` 에 있다. `--download`·`--getquote` 는 값만 있다. `--master-account`·`--day-break`·`--time-round`·`--lot-matching` 은 장부 쪽 필드가 없어 아직 반영하지 않는다.

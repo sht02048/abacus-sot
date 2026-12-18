@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 03
 
 # 02 옵션·환경 변수·init 파일·종료 코드
@@ -61,3 +61,12 @@ Rust 바이너리가 원본과 같은 옵션 해석·환경 변수·init 파일�
 - sot/terms/environment-variable-option.md
 - sot/terms/init-file.md
 - sot/terms/journal-file.md
+
+## 메모
+
+- 통과(이 티켓 fixture 70개 중): 28개. 남은 42개는 모두 stdout 차이뿐이고 stderr·exit_code 는 맞는다. bal/reg/print 출력(04·11·12·13), REPL 배너(`option-lookup/v`, 32·33), pager 출력(`terminal/force-pager`, 04)이 들어오면 판정한다. 옵션 흐름(env → init → 명령줄, init 탐색 순서, `--args-only`, 옛 이름, 빈 `ABACUS_FILE`, `-f` 덮어쓰기)은 `rust/src/options/tests.rs` 단위 테스트로 확인했다.
+- 전체: cli 38/106(15 → 38), journal 25/59, reports 5/140(2 → 5). 이전에 통과하던 fixture 는 그대로 통과한다(`pre-commands/source-no-journal`·`script/bad-journal` 이 깨지지 않도록 `source` pre-command 와 `--script` 의 장부 읽기는 넣었다).
+- 옵션 187개(global 11, session 26, report 150)를 원본 `lookup_option` 순서 그대로 등록했다. 별칭(`OPT_ALT`)·한 글자(`OPT_`/`OPT_CH`)도 같은 표에서 나온다.
+- 아직 없는 것(해당 티켓 몫): `--script` 줄 실행과 REPL(32), `--version`·`--help`(33), `--options` 출력·출력 스트림·pager 실행(04), 명령 실행(각 명령 티켓). `--master-account`·`--day-break`·`--time-round`·`--lot-matching` 은 장부 쪽 필드가 없어 값만 저장한다.
+- 질문: 원본은 stdin 터미널 폭을 ioctl 로 읽는데 C 연결이 금지돼 있다. 임시 선택: stdin 이 터미널일 때만 `stty size` 를 실행해 열 수를 읽는다. fixture 는 stdin 이 파이프라 80 으로 떨어져 영향이 없다.
+- 질문: `--bold-if`·`--group-by`·`--revalued-total` 은 원본에서 옵션 처리 때 식을 파싱해 문법 오류가 그 자리에서 난다. 임시 선택: 문자열만 저장하고 파싱은 사용하는 티켓(10)에 맡긴다.

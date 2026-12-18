@@ -112,6 +112,11 @@ pub fn current_dir() -> PathBuf {
 }
 
 fn absolute(path: &Path) -> PathBuf {
+    if path.as_os_str().is_empty() {
+        let mut dir = current_dir().into_os_string();
+        dir.push("/");
+        return dir.into();
+    }
     let p = if path.is_absolute() {
         path.to_path_buf()
     } else {

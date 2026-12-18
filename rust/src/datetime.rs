@@ -66,8 +66,11 @@ impl Date {
         Date { days: self.days + n }
     }
 
-    /// `%Y/%m/%d`, the form used when writing lot dates and journal output.
+    /// `%Y/%m/%d` (or `--date-format`), the form used when writing lot dates and journal output.
     pub fn written(self) -> String {
+        if let Some(f) = date_format() {
+            return self.format(&f);
+        }
         let (y, m, d) = self.ymd();
         format!("{:04}/{:02}/{:02}", y, m, d)
     }
@@ -104,8 +107,10 @@ impl DateTime {
     }
 
     pub fn written(self) -> String {
-        let (h, m, s) = self.hms();
-        format!("{} {:02}:{:02}:{:02}", self.date().written(), h, m, s)
+        if let Some(f) = datetime_format() {
+            return self.format(&f);
+        }
+        self.format("%Y/%m/%d %H:%M:%S")
     }
 }
 
@@ -123,6 +128,69 @@ impl fmt::Display for DateTime {
 
 thread_local! {
     static EPOCH: Cell<Option<DateTime>> = const { Cell::new(None) };
+    static DATE_FORMAT: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+    static DATETIME_FORMAT: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+}
+
+/// `--date-format`: replaces both the written and the printed date form.
+pub fn set_date_format(fmt: &str) {
+    DATE_FORMAT.with(|f| *f.borrow_mut() = Some(fmt.to_string()));
+}
+
+pub fn date_format() -> Option<String> {
+    DATE_FORMAT.with(|f| f.borrow().clone())
+}
+
+/// `--datetime-format`: replaces both the written and the printed date-time form.
+pub fn set_datetime_format(fmt: &str) {
+    DATETIME_FORMAT.with(|f| *f.borrow_mut() = Some(fmt.to_string()));
+}
+
+pub fn datetime_format() -> Option<String> {
+    DATETIME_FORMAT.with(|f| f.borrow().clone())
+}
+
+/// The display form (`FMT_PRINTED`), `%y-%b-%d` unless `--date-format` is given.
+pub fn printed_date(d: Date) -> String {
+    d.format(&date_format().unwrap_or_else(|| "%y-%b-%d".to_string()))
+}
+
+pub fn printed_datetime(t: DateTime) -> String {
+    t.format(&datetime_format().unwrap_or_else(|| "%y-%b-%d %H:%M:%S".to_string()))
+}
+
+/// A date followed by ` ` or `@` and a time of day (`2018/12/16@08:12:33`); `None` for
+/// anything else, including period expressions.
+pub fn try_parse_datetime(s: &str) -> Option<DateTime> {
+    if s.len() > 127 {
+        return None;
+    }
+    let sep = s.find([' ', '@'])?;
+    let day = parse_date(&s[..sep]).ok()?;
+    let secs = parse_time_of_day(&s[sep + 1..])?;
+    Some(DateTime::from_unix(DateTime::from_date(day).unix() + secs))
+}
+
+/// `H[:M[:S[.fraction]]]` with an optional leading `-`, as seconds.
+fn parse_time_of_day(s: &str) -> Option<i64> {
+    let (neg, body) = match s.strip_prefix('-') {
+        Some(r) => (true, r),
+        None => (false, s),
+    };
+    let mut parts = body.split(':');
+    let mut total = 0i64;
+    for (k, mult) in [3600i64, 60, 1].iter().enumerate() {
+        let Some(p) = parts.next() else { break };
+        let p = if k == 2 { p.split('.').next().unwrap_or("") } else { p };
+        if p.is_empty() || !p.bytes().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        total += p.parse::<i64>().ok()? * mult;
+    }
+    if parts.next().is_some() {
+        return None;
+    }
+    Some(if neg { -total } else { total })
 }
 
 /// Sets the `--now` override that `current_time()` returns.
