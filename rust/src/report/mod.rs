@@ -10,6 +10,7 @@ pub mod anon;
 pub mod args;
 pub mod chain;
 pub mod command;
+pub mod equity;
 pub mod filters;
 pub mod functions;
 pub mod lists;

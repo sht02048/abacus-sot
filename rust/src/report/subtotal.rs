@@ -19,19 +19,19 @@ use super::{
     POST_EXT_COMPOUND,
 };
 
-struct AcctValue {
-    account: AccountId,
-    value: Value,
-    is_virtual: bool,
-    must_balance: bool,
+pub(super) struct AcctValue {
+    pub account: AccountId,
+    pub value: Value,
+    pub is_virtual: bool,
+    pub must_balance: bool,
 }
 
 /// The accumulator of `subtotal_posts`: one value per account (virtual postings kept
 /// apart), reported as one generated transaction.
 #[derive(Default)]
 pub struct Subtotals {
-    component_posts: Vec<PostId>,
-    values: BTreeMap<String, AcctValue>,
+    pub(super) component_posts: Vec<PostId>,
+    pub(super) values: BTreeMap<String, AcctValue>,
 }
 
 impl Subtotals {

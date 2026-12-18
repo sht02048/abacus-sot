@@ -13,6 +13,7 @@ use crate::times::DateInterval;
 use crate::value::Value;
 
 use super::anon::AnonymizePosts;
+use super::equity::PostsAsEquity;
 use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
 use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
 use super::subtotal::{ByPayeePosts, DayOfWeekPosts, IntervalPosts, SubtotalPosts, Subtotals};
@@ -325,7 +326,9 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
             let depth = if report.handled("depth") { lexical_cast_int(report.opts.str("depth")?)? as u16 as usize } else { 0 };
             handler = Box::new(CollapsePosts::new(depth, report.handled("collapse-if-zero"), handler));
         }
-        if report.handled("subtotal") && !report.handled("equity") {
+        if report.handled("equity") {
+            handler = Box::new(PostsAsEquity::new(report.handled("unround"), handler));
+        } else if report.handled("subtotal") {
             handler = Box::new(SubtotalPosts { subtotals: Subtotals::default(), next: handler });
         }
     }

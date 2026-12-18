@@ -62,7 +62,7 @@ enum Kind {
     Posts(FormatPosts),
     Commodities(FormatPosts),
     Accounts(FormatAccounts),
-    Print,
+    Print(bool),
     Quick(Handler),
 }
 
@@ -112,7 +112,11 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             write_output(sess, &out)?;
             return Ok(true);
         }
-        "print" => Kind::Print,
+        "print" => Kind::Print(sess.opts.handled("raw")),
+        "equity" => {
+            sess.option_on("generated", Some("#equity"), None)?;
+            Kind::Print(false)
+        }
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
@@ -131,7 +135,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
             Kind::Commodities(h) => commodities_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),
-            Kind::Print => posts_report(&mut cx, Box::new(PrintXacts::raw(report.handled("raw")))),
+            Kind::Print(raw) => posts_report(&mut cx, Box::new(PrintXacts::raw(raw))),
             Kind::Quick(h) => posts_report_quick(&mut cx, h),
         }
     };
