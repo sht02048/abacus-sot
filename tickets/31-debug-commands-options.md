@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02
 
 # 31 디버그 명령(echo·reload)과 디버그 옵션(--debug·--verify·--trace·--verbose)
@@ -30,3 +30,8 @@ fixture(모두 `rust/tests/fixtures/cli/` 아래):
 - sot/decisions/no-replicate-pathological.md
 - sot/rules/pre-command-reads-init.md
 - sot/terms/debug-command.md
+
+## 메모
+
+- 합격 기준 fixture 는 모두 통과. 인자 없는 `echo` 는 원본처럼 `Error: Too few arguments to function`(exit 1).
+- `-v`·`--verbose`·`--trace N` 의 로그 줄(`[INFO]`·`[TRACE]`, 경과 시간 포함)은 찍지 않는다(목표 밖).

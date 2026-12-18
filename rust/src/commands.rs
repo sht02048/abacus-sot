@@ -49,9 +49,14 @@ pub fn lookup_precommand(verb: &str) -> Option<&'static str> {
     PRECOMMANDS.iter().copied().find(|name| is_eq(verb, name))
 }
 
-/// Runs a command whose journal is already read and options normalized. Commands are
-/// implemented by their own tickets; the others produce no output yet.
+/// Runs a command whose journal is already read and options normalized.
 pub fn run_command(sess: &mut Session, name: &str, args: &[String]) -> Result<(), Failure> {
+    if name == "reload" {
+        let aux = sess.journal.use_aux_date;
+        sess.journal = crate::journal::Journal::new();
+        sess.journal.use_aux_date = aux;
+        return sess.read_journal_files();
+    }
     crate::report::command::run(sess, name, args)?;
     Ok(())
 }

@@ -153,6 +153,11 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             None => return Ok(true),
         },
         "convert" => Kind::Convert(args.to_vec()),
+        "echo" => {
+            let first = args.first().ok_or_else(|| Error::new("Too few arguments to function"))?;
+            write_output(sess, &format!("{}\n", first))?;
+            return Ok(true);
+        }
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
