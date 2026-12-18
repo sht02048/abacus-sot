@@ -5,8 +5,8 @@
 use crate::datetime::Date;
 use crate::error::{add_error_context, Error, Result};
 use crate::expr::Expr;
-use crate::journal::account::ACCOUNT_TEMP;
-use crate::journal::item::ITEM_TEMP;
+use crate::journal::account::{ACCOUNT_GENERATED, ACCOUNT_TEMP};
+use crate::journal::item::{ITEM_GENERATED, ITEM_TEMP};
 use crate::journal::xact::XactKind;
 use crate::journal::{AccountId, ObjRef, PostId};
 use crate::value::Value;
@@ -216,6 +216,69 @@ impl PostHandler for RewritePosts {
             None => cx.journal.accounts[prev].posts.push(tid),
         }
         self.next.handle(cx, tid)
+    }
+
+    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
+        self.next.flush(cx)
+    }
+}
+
+/// `inject_posts` (`--inject TAG,...`): a posting or, once per transaction, its
+/// transaction carrying a tag with a value is preceded by a generated posting of that
+/// value to a temporary account named after the tag. As in the original, the generated
+/// posting stays listed under the source posting's account.
+pub struct InjectPosts {
+    tags: Vec<(String, Option<AccountId>, std::collections::HashSet<crate::journal::XactId>)>,
+    next: Handler,
+}
+
+impl InjectPosts {
+    pub fn new(list: &str, next: Handler) -> InjectPosts {
+        let tags = list.split(',').filter(|t| !t.is_empty()).map(|t| (t.to_string(), None, Default::default())).collect();
+        InjectPosts { tags, next }
+    }
+}
+
+impl PostHandler for InjectPosts {
+    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
+        for i in 0..self.tags.len() {
+            if self.tags[i].1.is_none() {
+                let account = temp_account_from_path(cx, &self.tags[i].0)?;
+                cx.journal.accounts[account].flags |= ACCOUNT_GENERATED;
+                self.tags[i].1 = Some(account);
+            }
+        }
+        let orig_xact = cx.journal.posts[post].xact.expect("posting in a transaction");
+        for (tag, account, seen) in &mut self.tags {
+            let mut value = cx.journal.posts[post].item.get_tag(tag).and_then(|t| t.value.clone());
+            if value.is_none() && !seen.contains(&orig_xact) {
+                value = cx.journal.xacts[orig_xact].item.get_tag(tag).and_then(|t| t.value.clone());
+                if value.is_some() {
+                    seen.insert(orig_xact);
+                }
+            }
+            let Some(value) = value else { continue };
+
+            let mut xact = cx.journal.xacts[orig_xact].clone();
+            xact.posts.clear();
+            xact.item.flags |= ITEM_TEMP | ITEM_GENERATED;
+            xact.item.date = Some(cx.report.post_date(cx.journal, post));
+            let xid = cx.journal.xacts.len();
+            cx.journal.xacts.push(xact);
+
+            let mut temp = cx.journal.posts[post].clone();
+            temp.xact = Some(xid);
+            temp.item.flags |= ITEM_TEMP | ITEM_GENERATED;
+            let source_account = temp.account;
+            temp.account = account.expect("created above");
+            temp.amount = Some(value.to_amount()?);
+            let tid = cx.journal.posts.len();
+            cx.journal.posts.push(temp);
+            cx.journal.xacts[xid].posts.push(tid);
+            cx.journal.accounts[source_account].posts.push(tid);
+            self.next.handle(cx, tid)?;
+        }
+        self.next.handle(cx, post)
     }
 
     fn flush(&mut self, cx: &mut Ctx) -> Result<()> {

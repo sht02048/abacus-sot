@@ -19,7 +19,7 @@ use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
 use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
 use super::subtotal::{ByPayeePosts, DayOfWeekPosts, IntervalPosts, SubtotalPosts, Subtotals};
 use super::group::{ChainFactory, PostFlush, PostSplitter};
-use super::transfer::{Element, RewritePosts, TransferDetails};
+use super::transfer::{Element, InjectPosts, RewritePosts, TransferDetails};
 use super::{add_or_set_value, Report, ACCOUNT_EXT_VISITED, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_MATCHES, POST_EXT_VISITED};
 
 /// What every handler works with: the journal (generated postings are added to its
@@ -364,6 +364,9 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
     handler = Box::new(RewritePosts::new(handler));
     if report.handled("related") {
         handler = Box::new(RelatedPosts::new(report.handled("related-all"), handler));
+    }
+    if report.handled("inject") {
+        handler = Box::new(InjectPosts::new(report.opts.str("inject")?, handler));
     }
     Ok(handler)
 }
