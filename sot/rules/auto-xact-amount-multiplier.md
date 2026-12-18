@@ -1,0 +1,27 @@
+---
+type: rule
+title: 자동 거래 금액: 무기호는 배수, 기호는 고정
+description: 자동 거래 템플릿 금액은 commodity 가 없으면 일치 금액의 배수, 있으면 고정 금액이다.
+status: draft
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
+tags: [journal]
+---
+
+자동 거래 조건은 거래가 아니라 posting 마다 평가하고, 일치한 posting 마다 템플릿 posting 을 만든다. 템플릿 금액에 commodity 가 없으면 일치한 posting 금액에 곱하고(commodity 도 그쪽을 따름), 있으면 그 금액을 그대로 쓴다.
+
+## 함정
+
+- 계정 이름의 `$account` 같은 `$name` 은 일치한 posting 기준으로 치환한다.
+- 다른 자동 거래가 만든 posting 에는 다시 일치시키지 않지만, 균형용으로 생성된 posting 에는 일치시킨다.
+- 자동 거래 assertion 실패 메시지는 정규화한 식으로, 거래 안 `assert` 는 원문으로 찍혀 서로 다르다.
+
+## 강제 수단
+
+- fixture(예정): auto-xact-amounts — 배수·고정·`$account`·assertion 메시지 4개. 참고 `abacus-lab/B/t11c_auto_mult.dat`, `t47_auto_state.dat`, `t48_auto_assert.dat`, `t29_assert_dir.dat`
+
+## 근거
+
+- [src/xact.cc:1406-1415](../../src/xact.cc#L1406) — 생성 posting 제외 규칙
+- [src/xact.cc:1494-1517](../../src/xact.cc#L1494) — 배수/고정
+- [src/xact.cc:1545-1564](../../src/xact.cc#L1545) — $ 치환
+- [src/xact.cc:1477-1479](../../src/xact.cc#L1477) — 정규화된 식 출력

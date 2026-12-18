@@ -1,0 +1,31 @@
+---
+type: rule
+title: format 문자열 언어
+description: format 지시자·이스케이프·%/ 분할·%$N 참조를 원본 엔진대로 구현한다.
+status: draft
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
+tags: [reports]
+---
+
+format 지시자는 `%[-][min][.max]` 뒤에 `(expr)`, `{expr}`, 한 글자 단축, `$N`, `%%` 가 온다. `%/` 로 나누면 register 는 첫 줄/다음 줄/거래 사이, balance 는 계정 줄/합계 줄/구분선 형식이 된다. 기본 출력도 이 엔진으로 나오므로([기본 format](../decisions/default-formats-as-data.md)) 엔진을 정확히 옮긴다.
+
+## 함정
+
+- `.max` 만 주면 min=max 다. `{}` 는 justify(scrub()) 로 감싼다.
+- 뒤쪽 형식의 `%$N` 은 첫 형식의 N 번째 식을 복사한다.
+- balance 합계는 구분선 형식 → 합계 줄 순서다. `%/` 가 없으면 합계 줄도 같은 형식에 계정 이름은 빈 문자열이다.
+- 형식 끝에 `\n` 이 없으면 줄바꿈 없이 이어 붙는다. 형식 오류는 exit 1.
+
+## 강제 수단
+
+- fixture(예정): format-shortcuts — 단축 글자 각각.
+- fixture(예정): format-split — `%/` 2분할·3분할.
+- fixture(예정): format-errors — 형식 오류 stderr 4개. 참고 `abacus-lab/C/t.dat`
+
+## 근거
+
+- [src/format.cc:90-107](../../src/format.cc#L90) — 단축 표
+- [src/format.cc:156-451](../../src/format.cc#L156) — 파서
+- [src/format.cc:455-537](../../src/format.cc#L455) — 평가
+- [src/output.cc:62-97](../../src/output.cc#L62) — %/ 분할
+- [src/output.cc:306-337](../../src/output.cc#L306) — 합계·구분선

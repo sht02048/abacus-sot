@@ -1,0 +1,33 @@
+---
+type: rule
+title: 오류 출력의 맥락 줄 순서와 접두어
+description: stderr 는 맥락 줄을 쌓인 순서로 찍고 Error: 를 붙인다. 초기화 오류는 접두어가 다르다.
+status: draft
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
+tags: [journal, cli]
+---
+
+오류 출력은 쌓인 맥락 줄(include 체인 → 파일·줄 → 종류별 맥락)을 순서대로 찍은 뒤 `Error: ` 와 메시지를 찍는다. 환경 변수나 init 파일 처리 중(전역 scope 가 아직 없을 때)의 예외는 맥락 없이 `Exception during initialization: ` 접두어만 붙는다. 이 순서·접두어·인용 모양이 stderr 비교 대상이다.
+
+## 함정
+
+- 파일 경로는 상대 경로로 줘도 절대 경로로 찍는다. 어떤 문구는 따옴표가 두 겹이 된다.
+- 거래 불균형 맥락은 소스 원문을 `> ` 접두로 인용하고 남은 금액과 맞출 금액(양수 posting 합)을 찍는다.
+- posting 오류는 인용 줄 아래 오류 위치부터 `^` 를 찍는다. 일반 거래는 들여쓰기를 뺀 줄, 주기 거래는 원래 들여쓰기를 살린 줄을 인용한다.
+- 주기 거래 불균형은 finalize 때 위치 정보가 없어 맥락 줄 순서가 일반 거래와 다르다.
+- Boost lexical cast 문구 같은 라이브러리 문구도 글자 그대로 맞춘다.
+
+## 강제 수단
+
+- fixture(예정): error-contexts — 불균형·posting·주기·include·pedantic 오류 stderr 5개. 참고 `abacus-lab/B/t02_multi_err.dat`, `t10_assert.dat`, `t12c_period_assert.dat`, `t15_include_main.dat`, `t40_strict_tags.dat`
+- fixture(예정): init-vs-cli-error — 같은 잘못된 값을 환경 변수와 명령줄로 줌. 참고 `abacus-lab/D/`
+- Rust 오류 문자열 상수는 한 모듈에 모은다(예정).
+
+## 근거
+
+- [src/error.cc:45-66](../../src/error.cc#L45) — line_context
+- [src/item.cc:504-529](../../src/item.cc#L504) — item_context
+- [src/global.cc:176-188](../../src/global.cc#L176) — report_error
+- [src/main.cc:191](../../src/main.cc#L191) — 초기화 예외 접두어
+- [src/xact.cc:928-933](../../src/xact.cc#L928) — 불균형 맥락
+- [src/textual_xacts.cc:299-303](../../src/textual_xacts.cc#L299) — 주기 거래 맥락
