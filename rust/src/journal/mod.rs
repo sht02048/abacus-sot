@@ -87,6 +87,10 @@ pub struct Journal {
     pub checksum_map: HashMap<String, XactId>,
     pub value_expr: Option<String>,
     pub lot_matching: lots::LotPolicy,
+    /// `--day-break`: timelog entries are split at midnight.
+    pub day_break: bool,
+    /// `--time-round MINUTES` in seconds: timelog durations round up to it.
+    pub time_round: i64,
     /// Set while reading; `None` outside parsing.
     pub current: Option<ParseLocation>,
 }

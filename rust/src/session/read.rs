@@ -123,6 +123,16 @@ impl Session {
 
         let o = &self.opts;
         let j = &mut self.journal;
+        if o.handled("day-break") {
+            j.day_break = true;
+        }
+        if o.handled("time-round") {
+            let minutes = o.str("time-round")?.trim().parse::<i64>().map_err(|_| Error::new(msg::STOI))?;
+            if minutes <= 0 || minutes > i32::MAX as i64 / 60 {
+                return Err(Failure::Error(Error::new("time_round value too large")));
+            }
+            j.time_round = minutes * 60;
+        }
         if o.handled("recursive-aliases") {
             j.recursive_aliases = true;
         }

@@ -42,7 +42,7 @@ fn checked_kind(c: char) -> CheckKind {
 }
 
 impl<'a, 'h> Instance<'a, 'h> {
-    fn position(&mut self) -> Position {
+    pub(super) fn position(&mut self) -> Position {
         let sequence = self.next_sequence();
         Position {
             pathname: self.pathname.clone(),
@@ -54,7 +54,7 @@ impl<'a, 'h> Instance<'a, 'h> {
         }
     }
 
-    fn append_note(&mut self, obj: ObjRef, text: &str, overwrite: bool) -> Result<()> {
+    pub(super) fn append_note(&mut self, obj: ObjRef, text: &str, overwrite: bool) -> Result<()> {
         let item = match obj {
             ObjRef::Xact(x) => &mut self.journal.xacts[x].item,
             ObjRef::Post(p) => &mut self.journal.posts[p].item,

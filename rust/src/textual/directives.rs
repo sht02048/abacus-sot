@@ -223,13 +223,6 @@ impl<'a, 'h> Instance<'a, 'h> {
         Ok(())
     }
 
-    pub(super) fn clock_directive(&mut self, line: &str) -> Result<()> {
-        if line.len() < 21 {
-            return Err(Error::new("Clock-in/out directive is too short"));
-        }
-        datetime::parse_datetime(line.get(2..21).unwrap_or("")).map_err(Error::new)?;
-        Ok(())
-    }
 
     fn rewrite_directive(&mut self, line: &str, payee: bool) -> Result<()> {
         let p = skip_ws(line);
@@ -591,6 +584,8 @@ impl<'a, 'h> Instance<'a, 'h> {
                     apply_stack: vec![Application { label: "account".into(), value: ApplyValue::Account(master), saved_year: None }],
                     parent_apps,
                     parents,
+                    linebuf: Default::default(),
+                    timelog: Vec::new(),
                 };
                 child.parse();
                 child.counts

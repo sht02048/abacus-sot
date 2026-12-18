@@ -1,4 +1,5 @@
 mod directives;
+mod timelog;
 mod xacts;
 
 use std::path::{Path, PathBuf};
@@ -58,6 +59,8 @@ struct Instance<'a, 'h> {
     apply_stack: Vec<Application>,
     parent_apps: Vec<Application>,
     parents: Vec<String>,
+    linebuf: timelog::LineBuffer,
+    timelog: Vec<timelog::TimeEvent>,
 }
 
 pub enum ReadError {
@@ -196,6 +199,7 @@ impl<'a, 'h> Instance<'a, 'h> {
         while line.ends_with(is_unicode_ws) {
             line.pop();
         }
+        self.linebuf.store(bytes, line.len().min(bytes.len()));
         self.sync_location();
         Some(line)
     }
@@ -254,6 +258,11 @@ impl<'a, 'h> Instance<'a, 'h> {
                 datetime::set_year_directive(front.saved_year);
             }
         }
+        if let Err(err) = self.timelog_close() {
+            let _ = error_context();
+            eprintln!("Error: {}", err.msg);
+            self.counts.errors += 1;
+        }
     }
 
     fn read_next_directive(&mut self, error_flag: &mut bool) -> Result<()> {
@@ -292,7 +301,8 @@ impl<'a, 'h> Instance<'a, 'h> {
                             }
                             self.apply_year_directive(Some(&rest[1..]), false)?;
                         }
-                        b'i' | b'I' | b'o' | b'O' => self.clock_directive(rest)?,
+                        b'i' | b'I' => self.clock_in_directive(rest, c == b'I')?,
+                        b'o' | b'O' => self.clock_out_directive(rest, c == b'O')?,
                         b'h' | b'b' => {}
                         _ => return Err(Error::new(format!("Unrecognized source line '{}'", rest))),
                     }
@@ -340,6 +350,8 @@ pub fn read_journal_data(
             apply_stack: vec![Application { label: "account".into(), value: ApplyValue::Account(master), saved_year: None }],
             parent_apps: Vec::new(),
             parents: Vec::new(),
+            linebuf: Default::default(),
+            timelog: Vec::new(),
         };
         inst.parse();
         (inst.counts.errors, inst.counts.count)
