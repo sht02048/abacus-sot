@@ -38,6 +38,16 @@ fn post_fn(
     let x = rep.post(p);
     let amount = || j.posts[p].amount.clone().map(Value::Amount).unwrap_or(Value::Integer(0));
     Ok(Some(match name {
+        "account" if x.account.is_some() && _args.is_empty() => {
+            let a = x.account.expect("checked");
+            if env.want_scope {
+                Value::Scope(Some(ObjRef::Account(a)))
+            } else {
+                Value::String(j.fullname(a).to_string())
+            }
+        }
+        "account_base" if x.account.is_some() => Value::String(j.accounts[x.account.expect("checked")].name.clone()),
+        "depth" if x.account.is_some() => Value::Integer(j.accounts[x.account.expect("checked")].depth as i64),
         "a" | "amount" if x.flags & POST_EXT_COMPOUND != 0 => x.compound_value,
         "b" | "cost" if j.posts[p].cost.is_none() && x.flags & POST_EXT_COMPOUND != 0 => x.compound_value,
         "price"

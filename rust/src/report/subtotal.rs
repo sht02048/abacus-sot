@@ -45,7 +45,7 @@ impl Subtotals {
             x.compound_value = compound;
             x.flags |= POST_EXT_COMPOUND;
         });
-        let account = p.account;
+        let account = rep.reported_account(cx.journal, post);
         let is_virtual = p.has_flags(POST_VIRTUAL);
         let must_balance = p.has_flags(POST_MUST_BALANCE);
         let mut key = cx.journal.fullname(account).to_string();

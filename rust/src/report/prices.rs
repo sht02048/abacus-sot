@@ -129,7 +129,7 @@ fn reported_commodities(cx: &Ctx, bidirectional: bool) -> Vec<Commodity> {
 pub fn commodities_report(cx: &mut Ctx, base: Handler) -> Result<()> {
     let report = cx.report;
     let handler = chain_post_handlers(base, report, false)?;
-    let mut handler = chain_pre_post_handlers(handler, report)?;
+    let mut handler = chain_pre_post_handlers(cx, handler)?;
 
     let interval = if report.handled("period") {
         let ival = DateInterval::parse(report.opts.str("period")?)?;

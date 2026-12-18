@@ -8,6 +8,7 @@
 pub mod accounts;
 pub mod anon;
 pub mod args;
+pub mod budget;
 pub mod chain;
 pub mod command;
 pub mod equity;
@@ -68,6 +69,8 @@ pub struct PostX {
     pub date: Option<Date>,
     pub value_date: Option<Date>,
     pub datetime: Option<crate::datetime::DateTime>,
+    /// `set_reported_account`: the account the posting is shown under.
+    pub account: Option<AccountId>,
 }
 
 /// An account's report-time data (`account_t::xdata_t`).
@@ -84,6 +87,9 @@ pub struct Report<'s> {
     pub opts: &'s Options,
     /// Valuation moment: `--now`, or the day before `--end`.
     pub terminus: crate::datetime::DateTime,
+    /// Earliest `--begin`/`--period` date, where budget periods start.
+    pub origin: Option<Date>,
+    pub budget_flags: u8,
     posts: RefCell<HashMap<PostId, PostX>>,
     accounts: RefCell<HashMap<AccountId, AccountX>>,
     exprs: RefCell<HashMap<String, Expr>>,
@@ -104,6 +110,8 @@ impl<'s> Report<'s> {
         Report {
             opts,
             terminus: crate::datetime::current_time(),
+            origin: None,
+            budget_flags: crate::options::BUDGET_NO_BUDGET,
             posts: RefCell::new(HashMap::new()),
             accounts: RefCell::new(HashMap::new()),
             exprs: RefCell::new(HashMap::new()),
@@ -190,6 +198,17 @@ impl<'s> Report<'s> {
 
     pub fn account_has(&self, id: AccountId, flags: u32) -> bool {
         self.accounts.borrow().get(&id).is_some_and(|x| x.flags & flags == flags)
+    }
+
+    /// `post_t::reported_account()`.
+    pub fn reported_account(&self, journal: &Journal, id: PostId) -> AccountId {
+        self.posts.borrow().get(&id).and_then(|x| x.account).unwrap_or(journal.posts[id].account)
+    }
+
+    /// `post_t::set_reported_account`.
+    pub fn set_reported_account(&self, id: PostId, account: AccountId) {
+        self.with_post(id, |x| x.account = Some(account));
+        self.with_account(account, |x| x.reported_posts.push(id));
     }
 
     /// `post_t::date()`: an xdata date override, else the journal's date.

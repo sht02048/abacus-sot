@@ -13,6 +13,7 @@ use crate::times::DateInterval;
 use crate::value::Value;
 
 use super::anon::AnonymizePosts;
+use super::budget::{BudgetPosts, ForecastPosts};
 use super::equity::PostsAsEquity;
 use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
 use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
@@ -38,7 +39,7 @@ pub trait PostHandler {
 pub type Handler = Box<dyn PostHandler>;
 
 /// Evaluates `expr` for one posting.
-fn eval_post(cx: &Ctx, expr: &crate::expr::Expr, post: PostId) -> Result<Value> {
+pub(super) fn eval_post(cx: &Ctx, expr: &crate::expr::Expr, post: PostId) -> Result<Value> {
     let mut env = cx.report.env(cx.journal);
     env.push_obj(ObjRef::Post(post));
     expr.calc(&mut env)
@@ -86,7 +87,7 @@ impl PostHandler for CalcPosts {
             generated && cx.journal.posts[lp].has_flags(ITEM_GENERATED) && cx.journal.posts[lp].xact == cx.journal.posts[post].xact
         });
         let value = rep.post_amount_expr_value(cx.journal, post)?;
-        let account = cx.journal.posts[post].account;
+        let account = rep.reported_account(cx.journal, post);
         let calc_running = self.calc_running_total;
         let maintain = self.maintain_stripped_total;
         let keep = rep.what_to_keep();
@@ -365,8 +366,10 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
     Ok(handler)
 }
 
-/// Builds the outer chain (`chain_pre_post_handlers`): the `--limit` predicate.
-pub fn chain_pre_post_handlers(base: Handler, report: &Report) -> Result<Handler> {
+/// Builds the outer chain (`chain_pre_post_handlers`): the `--limit` predicate, then
+/// budget or forecast postings.
+pub fn chain_pre_post_handlers(cx: &Ctx, base: Handler) -> Result<Handler> {
+    let report = cx.report;
     let mut handler = base;
     if report.handled("anon") {
         handler = Box::new(AnonymizePosts::new(handler));
@@ -379,6 +382,24 @@ pub fn chain_pre_post_handlers(base: Handler, report: &Report) -> Result<Handler
     }
     if report.handled("pivot") && !report.handled("account") {
         handler = Box::new(TransferDetails::pivot(Element::Account, report.opts.str("pivot")?, handler)?);
+    }
+    if report.budget_flags != crate::options::BUDGET_NO_BUDGET {
+        handler = Box::new(BudgetPosts::new(cx, handler));
+        // Budget periods only advance, so postings must arrive in date order.
+        handler = Box::new(SortPosts::new("date", handler)?);
+        if report.handled("limit") {
+            handler = Box::new(FilterPosts { option: "limit", next: handler });
+        }
+    } else if report.handled("forecast-while") {
+        let years = if report.handled("forecast-years") {
+            crate::session::lexical_cast_long(report.opts.value("forecast-years"))? as usize
+        } else {
+            5
+        };
+        handler = Box::new(ForecastPosts::new(cx, years, handler)?);
+        if report.handled("limit") {
+            handler = Box::new(FilterPosts { option: "limit", next: handler });
+        }
     }
     Ok(handler)
 }
@@ -401,13 +422,13 @@ pub fn pass_down_posts(cx: &mut Ctx, handler: &mut Handler) -> Result<()> {
 /// `report_t::posts_report`.
 pub fn posts_report(cx: &mut Ctx, base: Handler) -> Result<()> {
     let handler = chain_post_handlers(base, cx.report, false)?;
-    let mut handler = chain_pre_post_handlers(handler, cx.report)?;
+    let mut handler = chain_pre_post_handlers(cx, handler)?;
     pass_down_posts(cx, &mut handler)
 }
 
 /// `report_t::posts_report_quick`: only the outer chain, for the listing commands.
 pub fn posts_report_quick(cx: &mut Ctx, base: Handler) -> Result<()> {
-    let mut handler = chain_pre_post_handlers(base, cx.report)?;
+    let mut handler = chain_pre_post_handlers(cx, base)?;
     pass_down_posts(cx, &mut handler)
 }
 

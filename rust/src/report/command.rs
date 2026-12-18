@@ -5,6 +5,7 @@ use std::io::Write;
 
 use crate::datetime::DateTime;
 use crate::error::{Error, Result};
+use crate::options::{BUDGET_BUDGETED, BUDGET_WRAP_VALUES};
 use crate::session::{lexical_cast_long, Session};
 
 use super::accounts::{accounts_report, FormatAccounts};
@@ -71,8 +72,15 @@ enum Kind {
 /// flushed even when the report fails midway.
 pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
     let kind = match name {
-        "balance" | "cleared" => {
-            let fmt = if name == "cleared" {
+        "balance" | "cleared" | "budget" => {
+            let fmt = if name == "budget" {
+                sess.option_on("amount", Some("#budget"), Some("(amount, 0)"))?;
+                sess.report.budget_flags |= BUDGET_WRAP_VALUES;
+                if sess.report.budget_flags & !BUDGET_WRAP_VALUES == 0 {
+                    sess.report.budget_flags |= BUDGET_BUDGETED;
+                }
+                report_format(sess, "budget-format")
+            } else if name == "cleared" {
                 sess.option_on("amount", Some("#cleared"), Some("(amount, cleared ? amount : 0)"))?;
                 report_format(sess, "cleared-format")
             } else {
@@ -137,6 +145,8 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
     let result = {
         let mut report = Report::new(&sess.opts);
         report.terminus = sess.report.terminus;
+        report.origin = sess.report.origin;
+        report.budget_flags = sess.report.budget_flags;
         let mut cx = Ctx { journal: &mut sess.journal, report: &report, out: &mut out };
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
