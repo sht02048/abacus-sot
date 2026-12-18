@@ -10,5 +10,6 @@
 * [섞인 통화 정렬은 libstdc++ stable_sort 를 따른다](mixed-commodity-sort-order.md) - balance 정렬 키가 섞인 --sort 는 libstdc++ stable_sort 순서를 재현한다.
 * [비정상 종료 동작은 재현하지 않음](no-replicate-pathological.md) - --script 에 없는 파일(무한 대기), --trace 비숫자(abort)는 재현하지 않는다.
 * [매뉴얼보다 실행 결과](runtime-over-manual.md) - 매뉴얼과 실행 결과가 다르면 실행 결과를 따른다.
+* [xml 계정 id 는 결정적인 값으로 둔다](xml-account-id.md) - 원본의 xml 계정 id/ref 는 포인터 주소라 재현할 수 없어 계정 번호 16자리 hex 로 둔다.
 * [spec 은 티켓에 둔다](spec-lives-in-tickets.md) - spec 의 자리는 SoT 가 아니라 tickets/ 의 티켓이다.
 * [status 는 deprecated 만 쓴다](status-deprecated-only.md) - draft·stable·verified 는 적지 않고, 따르지 않을 문서에만 status: deprecated 를 단다.
