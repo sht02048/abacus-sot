@@ -145,6 +145,15 @@ fn account_fn(
     Ok(Some(match name {
         "total" => simplified_or_zero(rep.account_total(j, a)?),
         "amount" => simplified_or_zero(rep.account_amount(j, a)?),
+        "latest_cleared" | "earliest" | "latest" => {
+            let dates = j.accounts[a]
+                .posts
+                .iter()
+                .filter(|&&p| name != "latest_cleared" || j.post_state(p) == crate::journal::item::State::Cleared)
+                .map(|&p| rep.post_date(j, p));
+            let date = if name == "earliest" { dates.min() } else { dates.max() };
+            date.map(Value::Date).unwrap_or(Value::Null)
+        }
         "depth_spacer" => Value::String("  ".repeat(display_depth(rep, j, a))),
         "depth_parent" => Value::Integer(display_depth(rep, j, a) as i64),
         "display_parent" => {

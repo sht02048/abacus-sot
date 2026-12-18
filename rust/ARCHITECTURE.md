@@ -102,7 +102,8 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 - 값 층 함정: 원본 value 뺄셈은 끝에 simplify(실제 0 → 정수 0, 한 통화 balance → amount)하고, 정수 − 통화 금액은 통화 없는 금액이 된다. balance 의 unreduce 는 덧셈으로 다시 만들어 0 항목이 빠진다.
 - (13 에서 반영됨) `print` 는 `report::print` 에 원본 레이아웃대로 있고 `--raw` 도 된다.
 - (15 에서 반영됨) prices·pricedb·pricemap. 합성 posting 의 `datetime` 은 `PostX::datetime`.
-- 16/19/20: cleared·budget 은 `report::command::run` 에 명령과 사슬(commodities_report 등)만 더하면 format 엔진은 그대로 쓴다. csv 는 이미 register 와 같은 경로로 나온다.
+- (19 에서 반영됨) cleared 는 balance 출력기 + `amount` 에 `(amount, cleared ? amount : 0)` 추가. 계정 함수 `latest_cleared`·`earliest`·`latest` 는 그 계정 자기 posting 전체(필터 무관)에서 찾는다.
+- 20: budget 은 `report::command::run` 에 명령과 사슬(commodities_report 등)만 더하면 format 엔진은 그대로 쓴다. csv 는 이미 register 와 같은 경로로 나온다.
 - `--truncate` 는 `format::truncate::set_default_style`(스레드 전역, 원본 static)로 넘어간다.
 
 ## 질의와 필터 체인(10)

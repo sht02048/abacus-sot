@@ -71,11 +71,16 @@ enum Kind {
 /// flushed even when the report fails midway.
 pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
     let kind = match name {
-        "balance" => {
-            if !sess.opts.handled("amount-width") {
-                sess.opts.set_value("amount-width", "20");
-            }
-            let fmt = report_format(sess, "balance-format");
+        "balance" | "cleared" => {
+            let fmt = if name == "cleared" {
+                sess.option_on("amount", Some("#cleared"), Some("(amount, cleared ? amount : 0)"))?;
+                report_format(sess, "cleared-format")
+            } else {
+                if !sess.opts.handled("amount-width") {
+                    sess.opts.set_value("amount-width", "20");
+                }
+                report_format(sess, "balance-format")
+            };
             Kind::Accounts(FormatAccounts::new(
                 &fmt,
                 maybe_format(sess, "prepend-format")?.as_deref(),
