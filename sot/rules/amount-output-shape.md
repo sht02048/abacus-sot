@@ -12,7 +12,8 @@ tags: [numbers, reports]
 
 - 기호 없는 수는 뒤쪽 0 을 지운다. commodity 가 있으면 commodity 자릿수까지 남긴다.
 - 기호 예약어(and/or/not/if/else/true/false/div)는 commodity 가 될 수 없다.
-- `0` 을 찍는 정확한 코드 위치는 찾지 못했다. 실행 결과(fixture)를 정본으로 둔다.
+- 표시상 0 을 commodity 없이 `0` 으로 바꾸는 곳은 금액 출력이 아니라 값 출력이다. 금액 출력만 부르면 `$0.00` 이 나온다.
+- keep 자릿수 금액(cost, lot 가격, `unrounded`)도 뒤쪽 0 은 commodity 자릿수까지 지운다. `$` 자릿수가 0 이면 8자리로 계산한 lot 가격이 `$116.666667` 로 찍힌다([lot-per-unit-digits](../../rust/tests/fixtures/numbers/lot-per-unit-digits/)).
 
 ## 강제 수단
 
@@ -25,6 +26,7 @@ tags: [numbers, reports]
 ## 근거
 
 - [src/amount.cc:1979-2033](../../src/amount.cc#L1979) — 금액 출력
+- [src/value.cc:2493-2496](../../src/value.cc#L2493) — 표시상 0 인 금액은 `0`
 - [src/commodity.cc:299-358](../../src/commodity.cc#L299) — 금지 문자와 예약어
 - [src/commodity.cc:425-435](../../src/commodity.cc#L425) — 따옴표 생략 조건
 - [src/pool.cc:60-73](../../src/pool.cc#L60) — qualified_symbol

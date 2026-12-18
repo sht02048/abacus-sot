@@ -11,6 +11,7 @@ tags: [cli]
 ## 함정
 
 - Debug Command(매뉴얼의 설명 묶음)와 pre-command 는 같은 분류가 아니다. 예를 들어 `reload` 는 장부를 읽는다.
+- 장부를 안 읽으므로 `eval` 금액의 commodity 자릿수·스타일은 식 안 금액에서만 배운다. 장부에 `$1.00` 이 있어도 `$1000 * 19%` 는 `$190` 이다([eval-percent](../../rust/tests/fixtures/numbers/eval-percent/), [display-zero](../../rust/tests/fixtures/numbers/display-zero/)).
 
 ## 강제 수단
 
