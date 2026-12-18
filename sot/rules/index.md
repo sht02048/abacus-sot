@@ -23,6 +23,7 @@
 * [format 문자열 언어](format-string-language.md) - format 지시자·이스케이프·%/ 분할·%$N 참조를 원본 엔진대로 구현한다.
 * [채점 방식](hidden-test-grading.md) - 채점이 무엇을 보는지에 관한 과제 조건.
 * [init 파일 탐색과 --init-file 함정](init-file-lookup.md) - init 파일은 처음 발견한 하나만 읽고, `--init-file PATH` 띄어 쓴 형태만 유효하다.
+* [merged 옵션 식의 오류에는 식 맥락 줄이 없다](merged-expr-no-context.md) - --amount·--total·--display-* 처럼 합쳐진 옵션 식이 실패하면 "While evaluating value expression" 줄 없이 함수·변환 맥락만 찍힌다.
 * [lot 정체성은 annotation 전체로 정한다](lot-identity.md) - annotation 이 하나라도 다르면 다른 lot 이다. 사용자 값과 계산값만 근사로 맞춘다.
 * [여러 통화 금액 출력](multi-commodity-balance-output.md) - 통화는 기호 바이트 순, 0 금액은 생략, 전부 0 이면 통화 없는 0 을 찍는다.
 * [기존 이식 구현 금지](no-existing-ports.md) - 다른 언어로 옮긴 기존 구현에 관한 금지 조건.
@@ -44,6 +45,7 @@
 * [결과물의 위치와 빌드](rust-cargo-project.md) - 결과물을 어디에 두고 어떻게 빌드하는지에 관한 과제 조건.
 * [SoT 의 자리](sot-location.md) - SoT 를 어디에 두는지에 관한 조건.
 * [반올림 세 종류를 섞지 않는다](three-rounding-modes.md) - 표시(이진 half-even), roundto(10진 half-away), truncate(0 방향)는 서로 다르다.
+* [timelog 의 짧은 clock 줄은 앞 줄 글자를 읽는다](timelog-line-buffer.md) - 21바이트짜리 i/o 줄은 계정 자리를 재사용 줄 버퍼의 남은 글자에서 읽는다. 원본의 정의되지 않은 동작을 그대로 따른다.
 * [값 뺄셈은 simplify 하고 정수 − 금액은 통화를 잃는다](value-subtraction-simplify.md) - 값 뺄셈은 끝에 실제 0 → 정수 0, 한 통화 balance → amount 로 줄이고, 정수 − 통화 금액은 통화 없는 금액이 된다.
 * [-V 는 한 단계, -X 는 여러 단계](valuation-v-vs-x.md) - 가격의 목표가 된 commodity 는 -V 에서 안 바뀐다. -X 는 가장 신선한 경로로 바꾼다.
 * [폭은 화면 폭, print 와 min 패딩은 코드포인트](width-vs-codepoint.md) - justify/truncate 는 wcwidth 화면 폭, print 계정 정렬과 format min 패딩은 코드포인트 수.
