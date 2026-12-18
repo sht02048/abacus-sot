@@ -8,7 +8,7 @@
 * [03 숫자·금액·commodity·가격](03-amounts-commodities-prices.md) - 닫힘, 의존: 00
 * [04-output-format-engine.md](04-output-format-engine.md) - 닫힘, 의존: 01, 02, 03
 * [10-report-query-filter-chain.md](10-report-query-filter-chain.md) - 닫힘, 의존: 01, 02, 03
-* [11-balance.md](11-balance.md) - 열림, 의존: 01, 02, 03, 04, 10
+* [11-balance.md](11-balance.md) - 닫힘, 의존: 01, 02, 03, 04, 10
 * [12-register.md](12-register.md) - 열림, 의존: 01, 02, 03, 04, 10
 * [13-print.md](13-print.md) - 열림, 의존: 01, 02, 03, 10
 * [14-list-commands.md](14-list-commands.md) - 열림, 의존: 01, 02, 10

@@ -95,6 +95,11 @@ impl Balance {
         }
     }
 
+    /// Adds a zero entry for the commodity of `a` unless one is already present.
+    pub fn insert_zero_for(&mut self, a: &Amount) {
+        self.amounts.entry(key(a)).or_insert_with(|| Amount::from_i64(0).with_commodity(a.commodity().cloned()));
+    }
+
     pub fn sub_amount(&mut self, a: &Amount) -> Result<(), AmountError> {
         if a.is_realzero() {
             return Ok(());

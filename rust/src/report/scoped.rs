@@ -131,6 +131,19 @@ fn account_fn(
         "amount" => simplified_or_zero(rep.account_amount(j, a)?),
         "depth_spacer" => Value::String("  ".repeat(display_depth(rep, j, a))),
         "depth_parent" => Value::Integer(display_depth(rep, j, a) as i64),
+        "display_parent" => {
+            let mut acct = j.accounts[a].parent;
+            while let Some(id) = acct {
+                if j.accounts[id].parent.is_none() {
+                    break;
+                }
+                if children_with_flags(rep, j, id, ACCOUNT_EXT_TO_DISPLAY) > 1 || rep.account_has(id, ACCOUNT_EXT_TO_DISPLAY) {
+                    return Ok(Some(Value::Scope(Some(ObjRef::Account(id)))));
+                }
+                acct = j.accounts[id].parent;
+            }
+            Value::Scope(j.accounts[a].parent.map(ObjRef::Account))
+        }
         "has_children_to_display" => Value::Bool(children_with_flags(rep, j, a, ACCOUNT_EXT_TO_DISPLAY) > 0),
         "partial_account" => {
             let flat = args.has(env, 0, locus)? && args.get(env, 0, locus)?.to_boolean()?;

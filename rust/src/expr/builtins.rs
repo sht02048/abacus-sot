@@ -24,6 +24,7 @@ const ITEM_NAMES: &[&str] = &[
 const ACCOUNT_NAMES: &[&str] = &[
     "amount", "account", "account_base", "depth", "has_tag", "has_meta", "meta", "tag", "note", "parent", "total",
     "count", "subcount", "is_account", "depth_spacer", "depth_parent", "partial_account", "has_children_to_display",
+    "display_parent",
 ];
 const GLOBAL_NAMES: &[&str] = &[
     "account", "min", "max", "abs", "now", "today", "str", "int", "quantity", "roundto", "floor", "ceiling",

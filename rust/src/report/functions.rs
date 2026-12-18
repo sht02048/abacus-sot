@@ -14,7 +14,7 @@ use crate::journal::ObjRef;
 use crate::options::{defs, lookup_expr_option, Scope};
 use crate::value::Value;
 
-use super::{Report, POST_EXT_DISPLAY_TOTAL_CACHED};
+use super::{Report, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_VISITED};
 
 const OPTION_PREFIX: &str = "option:";
 
@@ -22,7 +22,7 @@ const FUNCTIONS: &[&str] = &[
     "amount_expr", "ansify_if", "abs", "account_prefix", "account_suffix", "account_skip_prefix",
     "account_skip_suffix", "black", "blink", "blue", "bold", "cyan", "commodity", "ceiling", "display_amount",
     "display_total", "display_account", "date", "format_date", "format_datetime", "floor", "get_at", "green",
-    "is_seq", "justify", "join", "market", "magenta", "null", "now", "options", "post", "quoted", "quoted_rfc",
+    "is_seq", "justify", "join", "market", "magenta", "null", "now", "options", "percent", "post", "quoted", "quoted_rfc",
     "quantity", "rounded", "roundto_commodity", "red", "round", "roundto", "scrub", "strip", "should_bold",
     "truncate", "truncated", "total_expr", "today", "trim", "to_boolean", "to_int", "to_amount", "to_string",
     "underline", "unround", "unrounded", "value_date", "white", "yellow",
@@ -106,6 +106,41 @@ fn post_in_scope(env: &Env) -> Option<usize> {
     }
 }
 
+/// `--empty` gives an account's total a zero entry for every commodity its visited
+/// postings used but which netted to nothing.
+fn scrub(env: &Env, rep: &Report, result: Value) -> Result<Value> {
+    if !rep.handled("empty") || rep.handled("exchange") || rep.handled("market") {
+        return Ok(result);
+    }
+    let Some(ObjRef::Account(acct)) = env.find_obj(|o| matches!(o, ObjRef::Account(_))) else { return Ok(result) };
+    let j = env.journal()?;
+    let mut bal = match &result {
+        Value::Balance(b) => b.clone(),
+        Value::Amount(a) => {
+            let mut b = crate::balance::Balance::new();
+            b.add_amount(a).map_err(|e| Error::new(e.msg))?;
+            b
+        }
+        _ => crate::balance::Balance::new(),
+    };
+    let keep = rep.what_to_keep();
+    let reported = rep.account(acct).reported_posts;
+    for &p in j.accounts[acct].posts.iter().chain(reported.iter()) {
+        if !rep.post_has(p, POST_EXT_VISITED) {
+            continue;
+        }
+        let Some(amt) = &j.posts[p].amount else { continue };
+        let stripped = amt.strip_annotations(&keep);
+        if stripped.has_commodity() {
+            bal.insert_zero_for(&stripped);
+        }
+    }
+    if !bal.is_empty() && matches!(result, Value::Balance(_) | Value::Amount(_) | Value::Null | Value::Integer(_)) {
+        return Ok(Value::Balance(bal));
+    }
+    Ok(result)
+}
+
 fn split_account(name: &str) -> Vec<&str> {
     name.split(':').collect()
 }
@@ -148,7 +183,7 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
         }
         "scrub" => {
             let v = args.get(env, 0, locus)?;
-            rep.display_value(&v)
+            scrub(env, rep, rep.display_value(&v))?
         }
         "strip" => args.get(env, 0, locus)?.strip_annotations(),
         "justify" => {
@@ -303,6 +338,13 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
                 Value::Balance(b) => b.value(moment, None).map(Value::Balance).unwrap_or(v),
                 _ => v,
             }
+        }
+        "percent" => {
+            let a = args.get(env, 0, locus)?.to_amount()?.reduced();
+            let b = args.get(env, 1, locus)?.to_amount()?.reduced();
+            let ratio = a.divided_by(&b).map_err(|e| Error::new(e.msg))?.number();
+            let hundred = crate::amount::Amount::parse_str("100.00%", 0).map_err(|e| Error::new(e.msg))?;
+            Value::Amount(hundred.times(&ratio))
         }
         "to_boolean" => Value::Bool(args.get(env, 0, locus)?.to_boolean()?),
         "to_int" => Value::Integer(args.get(env, 0, locus)?.to_long()?),

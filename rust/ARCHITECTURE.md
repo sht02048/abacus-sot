@@ -97,7 +97,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 ## 이어받을 때(04 이후)
 
 - (10 에서 반영됨) sort·sort_xacts, collapse/depth, subtotal, head/tail, related, alias 확장, accounts 정렬. 남은 필터는 아래 "이어받을 때(10 이후)".
-- 11: balance 트리는 `FormatAccounts`(mark_accounts/post_account/flush)로 이미 나온다. `--flat`·`--depth`·`-%`·`--collapse-if` 는 표시 조건만 옮겼고 합계식(`FLAT_TOTAL_EXPR` 등)은 옵션 핸들러에 달렸다. `scrub` 의 `--empty` 0 금액 보강은 없다.
+- (11 에서 반영됨) balance 트리는 `FormatAccounts`(mark_accounts/post_account/flush). `-%` 는 `percent`(report 함수)와 `display_parent`(가장 가까운 표시되는 조상, 없으면 직속 부모; `report::scoped`)로 계산한다. `--empty` 면 `scrub` 이 계정 문맥에서 visited posting 의 통화마다 0 항목을 넣은 `Balance` 를 돌려준다(`-X`/`-V` 때는 안 함, `Balance::insert_zero_for`).
 - 12: register 는 기본 format 으로 동작한다. `display_filter_posts` 의 rounding 조정(`<Adjustment>`), `--empty` 의 빈 기간 posting, `-s` subtotal 은 없다.
 - 13: `print` 는 `report::print` 에 원본 레이아웃대로 있다(`--raw` 없음).
 - 15/16/19/20: prices·pricedb·cleared·budget 은 `report::command::run` 에 명령과 사슬(commodities_report 등)만 더하면 format 엔진은 그대로 쓴다. csv 는 이미 register 와 같은 경로로 나온다.
