@@ -1,0 +1,4 @@
+Posted Date;Transaction Date;Check Code;Description;Debit;Credit;Running Total;Category;Memo Note
+2024/03/02;2024/03/01;101;Coffee Corner;3.50;;996.50;Dining;latte
+2024/03/03;2024/03/02;;Grocery Store;45.67;;950.83;Food;
+2024/03/04;2024/03/04;;"Pay ""Day""";;1000;1950.83;;

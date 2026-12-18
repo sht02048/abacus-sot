@@ -23,6 +23,7 @@ pub mod rational;
 pub mod regex;
 pub mod report;
 pub mod session;
+pub mod sha1;
 pub mod textual;
 pub mod times;
 pub mod unistring;

@@ -71,6 +71,7 @@ enum Kind {
     Quick(Handler),
     Handler(Handler),
     Draft(crate::journal::XactId),
+    Convert(Vec<String>),
 }
 
 /// Runs `name` (canonical verb) with its query arguments; output written so far is
@@ -151,6 +152,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             }
             None => return Ok(true),
         },
+        "convert" => Kind::Convert(args.to_vec()),
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
@@ -158,7 +160,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         "stats" => Kind::Quick(Box::new(ReportStatistics::default())),
         _ => return Ok(false),
     };
-    if !matches!(name, "select" | "entry" | "xact" | "draft") {
+    if !matches!(name, "select" | "entry" | "xact" | "draft" | "convert") {
         sess.parse_query_args(args, &format!("#{}", name))?;
     }
     let saved_limit = if matches!(kind, Kind::Commodities(_)) { strip_state_limit(&mut sess.opts) } else { None };
@@ -173,6 +175,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
             Kind::Handler(h) => posts_report(&mut cx, h),
+            Kind::Convert(args) => super::convert::convert(&mut cx, &args),
             Kind::Draft(xid) => super::chain::xact_report(&mut cx, Box::new(PrintXacts::raw(false)), xid),
             Kind::Commodities(h) => commodities_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),

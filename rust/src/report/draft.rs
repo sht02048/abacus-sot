@@ -1,8 +1,6 @@
 //! `xact`/`entry`/`draft`: a new transaction drafted from command arguments and the most
 //! similar past transaction, printed like `print` (`draft.cc`, `lookup.cc`).
 
-use std::collections::HashMap;
-
 use crate::amount::{Amount, PARSE_NO_MIGRATE, PARSE_SOFT_FAIL};
 use crate::commodity::Commodity;
 use crate::cursor::Cursor;
@@ -12,6 +10,8 @@ use crate::journal::item::{State, ITEM_NOTE_ON_NEXT_LINE};
 use crate::journal::{CheckingStyle, Journal, PostId, Xact, XactId, XactKind};
 use crate::mask::Mask;
 use crate::times::DateInterval;
+
+use super::lookup::lookup_probable_account;
 
 #[derive(Default)]
 struct PostTemplate {
@@ -162,98 +162,6 @@ fn parse_args(args: &[String]) -> Result<XactTemplate> {
     Ok(tmpl)
 }
 
-/// The fuzzy payee score of `lookup_probable_account` (characters compared as given,
-/// as in the ICU build).
-fn payee_score(ident: &[char], value: &[char]) -> i32 {
-    let find = |ch: char, from: usize| value.iter().skip(from).position(|&c| c == ch).map(|p| p + from);
-    let mut last_match_pos: Option<usize> = None;
-    let mut bonus = 0;
-    let mut score = 0;
-    let mut positions: HashMap<char, usize> = HashMap::new();
-    for (index, &ch) in ident.iter().enumerate() {
-        let mut addend = 0;
-        let mut added_bonus = false;
-        let mut pos = find(ch, 0);
-        if let Some(&prev) = positions.get(&ch) {
-            while pos.is_some_and(|p| p <= prev) && prev + 1 < value.len() {
-                pos = find(ch, prev + 1);
-            }
-        }
-        match pos {
-            Some(pos) => {
-                positions.insert(ch, pos);
-                let consecutive = match last_match_pos {
-                    None => index == 0 && pos == 0,
-                    Some(l) => pos == l + 1,
-                };
-                if consecutive {
-                    addend += 10;
-                    if bonus > 2 {
-                        addend += bonus - 2;
-                    }
-                    bonus += 1;
-                    added_bonus = true;
-                } else {
-                    let in_order = last_match_pos.is_some_and(|l| pos > l);
-                    addend += if pos < index { 1 } else { 5 };
-                    if in_order && pos >= index && pos - index < 3 {
-                        addend += 1;
-                    }
-                }
-                last_match_pos = Some(pos);
-            }
-            None => {
-                last_match_pos = None;
-                addend -= 1;
-            }
-        }
-        let div = (index / 5) as i32 + 1;
-        if div > 1 {
-            addend = (addend as f64 / div as f64) as i32;
-        }
-        score += addend;
-        if !added_bonus {
-            bonus = 0;
-        }
-    }
-    score
-}
-
-/// The best-scoring recent transaction for `ident` (the first half of
-/// `lookup_probable_account`).
-fn lookup_probable_xact(j: &Journal, ident: &str) -> Option<XactId> {
-    let ident_chars: Vec<char> = ident.chars().collect();
-    let mut scores: Vec<(XactId, i32)> = Vec::new();
-    for &x in j.xact_list.iter().rev() {
-        let payee = j.xacts[x].payee();
-        let mut candidates = vec![payee.to_string()];
-        for &p in &j.xacts[x].posts {
-            if let Some(tag) = j.posts[p].payee.as_deref().filter(|t| !t.is_empty() && *t != payee) {
-                candidates.push(tag.to_string());
-            }
-        }
-        let mut best = 0;
-        let mut exact = false;
-        for c in &candidates {
-            if ident == c {
-                best = 100;
-                exact = true;
-                break;
-            }
-            let chars: Vec<char> = c.chars().collect();
-            best = best.max(payee_score(&ident_chars, &chars));
-        }
-        if best >= 30 {
-            scores.push((x, best));
-        }
-        if exact {
-            break;
-        }
-    }
-    scores.sort_by(|a, b| b.1.cmp(&a.1));
-    scores.first().map(|s| s.0)
-}
-
 fn strip_uuid_lines(note: Option<&String>) -> Option<String> {
     let note = note?;
     let mut changed = false;
@@ -302,7 +210,7 @@ fn insert(j: &mut Journal, tmpl: XactTemplate) -> Result<XactId> {
     let payee_mask = tmpl.payee_mask.ok_or_else(|| Error::new("'xact' command requires at least a payee"))?;
     j.checking_style = CheckingStyle::Permissive;
 
-    let matching = lookup_probable_xact(j, payee_mask.str()).or_else(|| {
+    let matching = lookup_probable_account(j, payee_mask.str(), &j.xact_list, None).0.or_else(|| {
         j.xact_list.iter().rev().copied().find(|&x| {
             payee_mask.is_match(j.xacts[x].payee())
                 || j.xacts[x].posts.iter().any(|&p| j.posts[p].payee.as_deref().is_some_and(|t| !t.is_empty() && payee_mask.is_match(t)))

@@ -1,0 +1,6 @@
+2024/03/01=2024/03/02 * (7) Coffee Shop
+    ; CSV: 2024/03/01,Coffee Shop,-3.50,7,2024/03/02,996.50
+    ; Imported: 2024/12/31
+    ; UUID: 3720d3749f9f7dd3f602c374db0e242e9476b167
+    Expenses:Unknown                            -3.5
+    Equity:Unknown                               3.5 = 996.5

@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/bank.csv", line 1:
+While parsing CSV line:
+  ,Nobody,-1.00
+
+Error: CSV line is missing a date field

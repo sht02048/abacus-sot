@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/bank.csv", line 1:
+While parsing CSV line:
+  2024/03/01,Both,1.00,2.00
+
+Error: Only one of credit, debit, or amount may have a value per transaction

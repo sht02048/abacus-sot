@@ -1,0 +1,5 @@
+While parsing file "/tmp/abacus-fx/bank.csv", line 2:
+While parsing CSV line:
+  2024/13/45,Broken,-2.00
+
+Error: Invalid date: 2024/13/45

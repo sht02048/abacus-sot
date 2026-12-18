@@ -113,7 +113,7 @@ pub fn current_dir() -> PathBuf {
     real
 }
 
-fn absolute(path: &Path) -> PathBuf {
+pub(crate) fn absolute(path: &Path) -> PathBuf {
     if path.as_os_str().is_empty() {
         let mut dir = current_dir().into_os_string();
         dir.push("/");

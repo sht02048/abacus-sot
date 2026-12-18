@@ -1,0 +1,5 @@
+Date,Payee,Amount,Note
+2024/03/01,Coffee Shop,$-3.50,morning
+2024-03-02,"Grocery, Inc.",$-45.67,
+# comment line
+2024.03.05,Employer,"$2,500.00",salary

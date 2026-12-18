@@ -1,0 +1,1 @@
+--now 2024-12-31 -f t.dat --account Assets:Bank:Checking convert bank.csv
