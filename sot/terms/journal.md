@@ -2,7 +2,6 @@
 type: term
 title: Journal
 description: 모든 금융 거래를 적은 기록. 보고서의 원천.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

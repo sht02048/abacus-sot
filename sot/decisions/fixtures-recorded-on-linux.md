@@ -2,7 +2,6 @@
 type: decision
 title: fixture 는 Debian 12 에서 기록
 description: 원본 출력 fixture 는 Debian 12 컨테이너에서 빌드한 원본으로 기록한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports, cli]
 ---

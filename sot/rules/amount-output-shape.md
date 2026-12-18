@@ -2,7 +2,6 @@
 type: rule
 title: 금액 출력 모양
 description: 부호는 접두 기호 뒤, 표시상 0 이면 commodity 없이 0, 따옴표는 print 에서만.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, reports]
 ---

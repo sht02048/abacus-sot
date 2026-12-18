@@ -2,7 +2,6 @@
 type: term
 title: Cost Basis
 description: 상품을 살 때 실제로 치른 금액.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers]
 ---

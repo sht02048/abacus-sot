@@ -2,7 +2,6 @@
 type: decision
 title: 금액은 정확한 유리수 + 표시 자릿수
 description: 금액은 pure Rust 임의 정밀도 유리수로 두고 표시 자릿수 상태를 따로 둔다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers]
 ---

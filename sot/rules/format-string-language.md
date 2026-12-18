@@ -2,7 +2,6 @@
 type: rule
 title: format 문자열 언어
 description: format 지시자·이스케이프·%/ 분할·%$N 참조를 원본 엔진대로 구현한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

@@ -2,7 +2,6 @@
 type: rule
 title: 오류 출력의 맥락 줄 순서와 접두어
 description: stderr 는 맥락 줄을 쌓인 순서로 찍고 Error: 를 붙인다. 초기화 오류는 접두어가 다르다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, cli]
 ---

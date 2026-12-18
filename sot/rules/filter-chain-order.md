@@ -2,7 +2,6 @@
 type: rule
 title: 필터 체인 순서
 description: limit 은 계산 전에 빼고 show/only 는 계산 뒤 표시만 거른다. 목록형 명령은 바깥 체인만 탄다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

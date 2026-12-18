@@ -2,7 +2,6 @@
 type: rule
 title: commodity 스타일 플래그는 OR 로만 쌓인다
 description: 접미·띄어쓰기·천단위·소수점 쉼표 플래그는 한 번 켜지면 꺼지지 않는다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers]
 ---

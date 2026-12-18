@@ -2,7 +2,6 @@
 type: decision
 title: 기본 format 문자열을 데이터로 옮긴다
 description: 명령별 기본 format 문자열을 그대로 상수로 두고 같은 format 엔진으로 평가한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

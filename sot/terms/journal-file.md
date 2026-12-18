@@ -2,7 +2,6 @@
 type: term
 title: Journal File
 description: 프로그램이 읽는 텍스트 입력 파일.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

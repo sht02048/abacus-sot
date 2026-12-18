@@ -2,7 +2,6 @@
 type: rule
 title: -V 는 한 단계, -X 는 여러 단계
 description: 가격의 목표가 된 commodity 는 -V 에서 안 바뀐다. -X 는 가장 신선한 경로로 바꾼다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, reports]
 ---

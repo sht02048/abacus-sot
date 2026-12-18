@@ -2,7 +2,6 @@
 type: term
 title: Transaction State
 description: 결제 완료·보류·미결제 세 상태.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

@@ -2,7 +2,6 @@
 type: rule
 title: 질의: 나란히 쓴 term 은 OR, 인자 하나가 토큰 하나
 description: 보고 질의에서 나란히 쓴 term 은 OR 다. CLI 인자 안 공백은 패턴의 일부다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports, cli]
 ---

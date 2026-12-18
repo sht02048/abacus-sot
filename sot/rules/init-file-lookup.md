@@ -2,7 +2,6 @@
 type: rule
 title: init 파일 탐색과 --init-file 함정
 description: init 파일은 처음 발견한 하나만 읽고, `--init-file PATH` 띄어 쓴 형태만 유효하다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli]
 ---

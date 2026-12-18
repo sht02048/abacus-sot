@@ -2,7 +2,6 @@
 type: term
 title: Automated Transaction
 description: 식에 맞는 뒤따르는 거래를 고쳐 쓰는 명령 지시문.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

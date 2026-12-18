@@ -2,7 +2,6 @@
 type: rule
 title: 폭은 화면 폭, print 와 min 패딩은 코드포인트
 description: justify/truncate 는 wcwidth 화면 폭, print 계정 정렬과 format min 패딩은 코드포인트 수.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

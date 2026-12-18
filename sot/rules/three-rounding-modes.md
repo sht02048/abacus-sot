@@ -2,7 +2,6 @@
 type: rule
 title: 반올림 세 종류를 섞지 않는다
 description: 표시(이진 half-even), roundto(10진 half-away), truncate(0 방향)는 서로 다르다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers]
 ---

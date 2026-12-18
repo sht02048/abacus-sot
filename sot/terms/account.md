@@ -2,7 +2,6 @@
 type: term
 title: Account
 description: 비슷한 거래의 금액을 한데 묶는 분류.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, reports]
 ---

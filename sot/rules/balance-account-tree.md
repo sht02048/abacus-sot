@@ -2,7 +2,6 @@
 type: rule
 title: balance 계정 트리 표시
 description: 표시할 자식이 하나인 부모는 한 줄로 합치되, 자기 posting 이 있는 부모는 따로 찍는다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

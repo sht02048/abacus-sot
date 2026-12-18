@@ -2,7 +2,6 @@
 type: decision
 title: 용어의 정본 이름은 영어 원어
 description: 용어는 영어 원어가 정본 이름이고 한국어는 설명용이다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

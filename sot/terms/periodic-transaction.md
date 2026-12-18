@@ -2,7 +2,6 @@
 type: term
 title: Periodic Transaction
 description: 주기적으로 일어날 거래의 추정치.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

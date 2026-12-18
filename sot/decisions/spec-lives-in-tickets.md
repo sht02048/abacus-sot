@@ -2,7 +2,6 @@
 type: decision
 title: spec 은 티켓에 둔다
 description: spec 의 자리는 SoT 가 아니라 tickets/ 의 티켓이다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

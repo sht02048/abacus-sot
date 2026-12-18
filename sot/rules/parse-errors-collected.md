@@ -2,7 +2,6 @@
 type: rule
 title: 파싱 오류는 모아 보고하고 리포트를 내지 않는다
 description: 파싱 오류는 줄마다 잡아 계속 진행하고, 끝에 오류가 있으면 리포트 없이 종료한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, cli]
 ---

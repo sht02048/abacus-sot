@@ -2,7 +2,6 @@
 type: rule
 title: 가격은 평가 시점 이전의 최근 값
 description: 평가 시점 이전의 가장 최근 가격을 쓰고, 같은 시각 가격은 나중 것이 이긴다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, reports]
 ---

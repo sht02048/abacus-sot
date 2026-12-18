@@ -2,7 +2,6 @@
 type: rule
 title: 숫자 구두점 해석은 commodity 상태에 달려 있다
 description: `1,000` 의 뜻은 그 commodity 가 이미 소수점 쉼표 스타일인지에 따라 달라진다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, journal]
 ---

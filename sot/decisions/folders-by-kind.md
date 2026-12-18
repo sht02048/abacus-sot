@@ -2,7 +2,6 @@
 type: decision
 title: SoT 폴더는 종류로만 나눈다
 description: SoT 폴더는 종류(decision·term·rule)로만 나누고 영역은 tags 로 표시한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

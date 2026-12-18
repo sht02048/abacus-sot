@@ -2,7 +2,6 @@
 type: rule
 title: 여러 통화 금액 출력
 description: 통화는 기호 바이트 순, 0 금액은 생략, 전부 0 이면 통화 없는 0 을 찍는다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports, numbers]
 ---

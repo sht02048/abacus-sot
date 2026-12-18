@@ -2,7 +2,6 @@
 type: rule
 title: real 과 가상 posting 은 따로 균형
 description: real 과 [balanced virtual] posting 은 각각 0 이어야 하고, (virtual) 은 균형에서 빠진다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

@@ -2,7 +2,6 @@
 type: rule
 title: 균형 0 판정은 표시 자릿수 기준
 description: 거래 균형의 0 판정은 commodity 표시 자릿수로 반올림한 값으로 한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, numbers]
 ---

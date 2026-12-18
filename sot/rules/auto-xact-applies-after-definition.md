@@ -2,7 +2,6 @@
 type: rule
 title: 자동 거래는 정의 뒤 거래에만 적용
 description: 자동 거래는 거래를 journal 에 넣을 때 적용되므로 정의 앞 거래에는 영향이 없다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

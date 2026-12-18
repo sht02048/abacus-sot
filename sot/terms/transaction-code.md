@@ -2,7 +2,6 @@
 type: term
 title: Transaction Code
 description: 거래나 전기에 선택적으로 붙는 식별 문자열.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

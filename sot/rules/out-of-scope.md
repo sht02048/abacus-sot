@@ -2,7 +2,6 @@
 type: rule
 title: 범위 밖 기능
 description: 범위 밖 기능은 그 기능 없이 빌드한 원본과 똑같이 동작한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli, journal]
 ---

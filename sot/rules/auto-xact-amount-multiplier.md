@@ -2,7 +2,6 @@
 type: rule
 title: 자동 거래 금액: 무기호는 배수, 기호는 고정
 description: 자동 거래 템플릿 금액은 commodity 가 없으면 일치 금액의 배수, 있으면 고정 금액이다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

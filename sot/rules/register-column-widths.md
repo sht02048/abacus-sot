@@ -2,7 +2,6 @@
 type: rule
 title: register 열 폭 계산
 description: 열 폭은 --columns > COLUMNS > stdin tty > 80 순서, 비율 상수와 축소 루프를 재현한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports, cli]
 ---

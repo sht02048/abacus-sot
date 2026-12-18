@@ -2,7 +2,6 @@
 type: rule
 title: 잔액 assertion 은 날짜 순 누계로 검사
 description: `A 1 = X` 는 파일 순서가 아니라 그 posting 날짜 이하 누계로 검사한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

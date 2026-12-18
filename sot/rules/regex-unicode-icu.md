@@ -2,7 +2,6 @@
 type: rule
 title: 정규식은 Unicode(ICU) 기준으로 맞춘다
 description: 질의·계정 패턴의 정규식은 채점 환경(Debian 원본, ICU 연결)처럼 Unicode 문자 단위로 매치한다.
-status: draft
 generated: { by: hermes-moa/claude-opus-5-5, at: 2026-12-18T15:40:00+09:00 }
 tags: [reports, journal]
 ---

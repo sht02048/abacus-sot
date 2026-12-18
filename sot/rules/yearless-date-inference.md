@@ -2,7 +2,6 @@
 type: rule
 title: 연도 없는 날짜의 연도 추론
 description: 연도 없는 날짜는 year 지시어 > --now > 오늘 순으로 연도를 정하고 뒤 둘만 월을 되감는다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, cli]
 ---

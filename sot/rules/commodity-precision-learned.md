@@ -2,7 +2,6 @@
 type: rule
 title: commodity 표시 자릿수는 파일 전체에서 배운다
 description: posting 금액이 자릿수를 올리고 가격·cost·lot 가격은 올리지 않으며 format 은 고정한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, journal]
 ---

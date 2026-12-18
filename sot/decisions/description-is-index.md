@@ -2,7 +2,6 @@
 type: decision
 title: description 은 찾기용 요약
 description: description 은 찾기 위한 한 줄 요약이고 정본이 아니다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

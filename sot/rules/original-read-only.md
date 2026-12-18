@@ -2,7 +2,6 @@
 type: rule
 title: 원본 수정 금지
 description: 원본 파일 수정과 작업 자리에 관한 조건.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

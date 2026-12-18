@@ -2,7 +2,6 @@
 type: rule
 title: 결과물의 위치와 빌드
 description: 결과물을 어디에 두고 어떻게 빌드하는지에 관한 과제 조건.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

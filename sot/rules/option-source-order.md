@@ -2,7 +2,6 @@
 type: rule
 title: 옵션 적용 순서는 env → init → 명령줄
 description: 환경 변수 다음에 init 파일을 적용하므로 같은 옵션은 init 값이 환경 변수를 이긴다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli]
 ---

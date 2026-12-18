@@ -2,7 +2,6 @@
 type: rule
 title: lot 정체성은 annotation 전체로 정한다
 description: annotation 이 하나라도 다르면 다른 lot 이다. 사용자 값과 계산값만 근사로 맞춘다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers, journal]
 ---

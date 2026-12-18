@@ -2,7 +2,6 @@
 type: rule
 title: SoT 의 자리
 description: SoT 를 어디에 두는지에 관한 조건.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

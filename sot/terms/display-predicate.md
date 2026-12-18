@@ -2,7 +2,6 @@
 type: term
 title: Display Predicate
 description: 계산에는 영향 없이 무엇을 보일지만 정하는 조건.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

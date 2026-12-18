@@ -2,7 +2,6 @@
 type: term
 title: Value Expression
 description: 전기나 거래에 대해 평가해 값을 내는 식.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports, numbers]
 ---

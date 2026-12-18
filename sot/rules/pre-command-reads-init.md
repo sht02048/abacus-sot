@@ -2,7 +2,6 @@
 type: rule
 title: pre-command 는 장부는 안 읽지만 init·env 는 읽는다
 description: pre-command 는 -f 없이 돌지만 init 파일 오류에는 함께 실패한다. 매뉴얼과 다르다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli]
 ---

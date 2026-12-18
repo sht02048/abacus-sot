@@ -2,7 +2,6 @@
 type: rule
 title: 표시 반올림은 이진 근사 후 half-even
 description: 출력 반올림은 유리수를 고정밀 이진수로 바꾼 뒤 그 값을 half-even 으로 반올림한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [numbers]
 ---

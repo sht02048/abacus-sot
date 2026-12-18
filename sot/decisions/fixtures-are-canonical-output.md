@@ -2,7 +2,6 @@
 type: decision
 title: 원본 출력의 정본은 기록 파일
 description: 원본 출력의 정본은 rust/tests/fixtures/ 의 기록 파일이다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

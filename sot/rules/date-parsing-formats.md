@@ -2,7 +2,6 @@
 type: rule
 title: 날짜 파싱: 형식 순서·구분자·오류 문구
 description: 날짜는 정해진 형식 순서로 시도하고 `-`/`.` 을 `/` 로 바꿔 파싱하며 왕복 검증한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

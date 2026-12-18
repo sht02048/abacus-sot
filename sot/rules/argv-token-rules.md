@@ -2,7 +2,6 @@
 type: rule
 title: 명령줄 토큰 규칙
 description: `--opt=v` 는 불린이면 값을 무시하고, 짧은 옵션 묶음은 값을 다음 argv 에서 가져온다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli]
 ---

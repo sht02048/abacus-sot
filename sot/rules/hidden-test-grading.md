@@ -2,7 +2,6 @@
 type: rule
 title: 채점 방식
 description: 채점이 무엇을 보는지에 관한 과제 조건.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---

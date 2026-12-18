@@ -2,7 +2,6 @@
 type: term
 title: Virtual Posting
 description: 차변·대변 균형을 맞추지 않아도 되는 전기.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal]
 ---

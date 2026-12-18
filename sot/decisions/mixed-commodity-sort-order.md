@@ -2,7 +2,6 @@
 type: decision
 title: 섞인 통화 정렬은 libstdc++ stable_sort 를 따른다
 description: balance 정렬 키가 섞인 --sort 는 libstdc++ stable_sort 순서를 재현한다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

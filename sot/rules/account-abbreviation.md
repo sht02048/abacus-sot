@@ -2,7 +2,6 @@
 type: rule
 title: 계정 축약 알고리즘은 코드 산식대로
 description: 계정 축약은 코드의 세그먼트별 가중 감소 산식을 그대로 옮긴다. 주석 산식은 틀렸다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [reports]
 ---

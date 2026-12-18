@@ -2,7 +2,6 @@
 type: rule
 title: 옵션 이름은 정확히 일치, 한 글자 긴 옵션은 예외
 description: 긴 옵션은 줄여 쓸 수 없지만 `--a`·`--f` 같은 한 글자 긴 옵션은 첫 글자 옵션에 연결된다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [cli]
 ---

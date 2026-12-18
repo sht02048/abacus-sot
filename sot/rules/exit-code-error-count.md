@@ -2,7 +2,6 @@
 type: rule
 title: 종료 코드는 0, 1, 또는 파싱 오류 개수
 description: 성공 0, 일반 오류 1, 장부 파싱 오류면 오류 개수의 하위 8비트가 종료 코드다.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: [journal, cli]
 ---

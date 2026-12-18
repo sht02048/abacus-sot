@@ -2,7 +2,6 @@
 type: rule
 title: 쓸 수 있는 근거
 description: 판단의 근거로 쓸 수 있는 것의 범위.
-status: draft
 generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T15:10:28+09:00 }
 tags: []
 ---
