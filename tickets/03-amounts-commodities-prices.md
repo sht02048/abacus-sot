@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 00
 
 # 03 숫자·금액·commodity·가격
@@ -65,3 +65,10 @@ lot (annotation)
 - [sot/rules/balance-check-display-precision.md](../sot/rules/balance-check-display-precision.md)
 - [sot/rules/rust-cargo-project.md](../sot/rules/rust-cargo-project.md)
 - 용어: [commodity](../sot/terms/commodity.md), [cost-basis](../sot/terms/cost-basis.md), [price-database](../sot/terms/price-database.md), [value-expression](../sot/terms/value-expression.md)
+
+## 메모
+- CLI 가 아직 없어(01·02·04·명령 티켓) numbers fixture 는 하네스에서 0/58. 라이브러리 수준 판정은 `rust/src/amount_tests.rs` 단위 테스트로 대신했다: rounding-ties 38개 값 전부, rounding-modes, eval-division, eval-percent, display-zero(`is_zero`), big-amounts, punctuation-errors(-periods)·punctuation-ambiguity, style-mixed-prefix-suffix, precision-format-fixed(format 고정)·precision-default-directive·precision-from-price, time-units·time-colon, conversion, lot-per-unit-digits, lot-fuzzy-match, lot-options-actual 의 strip, exchange-multihop, value-primary-one-hop, price-same-time. 나머지(bal/reg/print/prices/pricedb 모양, `<Adjustment>`, revalued, `-B`/`-G`)는 04·10·명령 티켓이 이 API 위에서 판정한다.
+- eval fixture 의 `$` 자릿수는 장부가 아니라 식 안 금액에서 온다(pre-command 는 장부를 안 읽음). 그래서 eval-percent 는 `$190`, display-zero 는 `$1/3` 이 자릿수 0 에서 0 이 된다.
+- 질문: `--download`(getquote 스크립트)와 가격 조회 캐시는 옮기지 않았다. 임시 선택: 다운로드 없음(외부 스크립트 실행은 범위 판단 필요), 캐시는 결과가 같아 생략.
+- 질문: 괄호 가격식 `P … (expr)`, `commodity … value`, lot `((expr))` 는 식 엔진이 필요하다. 임시 선택: `pool::set_value_expr_hook` 자리만 두고 훅이 없으면 가격 없음. 괄호 `P` 는 지금은 금액 파싱 오류가 난다(식 엔진 티켓에서 연결).
+- 질문: 시각은 UTC 로만 다룬다(fixture 는 TZ=UTC). 다른 TZ 의 `P` 시각·`--now` 해석은 01·02 에서 정한다.
