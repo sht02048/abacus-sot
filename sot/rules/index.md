@@ -41,6 +41,7 @@
 * [결과물의 위치와 빌드](rust-cargo-project.md) - 결과물을 어디에 두고 어떻게 빌드하는지에 관한 과제 조건.
 * [SoT 의 자리](sot-location.md) - SoT 를 어디에 두는지에 관한 조건.
 * [반올림 세 종류를 섞지 않는다](three-rounding-modes.md) - 표시(이진 half-even), roundto(10진 half-away), truncate(0 방향)는 서로 다르다.
+* [값 뺄셈은 simplify 하고 정수 − 금액은 통화를 잃는다](value-subtraction-simplify.md) - 값 뺄셈은 끝에 실제 0 → 정수 0, 한 통화 balance → amount 로 줄이고, 정수 − 통화 금액은 통화 없는 금액이 된다.
 * [-V 는 한 단계, -X 는 여러 단계](valuation-v-vs-x.md) - 가격의 목표가 된 commodity 는 -V 에서 안 바뀐다. -X 는 가장 신선한 경로로 바꾼다.
 * [폭은 화면 폭, print 와 min 패딩은 코드포인트](width-vs-codepoint.md) - justify/truncate 는 wcwidth 화면 폭, print 계정 정렬과 format min 패딩은 코드포인트 수.
 * [연도 없는 날짜의 연도 추론](yearless-date-inference.md) - 연도 없는 날짜는 year 지시어 > --now > 오늘 순으로 연도를 정하고 뒤 둘만 월을 되감는다.

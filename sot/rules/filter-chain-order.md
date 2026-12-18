@@ -13,6 +13,7 @@ tags: [reports]
 - `accounts`·`payees`·`commodities`·`tags`·`stats` 는 바깥 체인만 타고 depth·sort·head 같은 안쪽 체인은 타지 않는다.
 - register 의 `-n`/`--depth` 는 거래 안 posting 을 합친다.
 - `--depth N` 의 합친 posting 은 계정 포인터 순(= 계정이 처음 생긴 순서)으로 나온다. `-n` 은 표시될 posting 이 하나뿐이면 합치지 않고 거래의 마지막 posting 을 그대로 넘긴다([limit-show-only-depth](../../rust/tests/fixtures/reports/limit-show-only-depth/), [limit-show-only-collapse](../../rust/tests/fixtures/reports/limit-show-only-collapse/)).
+- 필터가 만든 posting(subtotal·interval·`<Adjustment>`·`<Revalued>`)은 늘 그 계정의 posting 목록에 붙는다. 그래서 `bal -M` 은 원래 posting 대신 기간별 생성 posting 으로 합계를 낸다. `--date`·`--account`·`--payee`·`--pivot` 이 만드는 거래 복사본은 posting 목록이 빈 채 시작하므로 `print --payee …` 는 머리줄만 찍는다.
 - `--sort` 식은 사슬을 만들 때 파싱하므로 식 오류는 출력 한 줄 없이 난다([sort-single-commodity-error](../../rust/tests/fixtures/reports/sort-single-commodity-error/)).
 
 ## 강제 수단
@@ -24,5 +25,6 @@ tags: [reports]
 
 - [src/chain.cc:54-151](../../src/chain.cc#L54) — 바깥 체인
 - [src/chain.cc:172-448](../../src/chain.cc#L172) — 안쪽 체인
+- [src/temps.cc:10-66](../../src/temps.cc#L10) — copy_xact(posting 없이 복사)·create_post(계정에 늘 연결)
 - [src/report.cc:553-600](../../src/report.cc#L553) — posts_report 대 quick
 - [src/report.cc:2211-2303](../../src/report.cc#L2211) — 명령 → reporter
