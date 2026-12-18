@@ -59,6 +59,7 @@ fn post_fn(
         "use_direct_amount" => Value::Bool(x.flags & POST_EXT_DIRECT_AMT != 0),
         "value_date" => Value::Date(rep.post_value_date(j, p)),
         "d" | "date" => Value::Date(rep.post_date(j, p)),
+        "datetime" => Value::DateTime(x.datetime.unwrap_or_else(|| crate::datetime::DateTime::from_date(rep.post_date(j, p)))),
         "display_account" => {
             let acct = rep.option_expr("display-account")?.calc(env)?;
             match acct {

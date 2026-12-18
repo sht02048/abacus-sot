@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 04
 
 ## 포팅 전 동작
@@ -31,3 +31,8 @@
 
 - [decisions/default-formats-as-data](../sot/decisions/default-formats-as-data.md)
 - [rules/price-lookup-timing](../sot/rules/price-lookup-timing.md)
+
+## 메모
+
+- 합격 기준 fixture 전부 통과. 선행 미구현이던 `--master-account`·`--lot-matching` 도 원본 실행 결과와 맞췄다(fixture 없음).
+- `--day-break`·`--time-round` 는 timelog(`i`/`o` 줄)가 거래로 만들어질 때만 쓰이는데, 지금 Rust 는 clock 줄을 검사만 하고 거래로 만들지 않는다. timelog 를 맡은 티켓이 없어 값만 저장한 채 둔다. 질문: timelog 를 별도 티켓으로 열지? 임시 선택: 열지 않음.

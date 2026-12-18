@@ -12,7 +12,7 @@
 * [12-register.md](12-register.md) - 닫힘, 의존: 01, 02, 03, 04, 10
 * [13-print.md](13-print.md) - 닫힘, 의존: 01, 02, 03, 10
 * [14-list-commands.md](14-list-commands.md) - 닫힘, 의존: 01, 02, 10
-* [15-prices-pricedb.md](15-prices-pricedb.md) - 열림, 의존: 01, 02, 03, 04
+* [15-prices-pricedb.md](15-prices-pricedb.md) - 닫힘, 의존: 01, 02, 03, 04
 * [16-csv.md](16-csv.md) - 열림, 의존: 01, 02, 03, 04
 * [17-equity.md](17-equity.md) - 열림, 의존: 01, 02, 03, 10, 13
 * [18-stats.md](18-stats.md) - 열림, 의존: 01, 02, 10

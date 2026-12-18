@@ -14,6 +14,7 @@ pub mod filters;
 pub mod functions;
 pub mod lists;
 pub mod posts;
+pub mod prices;
 pub mod print;
 pub mod revalue;
 pub mod scoped;
@@ -64,6 +65,7 @@ pub struct PostX {
     pub count: usize,
     pub date: Option<Date>,
     pub value_date: Option<Date>,
+    pub datetime: Option<crate::datetime::DateTime>,
 }
 
 /// An account's report-time data (`account_t::xdata_t`).

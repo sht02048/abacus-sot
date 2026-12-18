@@ -4,7 +4,8 @@ use std::path::{Path, PathBuf};
 
 use crate::cli::msg;
 use crate::error::{Error, Result};
-use crate::journal::{CheckingStyle, Journal};
+use crate::journal::lots::LotPolicy;
+use crate::journal::{AccountId, CheckingStyle, Journal};
 use crate::options::{process_option, JOURNAL_SCOPES};
 use crate::textual::{read_journal_data, read_journal_file, ReadError, ReadSettings};
 
@@ -56,6 +57,10 @@ impl Session {
     /// Reads one file (or stdin for `-` and `/dev/stdin`) with `--option` lines applied to
     /// this session. Returns the number of plain transactions read.
     pub fn read_file(&mut self, path: &str) -> std::result::Result<usize, ReadError> {
+        self.read_file_under(path, None)
+    }
+
+    fn read_file_under(&mut self, path: &str, master: Option<AccountId>) -> std::result::Result<usize, ReadError> {
         let mut journal = std::mem::take(&mut self.journal);
         let no_assertions = journal.checking_style == CheckingStyle::Permissive;
         let result = {
@@ -69,7 +74,7 @@ impl Session {
                 std::mem::swap(&mut this.journal, j);
                 r
             };
-            let mut settings = ReadSettings { no_assertions, option_hook: Some(&mut hook) };
+            let mut settings = ReadSettings { no_assertions, option_hook: Some(&mut hook), master };
             if path == "-" || path == "/dev/stdin" {
                 let mut data = Vec::new();
                 std::io::Read::read_to_end(&mut std::io::stdin(), &mut data)
@@ -95,6 +100,13 @@ impl Session {
             }
             populated = true;
         }
+
+        let master = if self.opts.handled("master-account") {
+            let name = self.opts.str("master-account")?.to_string();
+            Some(self.journal.find_account(&name)?)
+        } else {
+            None
+        };
 
         let price_db = if self.opts.handled("price-db") {
             let p = resolve_path(self.opts.str("price-db")?);
@@ -135,6 +147,13 @@ impl Session {
         } else if o.handled("strict-commodity") && j.commodity_checking_style != CheckingStyle::Error {
             j.commodity_checking_style = CheckingStyle::Warning;
         }
+        if o.handled("lot-matching") {
+            j.lot_matching = match o.value("lot-matching") {
+                "fifo" => LotPolicy::Fifo,
+                "lifo" => LotPolicy::Lifo,
+                _ => LotPolicy::None,
+            };
+        }
         if o.handled("value-expr") {
             j.value_expr = Some(o.str("value-expr")?.to_string());
         }
@@ -144,7 +163,7 @@ impl Session {
         }
 
         for f in self.data_files.clone() {
-            self.read_file(&f)?;
+            self.read_file_under(&f, master)?;
         }
         if populated {
             self.data_files.clear();

@@ -1,8 +1,9 @@
 //! The report commands: `balance`, `register`, `csv`, `print` and the listings
-//! `accounts`, `payees`.
+//! `accounts`, `payees`, `tags`, `commodities`, and the price reports.
 
 use std::io::Write;
 
+use crate::datetime::DateTime;
 use crate::error::{Error, Result};
 use crate::session::{lexical_cast_long, Session};
 
@@ -10,6 +11,7 @@ use super::accounts::{accounts_report, FormatAccounts};
 use super::chain::{posts_report, posts_report_quick, Ctx, Handler};
 use super::lists::{ReportAccounts, ReportCommodities, ReportPayees, ReportTags};
 use super::posts::FormatPosts;
+use super::prices::{commodities_report, pricemap, restore_limit, strip_state_limit};
 use super::print::PrintXacts;
 use super::Report;
 
@@ -58,6 +60,7 @@ fn write_output(sess: &Session, text: &str) -> Result<()> {
 
 enum Kind {
     Posts(FormatPosts),
+    Commodities(FormatPosts),
     Accounts(FormatAccounts),
     Print,
     Quick(Handler),
@@ -79,14 +82,35 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
                 maybe_format(sess, "append-format")?.as_deref(),
             )?)
         }
-        "register" | "csv" => {
-            let fmt = report_format(sess, if name == "csv" { "csv-format" } else { "register-format" });
-            Kind::Posts(FormatPosts::new(
+        "register" | "csv" | "prices" | "pricedb" => {
+            let option = match name {
+                "csv" => "csv-format",
+                "prices" => "prices-format",
+                "pricedb" => "pricedb-format",
+                _ => "register-format",
+            };
+            let fmt = report_format(sess, option);
+            let h = FormatPosts::new(
                 &fmt,
                 maybe_format(sess, "prepend-format")?.as_deref(),
                 prepend_width(sess)?,
                 maybe_format(sess, "append-format")?.as_deref(),
-            )?)
+            )?;
+            if name.starts_with("price") {
+                Kind::Commodities(h)
+            } else {
+                Kind::Posts(h)
+            }
+        }
+        "pricemap" => {
+            let moment = match args.first() {
+                Some(a) => Some(DateTime::from_date(crate::datetime::parse_date(a).map_err(Error::new)?)),
+                None => None,
+            };
+            let mut out = String::new();
+            pricemap(&mut out, moment);
+            write_output(sess, &out)?;
+            return Ok(true);
         }
         "print" => Kind::Print,
         "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
@@ -96,6 +120,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         _ => return Ok(false),
     };
     sess.parse_query_args(args, &format!("#{}", name))?;
+    let saved_limit = if matches!(kind, Kind::Commodities(_)) { strip_state_limit(&mut sess.opts) } else { None };
 
     let mut out = String::new();
     let result = {
@@ -104,11 +129,13 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         let mut cx = Ctx { journal: &mut sess.journal, report: &report, out: &mut out };
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
+            Kind::Commodities(h) => commodities_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),
             Kind::Print => posts_report(&mut cx, Box::new(PrintXacts::raw(report.handled("raw")))),
             Kind::Quick(h) => posts_report_quick(&mut cx, h),
         }
     };
+    restore_limit(&mut sess.opts, saved_limit);
     write_output(sess, &out)?;
     result.map(|_| true)
 }

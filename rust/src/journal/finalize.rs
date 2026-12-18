@@ -193,6 +193,7 @@ impl Journal {
         }
 
         if self.xacts[xid].item.date.is_some() {
+            self.match_lots(xid)?;
             self.exchange_costs(xid, &mut balance)?;
         }
 

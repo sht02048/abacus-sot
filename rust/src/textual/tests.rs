@@ -11,7 +11,7 @@ fn read(fixture: &str, file: &str, now: (i32, u32, u32)) -> Journal {
     datetime::set_epoch(Some(DateTime::from_date(Date::from_ymd(now.0, now.1, now.2).unwrap())));
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/journal").join(fixture);
     let mut j = Journal::new();
-    let mut settings = ReadSettings { no_assertions: false, option_hook: None };
+    let mut settings = ReadSettings { no_assertions: false, option_hook: None, master: None };
     let path = dir.join(file);
     assert!(read_journal_file(&mut j, path.to_str().unwrap(), &mut settings).is_ok());
     j

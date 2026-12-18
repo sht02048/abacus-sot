@@ -32,6 +32,8 @@ pub type OptionHook<'h> = dyn FnMut(&mut Journal, &str, Option<&str>) -> Result<
 pub struct ReadSettings<'h> {
     pub no_assertions: bool,
     pub option_hook: Option<&'h mut OptionHook<'h>>,
+    /// `--master-account`: the account every posting is placed under.
+    pub master: Option<AccountId>,
 }
 
 /// Counters shared with the original's `parse_context_t`.
@@ -323,7 +325,7 @@ pub fn read_journal_data(
     data: Vec<u8>,
     settings: &mut ReadSettings,
 ) -> std::result::Result<usize, ReadError> {
-    let master = journal.master;
+    let master = settings.master.unwrap_or(journal.master);
     let (errors, count) = {
         let mut inst = Instance {
             journal,

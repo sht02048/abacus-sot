@@ -2,6 +2,7 @@ pub mod account;
 pub mod auto;
 pub mod finalize;
 pub mod item;
+pub mod lots;
 pub mod post;
 pub mod xact;
 
@@ -85,6 +86,7 @@ pub struct Journal {
     pub tag_check_exprs: Vec<(String, Expr, CheckKind)>,
     pub checksum_map: HashMap<String, XactId>,
     pub value_expr: Option<String>,
+    pub lot_matching: lots::LotPolicy,
     /// Set while reading; `None` outside parsing.
     pub current: Option<ParseLocation>,
 }

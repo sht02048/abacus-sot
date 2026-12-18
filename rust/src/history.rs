@@ -105,6 +105,29 @@ impl History {
         out
     }
 
+    /// `print_map`: graphviz text of the non-built-in vertices and (with `moment`) the
+    /// edges holding a price at or before it, both in creation order.
+    pub(crate) fn graphviz(&self, moment: Option<DateTime>) -> String {
+        let keep = |i: usize| !self.vertices[i].has_flags(crate::commodity::BUILTIN);
+        let mut out = String::from("graph G {\n");
+        for (i, c) in self.vertices.iter().enumerate() {
+            if keep(i) {
+                out.push_str(&format!("{}[label=\"{}\"];\n", i, c.base_symbol()));
+            }
+        }
+        for ed in self.edges.iter().flatten() {
+            if !keep(ed.u) || !keep(ed.v) {
+                continue;
+            }
+            if moment.is_some_and(|m| ed.prices.range(..=m).next_back().is_none()) {
+                continue;
+            }
+            out.push_str(&format!("{}--{} ;\n", ed.u, ed.v));
+        }
+        out.push_str("}\n");
+        out
+    }
+
     /// Every price on `source`'s edges within `[oldest, moment]`, as `(when, price)`.
     /// Prices recorded in terms of `source` are only reported (inverted) when
     /// `bidirectionally` is set.

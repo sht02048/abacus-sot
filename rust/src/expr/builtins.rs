@@ -13,7 +13,7 @@ use super::op::{Func, Op};
 const POST_NAMES: &[&str] = &[
     "a", "amount", "account", "account_base", "any", "all", "b", "code", "cost", "calculated", "commodity", "d",
     "date", "depth", "has_cost", "note", "p", "payee", "post", "price", "real", "virtual", "xact", "generated",
-    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date", "use_direct_amount",
+    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date", "use_direct_amount", "datetime",
 ];
 const XACT_NAMES: &[&str] = &["p", "payee", "code", "magnitude", "any", "all", "d", "date", "note"];
 const ITEM_NAMES: &[&str] = &[
@@ -280,6 +280,7 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
                 "virtual" => Value::Bool(post.has_flags(POST_VIRTUAL) && !post.has_flags(POST_MUST_BALANCE)),
                 "xact" => Value::Scope(post.xact.map(ObjRef::Xact)),
                 "d" | "date" => Value::Date(j.post_date(pid)),
+                "datetime" => Value::DateTime(crate::datetime::DateTime::from_date(j.post_date(pid))),
                 "primary_date" | "actual_date" => Value::Date(j.post_primary_date(pid)),
                 "aux_date" | "effective_date" => j.post_aux_date(pid).map(Value::Date).unwrap_or(Value::Null),
                 "note" => {
