@@ -14,6 +14,8 @@ tags: [cli]
 - 불린 옵션은 값과 상관없이 켜진다. 빈 값은 빈 문자열 그대로 넘어간다.
 - 옛 이름(`ABACUS`, `ABACUS_INIT`, `PRICE_HIST`, `PRICE_EXP`)은 새 이름이 없을 때만 적용된다.
 - `--args-only` 면 env 와 init 을 읽지 않는다.
+- 빈 `ABACUS_FILE=` 은 빈 경로 하나가 되고, 오류 경로는 현재 폴더 뒤에 `/` 가 붙는다(`"/tmp/abacus-fx/"`).
+- 초기화 단계 오류는 맥락 줄 없이 `Exception during initialization: ` 만 찍지만, init 파일 안의 파싱 오류는 장부 오류처럼 찍고 종료 코드는 오류 개수다.
 
 ## 강제 수단
 

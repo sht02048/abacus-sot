@@ -11,7 +11,9 @@ tags: [cli]
 ## 함정
 
 - clap 같은 접두어 자동 매칭을 켜면 틀린다.
-- global scope 를 먼저 보므로 `--v` 는 version 이 아니라 verbose 다.
+- `--v` 는 version 이 아니라 verbose 다(global 표에서 `OPT_(verbose)` 가 `version` 보다 앞서 한 글자를 잡는다).
+- 명령줄 조회 순서는 session → report → global 이다(bind scope 가 report 를 먼저 보고 report 는 session 을 먼저 본다). 장부·init 의 `--opt` 줄과 REPL 줄은 report 만 봐서 global 옵션(`--init-file`·`--script` 등)이 `Illegal option` 이다.
+- `on(whence)` 로 값 있는 옵션을 켜거나 `on(whence, str)` 로 플래그를 켜면 핸들러 본문이 돌지 않는다(빈 기반 핸들러). `?normalize` 의 `sort-xacts` 가 `sort-all` 을 끄지 않는 이유다.
 - 조회는 `-` 를 `_` 로 바꾸고 `name_` 부터 찾은 뒤 `name` 을 찾는다.
 
 ## 강제 수단
@@ -23,3 +25,6 @@ tags: [cli]
 - [src/option.h:441-448](../../src/option.h#L441) — 한 글자면 일치
 - [src/option.cc:20-44](../../src/option.cc#L20) — find_option
 - [src/global.cc:340](../../src/global.cc#L340) — global scope 조회
+- [src/scope.h:225](../../src/scope.h#L225) — bind scope 는 report 를 먼저 조회
+- [src/report.cc:1882](../../src/report.cc#L1882) — report 는 session 을 먼저 조회
+- [src/option.h:303](../../src/option.h#L303) — `on()` 두 형태와 handler_thunk
