@@ -22,7 +22,7 @@
 * [22-select.md](22-select.md) - 닫힘, 의존: 01, 02, 03, 04, 10
 * [23-entry-xact.md](23-entry-xact.md) - 닫힘, 의존: 01, 02, 03, 13
 * [24 convert (CSV → 장부 거래)](24-convert.md) - 닫힘, 의존: 01, 02, 03, 13
-* [30 pre-command (eval·parse·expr·format·period·args·query·template·source·push·pop)](30-pre-commands.md) - 열림, 의존: 01, 02, 03, 04
+* [30 pre-command (eval·parse·expr·format·period·args·query·template·source·push·pop)](30-pre-commands.md) - 닫힘, 의존: 01, 02, 03, 04
 * [31 디버그 명령(echo·reload)과 디버그 옵션(--debug·--verify·--trace·--verbose)](31-debug-commands-options.md) - 열림, 의존: 01, 02
 * [32 REPL(명령 없을 때)과 --script FILE](32-repl-and-script.md) - 열림, 의존: 01, 02
 * [33 --version 과 --help](33-version-and-help.md) - 열림, 의존: 02

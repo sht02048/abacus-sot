@@ -7,6 +7,8 @@ pub const BAD_LEXICAL_CAST: &str = "bad lexical cast: source type value could no
 pub const TRANSACTIONS_IN_PRICE_DB: &str = "Transactions not allowed in price history file";
 pub const UNRECOGNIZED_HASH: &str = "Unrecognized hash type";
 pub const STOI: &str = "stoi";
+pub const POP_EMPTY_STACK: &str =
+    "Assertion failed in \"/opt/abacus/src/global.h\", line 129:void abacus::global_scope_t::pop_report(): !report_stack.empty()";
 
 pub fn illegal_option_long(name: &str) -> String {
     format!("Illegal option --{}", name)

@@ -204,6 +204,29 @@ impl Format {
         self.elements.is_empty()
     }
 
+    /// The `format` command's element listing.
+    pub fn dump(&self) -> String {
+        let mut out = String::new();
+        for e in &self.elements {
+            let kind = match e.data {
+                Data::Text(_) => " STRING",
+                Data::Expr(_) => "   EXPR",
+            };
+            out.push_str(&format!(
+                "Element: {}  flags: 0x{:x}  min: {:>2}  max: {:>2}",
+                kind,
+                e.align_left as u8,
+                e.min_width,
+                e.max_width
+            ));
+            match &e.data {
+                Data::Text(s) => out.push_str(&format!("   str: '{}'\n", s)),
+                Data::Expr(x) => out.push_str(&format!("  expr: {}\n", x.print())),
+            }
+        }
+        out
+    }
+
     /// Evaluates every element in `env` and joins the results.
     pub fn calc(&self, env: &mut Env) -> Result<String> {
         let mut out = String::new();

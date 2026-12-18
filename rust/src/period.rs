@@ -1,7 +1,7 @@
 //! Walking a `DateInterval` period by period (the original's `stabilize`, `find_period`
 //! and `operator++`), used by interval reports such as `register --monthly`.
 
-use crate::datetime::Date;
+use crate::datetime::{current_date, printed_date, Date};
 use crate::error::{Error, Result};
 use crate::times::{DateDuration, DateInterval, Quantum};
 
@@ -138,6 +138,55 @@ impl DateInterval {
     /// The last day of the current period.
     pub fn inclusive_end(&self) -> Option<Date> {
         self.end_of_duration.map(|d| d.add_days(-1))
+    }
+
+    fn dump_fields(&self, out: &mut String) {
+        if let Some(r) = &self.range {
+            out.push_str(&format!("   range: {}\n", r.to_string()));
+        }
+        if let Some(s) = self.start {
+            out.push_str(&format!("   start: {}\n", printed_date(s)));
+        }
+        if let Some(f) = self.finish {
+            out.push_str(&format!("  finish: {}\n", printed_date(f)));
+        }
+        if let Some(d) = &self.duration {
+            out.push_str(&format!("duration: {}\n", d.to_string()));
+        }
+    }
+
+    /// The `period` command's report: the interval before and after stabilizing, then up
+    /// to 20 of its periods.
+    pub fn dump(&mut self, out: &mut String) -> Result<()> {
+        out.push_str("--- Before stabilization ---\n");
+        self.dump_fields(out);
+        let when = self.begin().unwrap_or_else(current_date);
+        self.stabilize(Some(when), false)?;
+        out.push_str("\n--- After stabilization ---\n");
+        self.dump_fields(out);
+        out.push_str("\n--- Sample dates in range (max. 20) ---\n");
+        let mut last_date: Option<Date> = None;
+        let mut i = 0;
+        while i < 20 {
+            let Some(start) = self.start else { break };
+            if last_date == Some(start) {
+                break;
+            }
+            out.push_str(&format!("{:>2}: {}", i + 1, printed_date(start)));
+            if self.duration.is_some() {
+                if let Some(end) = self.inclusive_end() {
+                    out.push_str(&format!(" -- {}", printed_date(end)));
+                }
+            }
+            out.push('\n');
+            if self.duration.is_none() {
+                break;
+            }
+            last_date = Some(start);
+            i += 1;
+            self.increment()?;
+        }
+        Ok(())
     }
 
     /// `++interval`: the next period; `start` becomes `None` past `finish`.

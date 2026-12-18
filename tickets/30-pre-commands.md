@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 04
 
 # 30 pre-command (eval·parse·expr·format·period·args·query·template·source·push·pop)
@@ -40,3 +40,9 @@ fixture(모두 `rust/tests/fixtures/cli/` 아래):
 - sot/terms/period-expression.md
 - sot/terms/value-expression.md
 - sot/terms/debug-command.md
+
+## 메모
+
+- 합격 기준 fixture 는 모두 통과. `parse`·`expr`·`args`·`query`·`format`·`period`·`template` 은 맥 원본과 주소 칸만 빼고 같게 나오는 것을 확인했다(여러 입력).
+- `generate` 는 이름만 받아들이고 아무것도 찍지 않는다(원본은 난수 거래를 찍음, 목표 밖).
+- 트리 덤프의 참조 수 `(N)` 은 늘 1 로 찍는다. 원본도 흔한 경우 1 이다.

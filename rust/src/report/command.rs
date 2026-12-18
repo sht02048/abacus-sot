@@ -45,7 +45,7 @@ fn prepend_width(sess: &Session) -> Result<usize> {
     }
 }
 
-fn write_output(sess: &Session, text: &str) -> Result<()> {
+pub(crate) fn write_output(sess: &Session, text: &str) -> Result<()> {
     if text.is_empty() {
         return Ok(());
     }

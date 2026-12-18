@@ -189,6 +189,17 @@ impl DateRange {
         self.range_begin.map(|b| b.begin()).transpose()
     }
 
+    pub fn to_string(&self) -> String {
+        let mut out = String::new();
+        if let Some(b) = &self.range_begin {
+            out.push_str(&format!("from{}", b.to_string()));
+        }
+        if let Some(e) = &self.range_end {
+            out.push_str(&format!(" to{}", e.to_string()));
+        }
+        out
+    }
+
     pub fn end(&self) -> Result<Option<Date>> {
         match &self.range_end {
             Some(e) if self.end_inclusive => e.end().map(Some),
@@ -216,6 +227,13 @@ impl SpecOrRange {
         match self {
             SpecOrRange::Spec(s) => s.end().map(Some),
             SpecOrRange::Range(r) => r.end(),
+        }
+    }
+
+    pub fn to_string(&self) -> String {
+        match self {
+            SpecOrRange::Spec(s) => format!("in{}", s.to_string()),
+            SpecOrRange::Range(r) => r.to_string(),
         }
     }
 
@@ -341,6 +359,49 @@ impl Tok {
         }
     }
 
+    fn kind_name(&self) -> &'static str {
+        match self {
+            Tok::Unknown(_) => "UNKNOWN",
+            Tok::Date(_) => "TOK_DATE",
+            Tok::Int(_) => "TOK_INT",
+            Tok::Slash => "TOK_SLASH",
+            Tok::Dash => "TOK_DASH",
+            Tok::Dot => "TOK_DOT",
+            Tok::AMonth(_) => "TOK_A_MONTH",
+            Tok::AWday(_) => "TOK_A_WDAY",
+            Tok::Ago => "TOK_AGO",
+            Tok::Hence => "TOK_HENCE",
+            Tok::Since => "TOK_SINCE",
+            Tok::Until => "TOK_UNTIL",
+            Tok::In => "TOK_IN",
+            Tok::This => "TOK_THIS",
+            Tok::Next => "TOK_NEXT",
+            Tok::Last => "TOK_LAST",
+            Tok::Every => "TOK_EVERY",
+            Tok::Today => "TOK_TODAY",
+            Tok::Tomorrow => "TOK_TOMORROW",
+            Tok::Yesterday => "TOK_YESTERDAY",
+            Tok::Year => "TOK_YEAR",
+            Tok::Quarter => "TOK_QUARTER",
+            Tok::Month => "TOK_MONTH",
+            Tok::Week => "TOK_WEEK",
+            Tok::Day => "TOK_DAY",
+            Tok::Yearly => "TOK_YEARLY",
+            Tok::Quarterly => "TOK_QUARTERLY",
+            Tok::Bimonthly => "TOK_BIMONTHLY",
+            Tok::Monthly => "TOK_MONTHLY",
+            Tok::Biweekly => "TOK_BIWEEKLY",
+            Tok::Weekly => "TOK_WEEKLY",
+            Tok::Daily => "TOK_DAILY",
+            Tok::Years => "TOK_YEARS",
+            Tok::Quarters => "TOK_QUARTERS",
+            Tok::Months => "TOK_MONTHS",
+            Tok::Weeks => "TOK_WEEKS",
+            Tok::Days => "TOK_DAYS",
+            Tok::End => "END_REACHED",
+        }
+    }
+
     fn unexpected(&self) -> Error {
         match self {
             Tok::End => date_err("Unexpected end of expression"),
@@ -365,6 +426,19 @@ fn month_of(s: &str) -> Option<u32> {
 fn wday_of(s: &str) -> Option<u32> {
     const FULL: [&str; 7] = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
     (0..7).find(|&i| s == FULL[i] || s == WEEKDAY_ABBREV[i].to_ascii_lowercase() || s == i.to_string()).map(|i| i as u32)
+}
+
+/// The `period` command's token listing; stops at the first lexer error.
+pub fn show_period_tokens(arg: &str, out: &mut String) -> Result<()> {
+    let mut lexer = Lexer { chars: arg.chars().collect(), pos: 0, cache: None };
+    out.push_str("--- Period expression tokens ---\n");
+    loop {
+        let tok = lexer.next_token()?;
+        out.push_str(&format!("{}: {}\n", tok.kind_name(), tok.text()));
+        if tok == Tok::End {
+            return Ok(());
+        }
+    }
 }
 
 struct Lexer {

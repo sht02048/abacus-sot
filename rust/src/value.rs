@@ -185,7 +185,7 @@ impl Value {
                     format!("{{{}}}", a)
                 }
             }
-            Value::Balance(b) => b.to_string(),
+            Value::Balance(b) => b.print_columns(12, 12, 0),
             Value::String(s) => {
                 let mut out = String::from("\"");
                 for ch in s.chars() {

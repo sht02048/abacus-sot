@@ -21,6 +21,7 @@ pub mod functions;
 pub mod lists;
 pub mod lookup;
 pub mod posts;
+pub mod precmd;
 pub mod prices;
 pub mod print;
 pub mod revalue;

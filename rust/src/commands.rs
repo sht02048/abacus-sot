@@ -56,13 +56,28 @@ pub fn run_command(sess: &mut Session, name: &str, args: &[String]) -> Result<()
     Ok(())
 }
 
+/// Runs a pre-command; output written before an error is still shown.
 pub fn run_precommand(sess: &mut Session, name: &str, args: &[String]) -> Result<(), Failure> {
-    if name == "source" {
-        if let Some(path) = args.first() {
-            sess.journal = crate::journal::Journal::new();
-            sess.data_files = vec![path.clone()];
+    use crate::report::precmd;
+    let mut out = String::new();
+    let result = match name {
+        "eval" => precmd::eval(sess, args, &mut out),
+        "parse" | "expr" => precmd::parse(sess, &args.join(" "), &mut out),
+        "format" => precmd::format(sess, args, &mut out),
+        "period" => precmd::period(args, &mut out),
+        "args" | "query" => precmd::query(sess, args, &mut out),
+        "template" => precmd::template(args, &mut out),
+        "push" => sess.push_command(args),
+        "pop" => sess.pop_report(),
+        "source" => {
+            if let Some(path) = args.first() {
+                sess.journal = crate::journal::Journal::new();
+                sess.data_files = vec![path.clone()];
+            }
+            return sess.read_journal_files();
         }
-        sess.read_journal_files()?;
-    }
-    Ok(())
+        _ => Ok(()),
+    };
+    crate::report::command::write_output(sess, &out)?;
+    result.map_err(Failure::Error)
 }

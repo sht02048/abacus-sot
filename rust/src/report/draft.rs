@@ -355,9 +355,44 @@ fn insert(j: &mut Journal, tmpl: XactTemplate) -> Result<XactId> {
     Ok(xid)
 }
 
-/// `xact_command`: `None` when there were no arguments (nothing is printed).
-pub fn draft(j: &mut Journal, args: &[String]) -> Result<Option<XactId>> {
-    // Dates are relative to --now, not to a `year` directive in the journal.
+impl XactTemplate {
+    fn dump(&self, out: &mut String) {
+        match self.date {
+            Some(d) => out.push_str(&format!("Date:       {}\n", d.format("%Y-%b-%d"))),
+            None => out.push_str("Date:       <today>\n"),
+        }
+        if let Some(c) = &self.code {
+            out.push_str(&format!("Code:       {}\n", c));
+        }
+        if let Some(n) = &self.note {
+            out.push_str(&format!("Note:       {}\n", n));
+        }
+        match &self.payee_mask {
+            Some(m) if !m.str().is_empty() => out.push_str(&format!("Payee mask: {}\n", m.str())),
+            _ => out.push_str("Payee mask: INVALID (template expression will cause an error)\n"),
+        }
+        if self.posts.is_empty() {
+            out.push_str("\n<Posting copied from last related transaction>\n");
+        }
+        for p in &self.posts {
+            out.push_str(&format!("\n[Posting \"{}\"]\n", if p.from { "from" } else { "to" }));
+            match &p.account_mask {
+                Some(m) => out.push_str(&format!("  Account mask: {}\n", m.str())),
+                None if p.from => out.push_str("  Account mask: <use last of last related accounts>\n"),
+                None => out.push_str("  Account mask: <use first of last related accounts>\n"),
+            }
+            if let Some(a) = &p.amount {
+                out.push_str(&format!("  Amount:       {}\n", a));
+            }
+            if let (Some(op), Some(c)) = (&p.cost_operator, &p.cost) {
+                out.push_str(&format!("  Cost:         {} {}\n", op, c));
+            }
+        }
+    }
+}
+
+/// Runs `f` with dates relative to `--now` rather than a journal `year` directive.
+fn without_year_directive<T>(f: impl FnOnce() -> T) -> T {
     let saved_year = datetime::year_directive();
     let saved_epoch = datetime::epoch();
     datetime::set_year_directive(None);
@@ -368,10 +403,25 @@ pub fn draft(j: &mut Journal, args: &[String]) -> Result<Option<XactId>> {
             restore_epoch = true;
         }
     }
-    let result = if args.is_empty() { Ok(None) } else { parse_args(args).and_then(|t| insert(j, t)).map(Some) };
+    let result = f();
     datetime::set_year_directive(saved_year);
     if restore_epoch {
         datetime::set_epoch(saved_epoch);
     }
     result
+}
+
+/// `template_command` after its argument dump: the template is empty without arguments.
+pub fn template(args: &[String], out: &mut String) -> Result<()> {
+    let tmpl = if args.is_empty() { None } else { Some(without_year_directive(|| parse_args(args))?) };
+    out.push_str("--- Transaction template ---\n");
+    if let Some(t) = tmpl {
+        t.dump(out);
+    }
+    Ok(())
+}
+
+/// `xact_command`: `None` when there were no arguments (nothing is printed).
+pub fn draft(j: &mut Journal, args: &[String]) -> Result<Option<XactId>> {
+    without_year_directive(|| if args.is_empty() { Ok(None) } else { parse_args(args).and_then(|t| insert(j, t)).map(Some) })
 }

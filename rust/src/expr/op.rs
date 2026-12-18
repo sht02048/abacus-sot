@@ -239,6 +239,63 @@ impl Op {
     }
 }
 
+impl Op {
+    fn kind_name(&self) -> String {
+        match self.kind {
+            Kind::Plug => "PLUG".into(),
+            Kind::Value => format!("VALUE: {}", self.value.dump(true)),
+            Kind::Ident => format!("IDENT: {}", self.ident),
+            Kind::Function => "FUNCTION".into(),
+            Kind::Scope => "SCOPE: null".into(),
+            Kind::Define => "O_DEFINE".into(),
+            Kind::Lookup => "O_LOOKUP".into(),
+            Kind::Lambda => "O_LAMBDA".into(),
+            Kind::Call => "O_CALL".into(),
+            Kind::Match => "O_MATCH".into(),
+            Kind::Ematch => "O_EMATCH".into(),
+            Kind::Not => "O_NOT".into(),
+            Kind::Neg => "O_NEG".into(),
+            Kind::Add => "O_ADD".into(),
+            Kind::Sub => "O_SUB".into(),
+            Kind::Mul => "O_MUL".into(),
+            Kind::Div => "O_DIV".into(),
+            Kind::Eq => "O_EQ".into(),
+            Kind::Lt => "O_LT".into(),
+            Kind::Lte => "O_LTE".into(),
+            Kind::Gt => "O_GT".into(),
+            Kind::Gte => "O_GTE".into(),
+            Kind::And => "O_AND".into(),
+            Kind::Or => "O_OR".into(),
+            Kind::Query => "O_QUERY".into(),
+            Kind::Colon => "O_COLON".into(),
+            Kind::Cons => "O_CONS".into(),
+            Kind::Seq => "O_SEQ".into(),
+        }
+    }
+
+    /// The `parse` command's tree dump: node address, depth indent, kind and a reference
+    /// count of 1. `resolve` supplies what a compiled identifier would point to.
+    pub fn dump(self: &Rc<Op>, out: &mut String, depth: usize, resolve: &dyn Fn(&str) -> Option<Rc<Op>>) {
+        let addr = format!("{:#x}", Rc::as_ptr(self) as usize);
+        out.push_str(&format!("{:<18}{}{} (1)\n", addr, " ".repeat(depth), self.kind_name()));
+        let left = match (&self.left, self.kind) {
+            (Some(l), _) => Some(l.clone()),
+            (None, Kind::Ident) => resolve(&self.ident),
+            _ => None,
+        };
+        if self.kind.is_operator() || self.kind == Kind::Scope || self.kind == Kind::Ident {
+            if let Some(l) = left {
+                l.dump(out, depth + 1, resolve);
+                if self.kind.is_operator() && !self.kind.is_unary() {
+                    if let Some(r) = &self.right {
+                        r.dump(out, depth + 1, resolve);
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// The expression printed with carets under `locus`.
 pub fn op_context(op: &Rc<Op>, locus: Option<&Rc<Op>>) -> String {
     let mut buf = String::from("  ");

@@ -36,6 +36,8 @@ pub struct Session {
     pub ignore_diacritics: bool,
     /// `--price-exp` in seconds, set by `normalize_options`.
     pub quote_leeway: Option<i64>,
+    /// Reports below the current one (the original `report_stack` minus its front).
+    pub report_stack: Vec<(Options, ReportState)>,
 }
 
 impl Session {
@@ -55,6 +57,7 @@ impl Session {
             flush_on_next_data_file: false,
             ignore_diacritics: false,
             quote_leeway: None,
+            report_stack: Vec::new(),
         };
         s.opts.set_value("price-exp", "24");
         for (name, value) in [
@@ -91,6 +94,37 @@ impl Session {
             s.set_default("init-file", f);
         }
         s
+    }
+
+    /// A copy of the current report's state, as `new report_t(report_stack.front())`.
+    pub fn report_snapshot(&self) -> (Options, ReportState) {
+        (self.opts.clone(), self.report.clone())
+    }
+
+    pub fn push_report(&mut self) {
+        let snap = self.report_snapshot();
+        self.report_stack.push(snap);
+    }
+
+    /// `push`: a copy of the current report goes under it, with any query arguments
+    /// applied to the copy only.
+    pub fn push_command(&mut self, args: &[String]) -> crate::error::Result<()> {
+        let current = self.report_snapshot();
+        let applied = self.parse_query_args(args, "#push");
+        let pushed = self.report_snapshot();
+        self.opts = current.0;
+        self.report = current.1;
+        applied?;
+        self.report_stack.push(pushed);
+        Ok(())
+    }
+
+    /// Drops the current report; popping the last one fails the original's assertion.
+    pub fn pop_report(&mut self) -> crate::error::Result<()> {
+        let (opts, report) = self.report_stack.pop().ok_or_else(|| crate::error::Error::new(crate::cli::msg::POP_EMPTY_STACK))?;
+        self.opts.restore_scope(&opts, crate::options::Scope::Report);
+        self.report = report;
+        Ok(())
     }
 
     /// `on(none, value)` for an option without a handler body.
