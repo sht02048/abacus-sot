@@ -62,9 +62,51 @@ pub fn compare_by_commodity(left: &Amount, right: &Amount) -> Ordering {
 
 /// Sum of amounts in several commodities, one entry per (annotated) commodity.
 /// Exactly-zero results are dropped on subtraction, never stored on addition.
-#[derive(Clone, Default, PartialEq, Debug)]
+#[derive(Clone, Default, Debug)]
 pub struct Balance {
     amounts: BTreeMap<u32, Amount>,
+    /// `--lots-fifo`/`--lots-lifo` display order of a commodity's lots.
+    pub lot_order: LotOrder,
+}
+
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+pub enum LotOrder {
+    #[default]
+    ByCommodity,
+    Fifo,
+    Lifo,
+}
+
+impl PartialEq for Balance {
+    fn eq(&self, o: &Balance) -> bool {
+        self.amounts == o.amounts
+    }
+}
+
+/// `sorted_amounts` under `--lots-fifo`/`--lots-lifo`: by base symbol, plain before
+/// annotated, then lot date ascending (FIFO) or descending (LIFO), dateless lots first
+/// for FIFO and last for LIFO.
+fn compare_by_lot_date(left: &Amount, right: &Amount, ascending: bool) -> Ordering {
+    let (lc, rc) = (left.commodity_or_null(), right.commodity_or_null());
+    let by_symbol = lc.base_symbol().as_bytes().cmp(rc.base_symbol().as_bytes());
+    if by_symbol != Ordering::Equal {
+        return by_symbol;
+    }
+    let (la, ra) = (lc.annotation(), rc.annotation());
+    let (la, ra) = match (la, ra) {
+        (None, Some(_)) => return Ordering::Less,
+        (Some(_), None) => return Ordering::Greater,
+        (None, None) => return Ordering::Equal,
+        (Some(l), Some(r)) => (l, r),
+    };
+    let first = if ascending { Ordering::Less } else { Ordering::Greater };
+    match (la.date, ra.date) {
+        (None, Some(_)) => return first,
+        (Some(_), None) => return first.reverse(),
+        (Some(l), Some(r)) if l != r => return if ascending { l.cmp(&r) } else { r.cmp(&l) },
+        _ => {}
+    }
+    compare_by_commodity(left, right)
 }
 
 fn key(a: &Amount) -> u32 {
@@ -202,8 +244,56 @@ impl Balance {
 
     pub fn sorted_amounts(&self) -> Vec<&Amount> {
         let mut v: Vec<&Amount> = self.amounts.values().collect();
-        v.sort_by(|a, b| compare_by_commodity(a, b));
+        match self.lot_order {
+            LotOrder::ByCommodity => v.sort_by(|a, b| compare_by_commodity(a, b)),
+            LotOrder::Fifo => v.sort_by(|a, b| compare_by_lot_date(a, b, true)),
+            LotOrder::Lifo => v.sort_by(|a, b| compare_by_lot_date(a, b, false)),
+        }
         v
+    }
+
+    /// `average_lot_prices` (`--average-lot-prices`): one lot per commodity symbol at the
+    /// quantity-weighted average price and the earliest lot date.
+    pub fn average_lot_prices(&self) -> Result<Balance, AmountError> {
+        let mut bycomm: BTreeMap<String, (Amount, Option<Amount>, Option<crate::datetime::Date>)> = BTreeMap::new();
+        for a in self.amounts.values() {
+            let comm = a.commodity_or_null();
+            let quant = a.strip_annotations(&KeepDetails::default());
+            let entry = match bycomm.entry(comm.symbol().to_string()) {
+                std::collections::btree_map::Entry::Vacant(v) => v.insert((quant.clone(), None, None)),
+                std::collections::btree_map::Entry::Occupied(o) => {
+                    let e = o.into_mut();
+                    e.0.add(&quant)?;
+                    e
+                }
+            };
+            if let Some(ann) = comm.annotation() {
+                if let Some(price) = &ann.price {
+                    let part = price.times(&quant);
+                    entry.1 = Some(match entry.1.take() {
+                        Some(sum) => sum.plus(&part)?,
+                        None => part,
+                    });
+                }
+                if let Some(d) = ann.date {
+                    if entry.2.is_none_or(|e| d < e) {
+                        entry.2 = Some(d);
+                    }
+                }
+            }
+        }
+        let mut result = Balance::new();
+        for (_, (mut amt, price, date)) in bycomm {
+            if amt.is_realzero() {
+                continue;
+            }
+            let price = price.map(|p| p.divided_by(&amt)).transpose()?;
+            let details = crate::annotate::Annotation::new(price, date, None);
+            let base = amt.commodity_or_null();
+            amt.set_commodity(Some(crate::pool::find_or_create_annotated(&base, &details)));
+            result.add_amount(&amt)?;
+        }
+        Ok(result)
     }
 
     pub fn len(&self) -> usize {
@@ -251,7 +341,7 @@ impl Balance {
         if self.amounts.values().all(|a| keep.keep_all_for(&a.commodity_or_null())) {
             return self.clone();
         }
-        let mut t = Balance::new();
+        let mut t = Balance { lot_order: self.lot_order, ..Balance::new() };
         for a in self.amounts.values() {
             t.add_amount(&a.strip_annotations(keep)).expect("same commodity");
         }
@@ -279,7 +369,7 @@ impl Balance {
     }
 
     pub fn map(&self, f: impl Fn(&Amount) -> Amount) -> Balance {
-        Balance { amounts: self.amounts.iter().map(|(k, a)| (*k, f(a))).collect() }
+        Balance { amounts: self.amounts.iter().map(|(k, a)| (*k, f(a))).collect(), lot_order: self.lot_order }
     }
 
     pub fn multiply(&mut self, by: &Amount) -> Result<(), AmountError> {

@@ -306,6 +306,7 @@ pub fn unreduced(v: &Value) -> Value {
         Value::Balance(b) => {
             // Rebuilt by addition, as the original does, so zero entries drop out.
             let mut t = crate::balance::Balance::new();
+            t.lot_order = b.lot_order;
             for a in b.amounts() {
                 t.add_amount(&a.unreduced()).expect("same commodity");
             }

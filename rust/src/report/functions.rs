@@ -19,7 +19,7 @@ use super::{Report, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_VISITED};
 const OPTION_PREFIX: &str = "option:";
 
 const FUNCTIONS: &[&str] = &[
-    "amount_expr", "ansify_if", "abs", "account_prefix", "account_suffix", "account_skip_prefix",
+    "amount_expr", "ansify_if", "abs", "averaged_lots", "fifo_lots", "lifo_lots", "account_prefix", "account_suffix", "account_skip_prefix",
     "account_skip_suffix", "black", "blink", "blue", "bold", "cyan", "commodity", "ceiling", "display_amount",
     "display_total", "display_account", "date", "format_date", "format_datetime", "floor", "get_at", "green",
     "is_seq", "justify", "join", "market", "magenta", "nail_down", "null", "now", "options", "percent", "post", "quoted", "quoted_rfc",
@@ -350,6 +350,20 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
             Value::Amount(a) => Value::Amount(a.ceilinged()),
             other => other,
         },
+        "averaged_lots" | "fifo_lots" | "lifo_lots" => {
+            let v = args.get(env, 0, locus)?;
+            if v.is_null() {
+                v
+            } else {
+                let mut b = v.to_balance()?;
+                match name {
+                    "averaged_lots" => b = b.average_lot_prices()?,
+                    "fifo_lots" => b.lot_order = crate::balance::LotOrder::Fifo,
+                    _ => b.lot_order = crate::balance::LotOrder::Lifo,
+                }
+                Value::Balance(b)
+            }
+        }
         "nail_down" => {
             let a0 = args.get(env, 0, locus)?;
             let a1 = args.get(env, 1, locus)?;
