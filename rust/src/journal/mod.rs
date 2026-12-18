@@ -174,7 +174,7 @@ impl Journal {
         }
     }
 
-    fn expand_aliases(&mut self, name: &str) -> Result<Option<AccountId>> {
+    pub fn expand_aliases(&mut self, name: &str) -> Result<Option<AccountId>> {
         let mut result = None;
         if self.no_aliases {
             return Ok(result);

@@ -31,7 +31,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 | `session/` | `Session` = global scope + session + 최상위 report 를 하나로: `init`(env → init 파일), `read`(`read_journal_files`: `~/.abacus`·price db·`-f` 차례 읽기, `Failure`), `normalize`(`normalize_options`: 색·pager·열 폭·`--period`·`--meta` 등) | global.cc, session.cc, report.cc 앞부분 |
 | `period.rs` | `DateInterval` 의 `stabilize`·`find_period`·`within_period`·`increment`(`++`)·`inclusive_end` | times.cc 1704-2105 |
 | `format/` | format 문자열 엔진: `mod`(`Format::parse`/`parse_with`(`%$N` 템플릿)·`calc`, 단축 글자 표, `%{}` 를 `justify(scrub(..))`/`ansify_if` 로 감싸기, min/max 는 코드포인트), `truncate`(`truncate(s, width, abbrev_len)`, `--truncate` 전역 스타일, ABBREVIATE 산식) | format.cc |
-| `report/` | 보고 실행: `mod`(`Report` = 옵션 참조 + posting/account `xdata`(`PostX`·`AccountX`, `POST_EXT_*`·`ACCOUNT_EXT_*`), `option_expr`·`value_expr` 캐시, `display_value`), `functions`(report scope 함수: `justify`·`scrub`·`ansify_if`·`truncated`·`display_*`·`options`·옵션 값), `scoped`(xdata 를 쓰는 posting/account 함수: `total`·`count`·`payee_changed`·`depth_spacer`·`partial_account`…), `chain`(`PostHandler` 사슬: limit/only/display 필터, `IntervalPosts`, `CalcPosts`, `DisplayFilterPosts`, `pass_down_posts`, `posts_report`), `posts`(`FormatPosts`, `%/` 분할), `accounts`(account 합계, `FormatAccounts`·`accounts_report`), `print`(`PrintXacts`), `args`(`parse_query_args`), `command`(balance/register/csv/print 진입점과 출력) | report.cc/h, output.cc, chain.cc, filters.cc, print.cc |
+| `report/` | 보고 실행: `mod`(`Report` = 옵션 참조 + posting/account `xdata`(`PostX`·`AccountX`, `POST_EXT_*`·`ACCOUNT_EXT_*`), `option_expr`·`value_expr` 캐시, `display_value`), `functions`(report scope 함수: `justify`·`scrub`·`ansify_if`·`truncated`·`display_*`·`options`·옵션 값), `scoped`(xdata 를 쓰는 posting/account 함수: `total`·`count`·`payee_changed`·`depth_spacer`·`partial_account`…), `chain`(`PostHandler` 사슬 조립 `chain_post_handlers`/`chain_pre_post_handlers`, limit/only/display `FilterPosts`, `CalcPosts`, `DisplayFilterPosts`, `pass_down_posts`, `posts_report`/`posts_report_quick`), `filters`(`SortPosts`·`SortXacts`·`TruncateXacts`(head/tail)·`CollapsePosts`(-n/--depth)·`Subtotals`+`SubtotalPosts`/`IntervalPosts`·`RelatedPosts`, 생성 posting 은 `handle_value`), `sort`(`SortOrder<PostId|AccountId>` 키 캐시·`sort_value_is_less_than`·libstdc++ `stable_sort` 복제), `lists`(`ReportAccounts`·`ReportPayees`), `posts`(`FormatPosts`, `%/` 분할), `accounts`(account 합계, `FormatAccounts`·`accounts_report`), `print`(`PrintXacts`), `args`(`parse_query_args`, alias 펼침 포함), `command`(balance/register/csv/print/accounts/payees 진입점과 출력) | report.cc/h, output.cc, chain.cc, filters.cc, compare.cc, iterators.cc, print.cc |
 | `commands.rs` | 명령·pre-command 이름표(`lookup_command`·`lookup_precommand`)와 실행 진입점 `run_command`(→ `report::command::run`)/`run_precommand`(아직 `source` 만 동작) | report.cc lookup COMMAND/PRECOMMAND |
 | `cli/` | `mod`(main 흐름: 조기 argv 스캔 → `Session::initialize` → `--now` 선스캔 → 옵션 → script/명령/REPL, 종료 코드), `msg`(옵션·초기화·명령 오류 문구 모음) | main.cc, global.cc |
 
@@ -91,14 +91,28 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 - 함수 인자는 `eval::CallArgs` 로 게으르게 평가한다(`get`/`opt`/`has`). 원본이 인자를 꺼내는 순서대로 꺼내야 `While calling function 'f (…)':` 문맥이 같다(해결된 인자는 값, 아니면 `<#EXPR …>`). `justify` 는 GCC 의 오른쪽→왼쪽 평가 때문에 3,4,5 → 0 → 2 → 1 순이다.
 - `Error::calc`(원본 calc_error)만 format 평가에서 `While calculating format expression:` 문맥을 얻는다. 새 오류가 calc_error 이면 `Error::calc` 로 만든다.
 - `op_context` 는 relaxed 로 찍는다(`{3}` 가 아니라 `3`). `<#EXPR …>` 안은 relaxed 아님.
-- 사슬(`report::chain`)은 원본 순서의 일부만 있다: 바깥 limit → interval(`--period`) → calc_posts → display_filter(0 금액 거르기만, rounding 조정 posting 없음) → only/display → 출력. 생성 posting(interval)은 `journal.xacts`/`posts` arena 에 `ITEM_GENERATED` 로 더한다(`xact_list` 에는 안 오름).
+- 사슬(`report::chain`)의 display_filter 는 0 금액 거르기만 하고 rounding 조정 posting 은 없다. 순서는 아래 10 절. 생성 posting(interval)은 `journal.xacts`/`posts` arena 에 `ITEM_GENERATED` 로 더한다(`xact_list` 에는 안 오름).
 - 출력은 `String` 에 모았다가 명령 끝(오류 포함)에 stdout 또는 `--output` 파일로 쓴다.
 
 ## 이어받을 때(04 이후)
 
-- 10: `chain_post_handlers`/`chain_pre_post_handlers` 에 나머지 필터(sort·sort_xacts, collapse/depth, subtotal, head/tail, related, budget/forecast, transfer_details, anonymize…)를 원본 순서로 끼우면 된다. `parse_query_args` 는 alias 확장이 빠졌다. `--sort` 의 accounts 정렬(`sorted_accounts_iterator`)도 없다(`accounts_report` 는 이름순 DFS 만).
+- (10 에서 반영됨) sort·sort_xacts, collapse/depth, subtotal, head/tail, related, alias 확장, accounts 정렬. 남은 필터는 아래 "이어받을 때(10 이후)".
 - 11: balance 트리는 `FormatAccounts`(mark_accounts/post_account/flush)로 이미 나온다. `--flat`·`--depth`·`-%`·`--collapse-if` 는 표시 조건만 옮겼고 합계식(`FLAT_TOTAL_EXPR` 등)은 옵션 핸들러에 달렸다. `scrub` 의 `--empty` 0 금액 보강은 없다.
 - 12: register 는 기본 format 으로 동작한다. `display_filter_posts` 의 rounding 조정(`<Adjustment>`), `--empty` 의 빈 기간 posting, `-s` subtotal 은 없다.
 - 13: `print` 는 `report::print` 에 원본 레이아웃대로 있다(`--raw` 없음).
 - 15/16/19/20: prices·pricedb·cleared·budget 은 `report::command::run` 에 명령과 사슬(commodities_report 등)만 더하면 format 엔진은 그대로 쓴다. csv 는 이미 register 와 같은 경로로 나온다.
 - `--truncate` 는 `format::truncate::set_default_style`(스레드 전역, 원본 static)로 넘어간다.
+
+## 질의와 필터 체인(10)
+
+- 사슬 순서는 원본 그대로다. 바깥: limit. 안쪽(데이터가 지나는 순서): related → interval(`--period`) → subtotal → collapse/depth → sort/sort-xacts → calc → display_filter → only → display → head/tail → (forecast-while) → 출력. 계정 보고는 calc → only 만 탄다. `accounts`·`payees` 는 `posts_report_quick` 로 바깥 체인만 탄다.
+- 새 필터는 `report::filters` 에 `PostHandler` 로 만들고 `chain::chain_post_handlers` 의 원본 위치에 끼운다. 생성 posting 은 `filters::handle_value`(가상 여부 추론, date/value_date, 금액 또는 compound), 생성 거래는 `new_xact`. `<Total>` 같은 임시 계정은 arena 에 `ACCOUNT_TEMP` 로 더하고 master 자식에 넣는다(원본 `temps.create_account`).
+- `--sort` 는 `sort::SortOrder::new(text)`(파싱은 사슬을 만들 때, 그래서 식 오류가 출력 전에 난다) → `sort_posts`/`sort_accounts`. 비교는 libstdc++ `stable_sort` 를 옮긴 `sort::stable_sort` 로 해야 섞인 통화(balance 키는 늘 같음) 순서가 Linux 원본과 같다. 키는 첫 비교 때 한 번만 계산한다(`*_EXT_SORT_CALC`). 계정 정렬에서 자기 posting 없는 부모는 식의 `amount` 를 `total` 로 바꿔 계산한다.
+- 계정 보고 순회: `--sort` 가 있으면 형제끼리 정렬하고 각 계정 뒤에 그 하위 트리(`--flat` 이면 전체를 한 번에 정렬), 없으면 이름순 DFS.
+- period 식 lexer 는 원본처럼 peek 한 UNKNOWN 토큰을 버리고 소문자로 보고한다(`for jan only Coffee` → `'coffee'`).
+
+## 이어받을 때(10 이후)
+
+- 사슬에 아직 없는 것: `changed_value_posts`(`--revalued`/`--unrealized`), `--dow`·`--by-payee`, `transfer_details`(`--date`·`--account`·`--payee`·`--pivot`·`--pivot-only`), `rewrite_posts`, `--inject`, `--anon`, `--group-by`(post_splitter), `--equity` 의 `posts_as_equity`(17), budget/forecast(20). `-X` 일 때 정렬 키를 통화 변환하는 단계(`convert_sort_values_for_exchange`)도 없다(value 층에 `exchange_commodities` 가 없음).
+- 14: `commodities`·`tags` 는 `report::lists` 에 `ReportAccounts`/`ReportPayees` 처럼 더하고 `command::run` 의 `Kind::Quick` 에 이름을 단다. `accounts`·`payees`(`--count`·prepend/append 포함)는 이미 동작한다.
+- 12: `-s` 는 `SubtotalPosts`, `-n`/`--depth` 는 `CollapsePosts` 로 동작한다(`--collapse-if-zero` 포함).

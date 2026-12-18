@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03
 
 ## 포팅 전 동작
@@ -42,3 +42,10 @@
 - [decisions/mixed-commodity-sort-order](../sot/decisions/mixed-commodity-sort-order.md)
 - [rules/regex-unicode-icu](../sot/rules/regex-unicode-icu.md)
 - [decisions/fixtures-recorded-on-linux](../sot/decisions/fixtures-recorded-on-linux.md)
+
+## 메모
+
+- 합격 fixture 46개 모두 통과(query-cases 16, limit-show-only 9, quick-reports 3, sort-single-commodity 5, sort-mixed-commodity 5, regex-unicode 8).
+- 목록형 `accounts`·`payees` 는 quick-reports 때문에 함께 구현했다(14 의 accounts·payees fixture 도 통과). `commodities`·`tags` 는 14 에 남긴다.
+- 임시 선택: 식 파싱 오류의 caret 줄은 원본이 스트림 eof 일 때 위치를 0 으로 읽어 생략한다. Rust 는 커서가 입력 끝에 있으면 eof 로 본다(끝 글자를 읽고 더 읽지 않은 채 오류가 나는 경우는 원본과 다를 수 있음).
+- 사슬에서 아직 빠진 단계(changed_value_posts, dow/by-payee, transfer_details, rewrite, inject, anon, group-by, budget/forecast, `-X` 정렬 키 변환)는 rust/ARCHITECTURE.md "이어받을 때(10 이후)" 에 적었다.

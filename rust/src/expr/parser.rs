@@ -372,7 +372,9 @@ impl Parser {
             Err(e) => {
                 if let Some(orig) = original {
                     add_error_context("While parsing value expression:");
-                    let end_pos = cur.pos;
+                    // The original reads the position only while the stream is good; a
+                    // read that ran into the end leaves it 0, which drops the caret line.
+                    let end_pos = if cur.eof() { 0 } else { cur.pos };
                     let pos = if end_pos > 0 { end_pos.saturating_sub(self.lookahead.length) } else { 0 };
                     add_error_context(&line_context(orig, pos, end_pos));
                 }

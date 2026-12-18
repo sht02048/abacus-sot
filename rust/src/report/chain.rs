@@ -1,23 +1,21 @@
 //! The posting pipeline (`chain.cc`, `filters.cc`): handlers wrap one another and each
 //! passes postings on to the next, ending in an output handler.
 //!
-//! Only the filters the formatting tickets need exist so far: the `--limit` filter,
-//! period grouping (`--monthly`, ...), running totals and the zero-amount display filter.
-
-use std::collections::BTreeMap;
+//! This file holds the chain builders and the predicate/total handlers; the reordering
+//! and grouping filters live in `filters`.
 
 use crate::error::{add_error_context, Result};
 use crate::journal::item::ITEM_GENERATED;
-use crate::journal::post::{POST_MUST_BALANCE, POST_VIRTUAL};
 use crate::journal::xact::item_context;
-use crate::journal::{AccountId, Journal, ObjRef, Post, PostId, Xact, XactId, XactKind};
+use crate::journal::{Journal, ObjRef, PostId};
+use crate::session::lexical_cast_int;
 use crate::times::DateInterval;
 use crate::value::Value;
 
-use super::{
-    add_or_set_value, Report, ACCOUNT_EXT_AUTO_VIRTUALIZE, ACCOUNT_EXT_HAS_NON_VIRTUALS, ACCOUNT_EXT_HAS_UNB_VIRTUALS,
-    ACCOUNT_EXT_VISITED, POST_EXT_COMPOUND, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_MATCHES, POST_EXT_VISITED,
+use super::filters::{
+    CollapsePosts, IntervalPosts, RelatedPosts, SortPosts, SortXacts, SubtotalPosts, Subtotals, TruncateXacts,
 };
+use super::{add_or_set_value, Report, ACCOUNT_EXT_VISITED, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_MATCHES, POST_EXT_VISITED};
 
 /// What every handler works with: the journal (generated postings are added to its
 /// arenas), the report state and the output buffer.
@@ -141,178 +139,20 @@ impl PostHandler for DisplayFilterPosts {
     }
 }
 
-struct AcctValue {
-    account: AccountId,
-    value: Value,
-    is_virtual: bool,
-    must_balance: bool,
-}
-
-/// `interval_posts` (with `subtotal_posts`): one generated posting per account and period.
-pub struct IntervalPosts {
-    interval: DateInterval,
-    all_posts: Vec<PostId>,
-    component_posts: Vec<PostId>,
-    values: BTreeMap<String, AcctValue>,
-    next: Handler,
-}
-
-impl IntervalPosts {
-    fn subtotal(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        self.component_posts.push(post);
-        let rep = cx.report;
-        let amount = rep.post_amount_expr_value(cx.journal, post)?;
-        let p = &cx.journal.posts[post];
-        let compound = p.amount.clone().map(Value::Amount).unwrap_or(Value::Null);
-        rep.with_post(post, |x| {
-            x.compound_value = compound;
-            x.flags |= POST_EXT_COMPOUND;
-        });
-        let account = p.account;
-        let is_virtual = p.has_flags(POST_VIRTUAL);
-        let must_balance = p.has_flags(POST_MUST_BALANCE);
-        let mut key = cx.journal.fullname(account).to_string();
-        if is_virtual {
-            key.push('\x01');
-        }
-        match self.values.get_mut(&key) {
-            Some(v) => add_or_set_value(&mut v.value, &amount)?,
-            None => {
-                self.values.insert(key, AcctValue { account, value: amount, is_virtual, must_balance });
-            }
-        }
-        rep.with_account(account, |a| {
-            a.flags |= ACCOUNT_EXT_AUTO_VIRTUALIZE;
-            if !is_virtual {
-                a.flags |= ACCOUNT_EXT_HAS_NON_VIRTUALS;
-            } else if !must_balance {
-                a.flags |= ACCOUNT_EXT_HAS_UNB_VIRTUALS;
-            }
-        });
-        Ok(())
-    }
-
-    fn report_subtotal(&mut self, cx: &mut Ctx) -> Result<()> {
-        if self.component_posts.is_empty() {
-            return Ok(());
-        }
-        let mut range_start = self.interval.start;
-        let mut range_finish = self.interval.inclusive_end();
-        if range_start.is_none() || range_finish.is_none() {
-            for &p in &self.component_posts {
-                let date = cx.report.post_date(cx.journal, p);
-                let value_date = cx.report.post_value_date(cx.journal, p);
-                if range_start.is_none_or(|s| date < s) {
-                    range_start = Some(date);
-                }
-                if range_finish.is_none_or(|f| value_date > f) {
-                    range_finish = Some(value_date);
-                }
-            }
-        }
-        self.component_posts.clear();
-        let finish = range_finish.expect("a period has an end");
-        let mut xact = Xact::plain();
-        xact.kind = XactKind::Plain { code: None, payee: format!("- {}", crate::datetime::printed_date(finish)) };
-        xact.item.date = range_start;
-        xact.item.flags |= ITEM_GENERATED;
-        let xid: XactId = cx.journal.xacts.len();
-        cx.journal.xacts.push(xact);
-
-        for (_, v) in std::mem::take(&mut self.values) {
-            let mut post = Post::new(v.account);
-            post.xact = Some(xid);
-            post.item.flags |= ITEM_GENERATED;
-            if v.is_virtual {
-                post.item.flags |= POST_VIRTUAL;
-                if v.must_balance {
-                    post.item.flags |= POST_MUST_BALANCE;
-                }
-            }
-            let (amount, compound) = match v.value {
-                Value::Integer(i) => (Some(crate::amount::Amount::from_i64(i)), None),
-                Value::Bool(b) => (Some(crate::amount::Amount::from_i64(b as i64)), None),
-                Value::Amount(a) => (Some(a), None),
-                other => (None, Some(other)),
-            };
-            post.amount = amount;
-            let pid = cx.journal.posts.len();
-            cx.journal.posts.push(post);
-            cx.journal.xacts[xid].posts.push(pid);
-            cx.report.with_post(pid, |x| {
-                x.value_date = Some(finish);
-                if let Some(c) = compound {
-                    x.compound_value = c;
-                    x.flags |= POST_EXT_COMPOUND;
-                }
-            });
-            self.next.handle(cx, pid)?;
-        }
-        Ok(())
-    }
-}
-
-impl PostHandler for IntervalPosts {
-    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        if self.interval.duration.is_some() {
-            self.all_posts.push(post);
-        } else {
-            let date = cx.report.post_date(cx.journal, post);
-            if self.interval.find_period(date, false, true)? {
-                self.next.handle(cx, post)?;
-            }
-        }
-        Ok(())
-    }
-
-    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
-        if self.interval.duration.is_none() {
-            return self.next.flush(cx);
-        }
-        let mut posts = std::mem::take(&mut self.all_posts);
-        posts.sort_by_key(|&p| cx.report.post_date(cx.journal, p));
-        let has_begin = match self.interval.begin() {
-            Some(b) => self.interval.find_period(b, false, true)?,
-            None => false,
-        };
-        if !has_begin {
-            if let Some(&first) = posts.first() {
-                let anchor = cx.report.post_date(cx.journal, first);
-                if !self.interval.find_period(anchor, false, true)? {
-                    return Err(crate::error::Error::new("Failed to find period for interval report"));
-                }
-            }
-        }
-        let mut saw_posts = false;
-        let mut i = 0;
-        while i < posts.len() {
-            let date = cx.report.post_date(cx.journal, posts[i]);
-            if self.interval.within_period(date)? {
-                self.subtotal(cx, posts[i])?;
-                i += 1;
-                saw_posts = true;
-            } else {
-                if saw_posts {
-                    self.report_subtotal(cx)?;
-                    saw_posts = false;
-                }
-                self.interval.increment()?;
-                if self.interval.start.is_none() {
-                    break;
-                }
-            }
-        }
-        if saw_posts {
-            self.report_subtotal(cx)?;
-        }
-        self.next.flush(cx)
-    }
-}
-
-/// Builds the inner chain (`chain_post_handlers`) in front of `base`.
+/// Builds the inner chain (`chain_post_handlers`) in front of `base`. Handlers are added
+/// from the output inward, so postings meet them in the reverse of this order.
 pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: bool) -> Result<Handler> {
     let mut handler = base;
+    if report.handled("forecast-while") {
+        handler = Box::new(FilterPosts { option: "forecast-while", next: handler });
+    }
     if !for_accounts_report {
+        if report.handled("head") || report.handled("tail") {
+            let count = |name: &str| -> Result<i64> {
+                Ok(if report.handled(name) { lexical_cast_int(report.opts.value(name))? as i64 } else { 0 })
+            };
+            handler = Box::new(TruncateXacts::new(count("head")?, count("tail")?, handler));
+        }
         if report.handled("display") {
             handler = Box::new(FilterPosts { option: "display", next: handler });
         }
@@ -334,15 +174,39 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
         && total.exprs.iter().all(|e| e == crate::options::formats::FLAT_TOTAL_EXPR)
         && !report.what_to_keep().keep_all();
     handler = Box::new(CalcPosts { calc_running_total: calc_running, maintain_stripped_total: maintain, last_post: None, next: handler });
+
+    if !for_accounts_report {
+        let sort_xacts = report.opts.value("sort-xacts");
+        if report.handled("sort") {
+            let mut xacts_only = false;
+            if report.handled("sort-xacts") {
+                if sort_xacts.is_empty() {
+                    handler = Box::new(SortXacts::new(report.opts.str("sort")?, handler)?);
+                    xacts_only = true;
+                } else {
+                    handler = Box::new(SortXacts::new(sort_xacts, handler)?);
+                }
+            }
+            if !xacts_only {
+                handler = Box::new(SortPosts::new(report.opts.str("sort")?, handler)?);
+            }
+        } else if report.handled("sort-xacts") && !sort_xacts.is_empty() {
+            handler = Box::new(SortXacts::new(sort_xacts, handler)?);
+        }
+        if report.handled("collapse") || report.handled("depth") {
+            let depth = if report.handled("depth") { lexical_cast_int(report.opts.str("depth")?)? as u16 as usize } else { 0 };
+            handler = Box::new(CollapsePosts::new(depth, report.handled("collapse-if-zero"), handler));
+        }
+        if report.handled("subtotal") && !report.handled("equity") {
+            handler = Box::new(SubtotalPosts { subtotals: Subtotals::default(), next: handler });
+        }
+    }
     if report.handled("period") {
         let interval = DateInterval::parse(report.opts.value("period"))?;
-        handler = Box::new(IntervalPosts {
-            interval,
-            all_posts: Vec::new(),
-            component_posts: Vec::new(),
-            values: BTreeMap::new(),
-            next: handler,
-        });
+        handler = Box::new(IntervalPosts { interval, all_posts: Vec::new(), subtotals: Subtotals::default(), next: handler });
+    }
+    if report.handled("related") {
+        handler = Box::new(RelatedPosts::new(report.handled("related-all"), handler));
     }
     Ok(handler)
 }
@@ -375,6 +239,12 @@ pub fn pass_down_posts(cx: &mut Ctx, handler: &mut Handler) -> Result<()> {
 pub fn posts_report(cx: &mut Ctx, base: Handler) -> Result<()> {
     let handler = chain_post_handlers(base, cx.report, false)?;
     let mut handler = chain_pre_post_handlers(handler, cx.report);
+    pass_down_posts(cx, &mut handler)
+}
+
+/// `report_t::posts_report_quick`: only the outer chain, for the listing commands.
+pub fn posts_report_quick(cx: &mut Ctx, base: Handler) -> Result<()> {
+    let mut handler = chain_pre_post_handlers(base, cx.report);
     pass_down_posts(cx, &mut handler)
 }
 

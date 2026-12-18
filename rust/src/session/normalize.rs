@@ -20,7 +20,7 @@ pub fn lexical_cast_long(s: &str) -> Result<i64> {
     s.parse::<i64>().map_err(|_| Error::new(msg::BAD_LEXICAL_CAST))
 }
 
-fn lexical_cast_int(s: &str) -> Result<i32> {
+pub fn lexical_cast_int(s: &str) -> Result<i32> {
     i32::try_from(lexical_cast_long(s)?).map_err(|_| Error::new(msg::BAD_LEXICAL_CAST))
 }
 

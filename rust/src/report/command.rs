@@ -1,4 +1,5 @@
-//! The report commands built on the format engine: `balance`, `register`, `print`.
+//! The report commands: `balance`, `register`, `csv`, `print` and the listings
+//! `accounts`, `payees`.
 
 use std::io::Write;
 
@@ -6,7 +7,8 @@ use crate::error::{Error, Result};
 use crate::session::{lexical_cast_long, Session};
 
 use super::accounts::{accounts_report, FormatAccounts};
-use super::chain::{posts_report, Ctx};
+use super::chain::{posts_report, posts_report_quick, Ctx, Handler};
+use super::lists::{ReportAccounts, ReportPayees};
 use super::posts::FormatPosts;
 use super::print::PrintXacts;
 use super::Report;
@@ -58,6 +60,7 @@ enum Kind {
     Posts(FormatPosts),
     Accounts(FormatAccounts),
     Print,
+    Quick(Handler),
 }
 
 /// Runs `name` (canonical verb) with its query arguments; output written so far is
@@ -86,6 +89,8 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             )?)
         }
         "print" => Kind::Print,
+        "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
+        "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         _ => return Ok(false),
     };
     sess.parse_query_args(args, &format!("#{}", name))?;
@@ -98,6 +103,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),
             Kind::Print => posts_report(&mut cx, Box::new(PrintXacts::new())),
+            Kind::Quick(h) => posts_report_quick(&mut cx, h),
         }
     };
     write_output(sess, &out)?;

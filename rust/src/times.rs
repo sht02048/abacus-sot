@@ -477,15 +477,21 @@ impl Lexer {
             "months" => Tok::Months,
             "weeks" => Tok::Weeks,
             "days" => Tok::Days,
-            _ => Tok::Unknown(term),
+            _ => Tok::Unknown(t),
         })
     }
 
+    /// The original marks an empty cache with the UNKNOWN kind, so a peeked unknown
+    /// word is dropped rather than kept for the next `next_token`.
     fn peek_token(&mut self) -> Result<Tok> {
-        if self.cache.is_none() {
-            self.cache = Some(self.next_token()?);
+        if let Some(t) = &self.cache {
+            return Ok(t.clone());
         }
-        Ok(self.cache.clone().unwrap())
+        let t = self.next_token()?;
+        if !matches!(t, Tok::Unknown(_)) {
+            self.cache = Some(t.clone());
+        }
+        Ok(t)
     }
 }
 

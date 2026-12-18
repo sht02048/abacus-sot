@@ -9,10 +9,13 @@ pub mod accounts;
 pub mod args;
 pub mod chain;
 pub mod command;
+pub mod filters;
 pub mod functions;
+pub mod lists;
 pub mod posts;
 pub mod print;
 pub mod scoped;
+pub mod sort;
 
 use std::cell::RefCell;
 use std::collections::HashMap;

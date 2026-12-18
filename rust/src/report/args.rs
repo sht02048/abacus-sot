@@ -1,5 +1,6 @@
 //! Report command arguments: the query after the verb becomes `--limit` (and `--only`,
 //! `--display`, `--bold-if`, `--period` for its sections), as `report_t::parse_query_args`.
+//! Account aliases in the arguments are expanded first.
 
 use std::rc::Rc;
 
@@ -24,6 +25,20 @@ impl Session {
         if args.is_empty() {
             return Ok(());
         }
+        let expanded: Vec<String>;
+        let args = if !self.journal.no_aliases && !self.journal.account_aliases.is_empty() {
+            let mut out = Vec::with_capacity(args.len());
+            for a in args {
+                match self.journal.expand_aliases(a)? {
+                    Some(acct) => out.push(self.journal.fullname(acct).to_string()),
+                    None => out.push(a.clone()),
+                }
+            }
+            expanded = out;
+            &expanded[..]
+        } else {
+            args
+        };
         let mut query = Query::new(args, true);
         let limit = query.parse(false)?;
         if let Some(op) = limit {

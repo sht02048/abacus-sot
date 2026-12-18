@@ -9,6 +9,7 @@ use crate::value::Value;
 
 use super::chain::{self, Ctx, IgnorePosts};
 use super::posts::{pad_left, split_format, write_with_append};
+use super::sort::SortOrder;
 use super::{add_or_set_value, Report, ACCOUNT_EXT_DISPLAYED, ACCOUNT_EXT_TO_DISPLAY, ACCOUNT_EXT_VISITED, POST_EXT_VISITED};
 
 impl Report<'_> {
@@ -205,15 +206,39 @@ fn push_accounts(j: &Journal, a: AccountId, out: &mut Vec<AccountId>) {
     }
 }
 
+/// `sorted_accounts_iterator`: siblings sorted, each followed by its own subtree; with
+/// `--flat` every account below `a` in one sorted list.
+fn push_sorted_accounts(cx: &Ctx, order: &mut SortOrder<AccountId>, a: AccountId, flat: bool, out: &mut Vec<AccountId>) -> Result<()> {
+    let mut level = Vec::new();
+    if flat {
+        push_accounts(cx.journal, a, &mut level);
+    } else {
+        level.extend(cx.journal.accounts[a].children.values().copied());
+    }
+    order.sort_accounts(cx, &mut level)?;
+    for c in level {
+        out.push(c);
+        if !flat {
+            push_sorted_accounts(cx, order, c, flat, out)?;
+        }
+    }
+    Ok(())
+}
+
 /// `report_t::accounts_report`: totals the matching postings into their accounts, then
-/// hands every account (depth first, by name) to `format_accounts`.
+/// hands every account (depth first, by name or by `--sort`) to `format_accounts`.
 pub fn accounts_report(cx: &mut Ctx, mut handler: FormatAccounts) -> Result<()> {
     let base = chain::chain_post_handlers(Box::new(IgnorePosts), cx.report, true)?;
     let mut chain = chain::chain_pre_post_handlers(base, cx.report);
     chain::pass_down_posts(cx, &mut chain)?;
 
     let mut accounts = Vec::new();
-    push_accounts(cx.journal, cx.journal.master, &mut accounts);
+    if cx.report.handled("sort") {
+        let mut order = SortOrder::new(cx.report.opts.str("sort")?)?;
+        push_sorted_accounts(cx, &mut order, cx.journal.master, cx.report.handled("flat"), &mut accounts)?;
+    } else {
+        push_accounts(cx.journal, cx.journal.master, &mut accounts);
+    }
     for a in accounts {
         if cx.report.handled("display") && !FormatAccounts::predicate(cx, "display", a)? {
             continue;
