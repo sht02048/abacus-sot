@@ -31,6 +31,18 @@ const GLOBAL_NAMES: &[&str] = &[
     "strip", "is_seq", "to_amount", "to_string", "to_int", "to_boolean", "to_date",
 ];
 
+/// `commodity(x)`: the base symbol (unquoted) of a single-commodity value; a
+/// balance of several commodities gives an empty name. The original returns a
+/// commodity value whose string form is this symbol.
+pub fn commodity_name(v: &Value) -> Result<Value> {
+    let name = match v {
+        Value::Balance(b) if b.len() == 1 => b.amounts().next().and_then(|a| a.commodity()).map(|c| c.base_symbol().to_string()),
+        Value::Balance(_) => None,
+        other => other.to_amount()?.commodity().map(|c| c.base_symbol().to_string()),
+    };
+    Ok(Value::String(name.unwrap_or_default()))
+}
+
 pub fn lookup_obj(env: &Env, obj: ObjRef, name: &str) -> Option<Rc<Op>> {
     let known = match obj {
         ObjRef::Post(_) => POST_NAMES.contains(&name) || ITEM_NAMES.contains(&name),
@@ -209,6 +221,9 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
             let (n, v) = tag_args(env, args, locus)?;
             return Ok(find_tag(j, obj, &n, &v)?.flatten().unwrap_or(Value::Null));
         }
+        "commodity" if matches!(obj, ObjRef::Post(_)) && args.has(env, 0, locus)? => {
+            return commodity_name(&args.get(env, 0, locus)?);
+        }
         _ => {}
     }
     match obj {
@@ -267,10 +282,7 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
                 }
                 "account_base" => Value::String(j.accounts[post.account].name.clone()),
                 "code" => post.xact.and_then(|x| j.xacts[x].code()).map(|c| Value::String(c.to_string())).unwrap_or(Value::Null),
-                "commodity" => match post.amount.as_ref().and_then(|a| a.commodity()) {
-                    Some(c) => Value::String(c.referent().symbol().to_string()),
-                    None => Value::String(String::new()),
-                },
+                "commodity" => Value::String(post.amount.as_ref().and_then(|a| a.commodity()).map(|c| c.base_symbol().to_string()).unwrap_or_default()),
                 "calculated" => Value::Bool(post.has_flags(POST_CALCULATED)),
                 "generated" => Value::Bool(post.has_flags(ITEM_GENERATED)),
                 "depth" => Value::Integer(j.accounts[post.account].depth as i64),

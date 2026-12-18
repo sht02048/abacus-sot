@@ -47,6 +47,12 @@ fn post_fn(
         {
             x.compound_value
         }
+        "commodity" if x.flags & POST_EXT_COMPOUND != 0 && !matches!(x.compound_value, Value::Sequence(_)) && _args.is_empty() => {
+            match &x.compound_value {
+                Value::Balance(b) if b.len() != 1 => return Ok(None),
+                v => crate::expr::builtins::commodity_name(v)?,
+            }
+        }
         "total" | "O" => {
             if has_x && !x.total.is_null() {
                 x.total

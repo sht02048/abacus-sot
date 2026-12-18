@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 04
 
 ## 포팅 전 동작
@@ -29,3 +29,7 @@
 
 - [decisions/default-formats-as-data](../sot/decisions/default-formats-as-data.md)
 - [rules/format-string-language](../sot/rules/format-string-language.md)
+
+## 메모
+
+- 합격 기준 fixture 는 앞선 티켓에서 이미 통과했다. 원본 실행과 비교하다 찾은 차이 하나를 고쳤다: `commodity`·`commodity(x)` 는 따옴표 없는 base symbol 이다(`"ABC 1"` 이 아니라 `ABC 1`), 그리고 post 의 `commodity(x)` 는 인자를 쓴다(여러 통화 balance 면 빈 문자열).

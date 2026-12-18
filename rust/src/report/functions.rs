@@ -279,17 +279,7 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
         }
         "join" => Value::String(args.get(env, 0, locus)?.to_string().replace('\n', "\\n")),
         "trim" => Value::String(args.opt(env, 0, locus)?.to_string().trim_matches([' ', '\t', '\n', '\r', '\x0c', '\x0b']).to_string()),
-        "commodity" => match args.get(env, 0, locus)? {
-            Value::Balance(b) if b.len() == 1 => {
-                let a = b.amounts().next().unwrap();
-                Value::String(a.commodity().map(|c| c.referent().symbol().to_string()).unwrap_or_default())
-            }
-            Value::Balance(_) => Value::String(String::new()),
-            other => {
-                let a = other.to_amount()?;
-                Value::String(a.commodity().map(|c| c.referent().symbol().to_string()).unwrap_or_default())
-            }
-        },
+        "commodity" => crate::expr::builtins::commodity_name(&args.get(env, 0, locus)?)?,
         "quantity" => match args.get(env, 0, locus)? {
             Value::Balance(b) if b.len() == 1 => Value::Amount(b.amounts().next().unwrap().number()),
             Value::Balance(_) => Value::Integer(0),
