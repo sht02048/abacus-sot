@@ -54,7 +54,7 @@ impl Journal {
         let item = match obj {
             ObjRef::Xact(x) => &self.xacts[x].item,
             ObjRef::Post(p) => &self.posts[p].item,
-            ObjRef::Account(_) => return Ok(()),
+            ObjRef::Account(_) | ObjRef::Report => return Ok(()),
         };
         let Some(md) = &item.metadata else { return Ok(()) };
         let tags: Vec<(String, Value)> = md.iter().map(|(k, t)| (k.clone(), t.value.clone().unwrap_or(Value::Null))).collect();
@@ -225,7 +225,7 @@ impl Journal {
             let item = match obj {
                 ObjRef::Xact(x) => &mut self.xacts[x].item,
                 ObjRef::Post(p) => &mut self.posts[p].item,
-                ObjRef::Account(_) => return Ok(()),
+                ObjRef::Account(_) | ObjRef::Report => return Ok(()),
             };
             item.parse_note_dates(text)?;
         }
@@ -258,7 +258,7 @@ impl Journal {
         match obj {
             ObjRef::Xact(x) => &mut self.xacts[x].item,
             ObjRef::Post(p) => &mut self.posts[p].item,
-            ObjRef::Account(_) => unreachable!("accounts keep tags separately"),
+            ObjRef::Account(_) | ObjRef::Report => unreachable!("accounts keep tags separately"),
         }
     }
 

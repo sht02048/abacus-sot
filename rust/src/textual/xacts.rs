@@ -58,7 +58,7 @@ impl<'a, 'h> Instance<'a, 'h> {
         let item = match obj {
             ObjRef::Xact(x) => &mut self.journal.xacts[x].item,
             ObjRef::Post(p) => &mut self.journal.posts[p].item,
-            ObjRef::Account(_) => return Ok(()),
+            ObjRef::Account(_) | ObjRef::Report => return Ok(()),
         };
         match &mut item.note {
             Some(n) => {
@@ -75,7 +75,7 @@ impl<'a, 'h> Instance<'a, 'h> {
         let item = match obj {
             ObjRef::Xact(x) => &mut self.journal.xacts[x].item,
             ObjRef::Post(p) => &mut self.journal.posts[p].item,
-            ObjRef::Account(_) => return,
+            ObjRef::Account(_) | ObjRef::Report => return,
         };
         item.add_flags(ITEM_NOTE_ON_NEXT_LINE);
         if let Some(pos) = &mut item.pos {

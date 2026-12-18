@@ -284,9 +284,13 @@ impl Session {
             "sort_xacts_" => self.opts.off("sort-all"),
             "time_report" => self.other_on("balance-format", None, formats::TIME_REPORT_FORMAT)?,
             "truncate_" => {
-                if !matches!(s, "leading" | "middle" | "trailing") {
-                    return Err(Error::new(msg::unknown_truncation(s)));
-                }
+                let style = match s {
+                    "leading" => crate::format::Elision::Leading,
+                    "middle" => crate::format::Elision::Middle,
+                    "trailing" => crate::format::Elision::Trailing,
+                    _ => return Err(Error::new(msg::unknown_truncation(s))),
+                };
+                crate::format::truncate::set_default_style(style);
             }
             "unbudgeted" => self.report.budget_flags |= BUDGET_UNBUDGETED,
             "uncleared" => self.other_on("limit", w, "uncleared|pending")?,

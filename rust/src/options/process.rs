@@ -17,6 +17,12 @@ fn lookup(scopes: &[Scope], p: &[u8]) -> Option<usize> {
     })
 }
 
+/// An option read from a value expression (`amount_width`, `options.flat`), as the
+/// original's `lookup_option(name)` sees it.
+pub fn lookup_expr_option(scope: Scope, name: &str) -> Option<usize> {
+    lookup(&[scope], name.as_bytes())
+}
+
 /// Looks `name` up as `name_` (takes an argument) and then as `name`; the flag says which matched.
 pub fn find_option(scopes: &[Scope], name: &str) -> Result<Option<(usize, bool)>> {
     if name.len() > 127 {

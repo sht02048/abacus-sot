@@ -31,6 +31,8 @@ pub fn reset_globals() {
 /// session-level built-ins.
 pub struct Env<'a> {
     pub journal: Option<&'a Journal>,
+    /// The running report, when evaluating inside a report command.
+    pub report: Option<&'a crate::report::Report<'a>>,
     pub frames: Vec<Frame>,
     /// Set while evaluating the left side of `.`: `account` then yields the object.
     pub want_scope: bool,
@@ -39,11 +41,11 @@ pub struct Env<'a> {
 
 impl<'a> Env<'a> {
     pub fn new(journal: &'a Journal) -> Env<'a> {
-        Env { journal: Some(journal), frames: Vec::new(), want_scope: false, depth: 0 }
+        Env { journal: Some(journal), report: None, frames: Vec::new(), want_scope: false, depth: 0 }
     }
 
     pub fn empty() -> Env<'static> {
-        Env { journal: None, frames: Vec::new(), want_scope: false, depth: 0 }
+        Env { journal: None, report: None, frames: Vec::new(), want_scope: false, depth: 0 }
     }
 
     pub fn push_obj(&mut self, obj: ObjRef) {
@@ -72,6 +74,17 @@ impl<'a> Env<'a> {
                 Frame::Symbols(m) => {
                     if let Some(d) = m.get(name) {
                         return Some(d.clone());
+                    }
+                }
+                Frame::Obj(ObjRef::Report) => {
+                    if let Some(d) = GLOBALS.with(|g| g.borrow().get(name).cloned()) {
+                        return Some(d);
+                    }
+                    if let Some(d) = builtins::lookup_global(name) {
+                        return Some(d);
+                    }
+                    if let Some(d) = crate::report::functions::lookup(name) {
+                        return Some(d);
                     }
                 }
                 Frame::Obj(o) => {
@@ -107,7 +120,7 @@ fn lookup_ident(op: &Rc<Op>, env: &Env) -> Result<Rc<Op>> {
     match env.lookup(&op.ident) {
         Some(d) if d.kind == Kind::Plug => Ok(Op::value(Value::Null)),
         Some(d) => Ok(d),
-        None => Err(Error::new(format!("Unknown identifier '{}'", op.ident))),
+        None => Err(Error::calc(format!("Unknown identifier '{}'", op.ident))),
     }
 }
 
@@ -138,7 +151,7 @@ fn calc_inner(op: &Rc<Op>, env: &mut Env, locus: &mut Option<Rc<Op>>) -> Result<
             let def = lookup_ident(op, env)?;
             calc(&def, env, locus)?
         }
-        Kind::Function => builtins::call(env, op.func.as_ref().unwrap(), &[], locus)?,
+        Kind::Function => builtins::call(env, op.func.as_ref().unwrap(), &mut CallArgs::empty(), locus)?,
         Kind::Scope => {
             env.frames.push(Frame::Symbols(HashMap::new()));
             let v = calc(side(&op.left)?, env, locus);
@@ -366,7 +379,7 @@ pub fn call_lambda(func: &Rc<Op>, env: &mut Env, args: &[Value], locus: &mut Opt
         sym = if s.kind == Kind::Cons { s.right.clone() } else { None };
     }
     if idx < args.len() {
-        return Err(Error::new(format!("Too few arguments in function call (saw {}, wanted {})", args.len(), idx)));
+        return Err(Error::calc(format!("Too few arguments in function call (saw {}, wanted {})", args.len(), idx)));
     }
     let body = side(&func.right)?.clone();
     let body = if body.kind == Kind::Scope { side(&body.left)?.clone() } else { body };
@@ -380,19 +393,114 @@ fn calc_call(op: &Rc<Op>, env: &mut Env, locus: &mut Option<Rc<Op>>) -> Result<V
     let left = side(&op.left)?;
     let name = if left.is_ident() { left.ident.clone() } else { "<value expr>".to_string() };
     let func = find_definition(left, env, locus, 0)?;
-    let args = split_args(&op.right);
+    let mut args = CallArgs::new(&op.right);
     let result = if func.kind == Kind::Function {
-        builtins::call(env, func.func.as_ref().unwrap(), &args, locus)
+        builtins::call(env, func.func.as_ref().unwrap(), &mut args, locus)
     } else {
         let mut vals = Vec::new();
-        for a in &args {
-            vals.push(calc(a, env, locus)?);
+        let mut err = None;
+        for i in 0..args.len() {
+            match args.get(env, i, locus) {
+                Ok(v) => vals.push(v),
+                Err(e) => {
+                    err = Some(e);
+                    break;
+                }
+            }
         }
-        call_lambda(&func, env, &vals, locus)
+        match err {
+            Some(e) => Err(e),
+            None => call_lambda(&func, env, &vals, locus),
+        }
     };
     if result.is_err() {
-        let shown: Vec<String> = args.iter().map(|a| a.to_text()).collect();
-        add_error_context(&format!("While calling function '{} ({})':", name, shown.join(", ")));
+        add_error_context(&format!("While calling function '{} {}':", name, args.display()));
     }
     result
+}
+
+/// A call's arguments, evaluated lazily in the order the function asks for them (the
+/// original `call_scope_t`); error contexts show which ones were already resolved.
+pub struct CallArgs {
+    ops: Vec<Rc<Op>>,
+    vals: Vec<Option<Value>>,
+    is_seq: bool,
+}
+
+impl CallArgs {
+    pub fn new(right: &Option<Rc<Op>>) -> CallArgs {
+        let is_seq = right.as_ref().is_some_and(|r| r.kind == Kind::Cons);
+        let ops = split_args(right);
+        let vals = vec![None; ops.len()];
+        CallArgs { ops, vals, is_seq }
+    }
+
+    pub fn empty() -> CallArgs {
+        CallArgs { ops: Vec::new(), vals: Vec::new(), is_seq: false }
+    }
+
+    /// Already-evaluated arguments, for calls made from Rust.
+    pub fn from_values(values: Vec<Value>) -> CallArgs {
+        let is_seq = values.len() > 1;
+        CallArgs { ops: values.iter().map(|v| Op::value(v.clone())).collect(), vals: values.into_iter().map(Some).collect(), is_seq }
+    }
+
+    pub fn len(&self) -> usize {
+        self.ops.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.ops.is_empty()
+    }
+
+    /// The unevaluated expression of argument `i`.
+    pub fn op(&self, i: usize) -> Option<&Rc<Op>> {
+        self.ops.get(i)
+    }
+
+    /// `args[i]`: evaluates (once) and returns argument `i`.
+    pub fn get(&mut self, env: &mut Env, i: usize, locus: &mut Option<Rc<Op>>) -> Result<Value> {
+        if i >= self.ops.len() {
+            return Err(Error::calc("Too few arguments to function"));
+        }
+        if let Some(v) = &self.vals[i] {
+            return Ok(v.clone());
+        }
+        let v = calc(&self.ops[i].clone(), env, locus)?;
+        self.vals[i] = Some(v.clone());
+        Ok(v)
+    }
+
+    /// Argument `i`, or null when there are fewer arguments.
+    pub fn opt(&mut self, env: &mut Env, i: usize, locus: &mut Option<Rc<Op>>) -> Result<Value> {
+        if i >= self.ops.len() {
+            return Ok(Value::Null);
+        }
+        self.get(env, i, locus)
+    }
+
+    /// `args.has(i)`: present and not null (evaluating it).
+    pub fn has(&mut self, env: &mut Env, i: usize, locus: &mut Option<Rc<Op>>) -> Result<bool> {
+        if i >= self.ops.len() {
+            return Ok(false);
+        }
+        Ok(!self.get(env, i, locus)?.is_null())
+    }
+
+    /// The argument list as `value_t::print` shows it: resolved values, or
+    /// `<#EXPR …>` for arguments not evaluated yet.
+    pub fn display(&self) -> String {
+        let show = |i: usize| match &self.vals[i] {
+            Some(v) => v.print(-1, -1, 0),
+            None => format!("<#EXPR {}>", self.ops[i].to_text()),
+        };
+        if self.ops.is_empty() {
+            return String::new();
+        }
+        if !self.is_seq {
+            return show(0);
+        }
+        let parts: Vec<String> = (0..self.ops.len()).map(show).collect();
+        format!("({})", parts.join(", "))
+    }
 }

@@ -121,6 +121,14 @@ impl Value {
         match self {
             Value::Integer(i) => Ok(*i),
             Value::Bool(b) => Ok(*b as i64),
+            Value::String(s) => {
+                if s.bytes().all(|c| c == b'-' || c.is_ascii_digit()) {
+                    crate::session::lexical_cast_long(s)
+                } else {
+                    add_error_context(&format!("While converting {}:", self.print(-1, -1, 0)));
+                    Err(Error::new(format!("Cannot convert {} to an integer", self.label())))
+                }
+            }
             _ => Ok(self.to_amount()?.to_long()),
         }
     }
@@ -138,8 +146,20 @@ impl Value {
         match self {
             Value::Null => String::new(),
             Value::Bool(b) => if *b { "true" } else { "false" }.to_string(),
-            Value::DateTime(d) => d.written(),
-            Value::Date(d) => d.written(),
+            Value::DateTime(d) => {
+                if crate::datetime::datetime_format().is_some() {
+                    crate::datetime::printed_datetime(*d)
+                } else {
+                    d.written()
+                }
+            }
+            Value::Date(d) => {
+                if crate::datetime::date_format().is_some() {
+                    crate::datetime::printed_date(*d)
+                } else {
+                    d.written()
+                }
+            }
             Value::Integer(i) => i.to_string(),
             Value::Amount(a) => a.to_string(),
             Value::Balance(b) => b.to_string(),
@@ -215,6 +235,16 @@ impl Value {
             Value::String(s) => crate::unistring::justify(s, first_width, right, false),
             Value::Bool(b) => pad(if *b { "1" } else { "0" }.to_string()),
             Value::Null => pad(String::new()),
+            Value::Integer(i) if flags & PRINT_COLORIZE != 0 && *i < 0 => {
+                crate::unistring::justify(&i.to_string(), first_width, right, true)
+            }
+            Value::Sequence(items) => {
+                let parts: Vec<String> = items.iter().map(|v| v.print(first_width, latter_width, flags)).collect();
+                pad(format!("({})", parts.join(", ")))
+            }
+            Value::Mask(m) => pad(format!("/{}/", m.str())),
+            Value::Scope(_) => pad("<#SCOPE>".to_string()),
+            Value::Expr(op) => pad(format!("<#EXPR {}>", op.to_text())),
             other => pad(other.to_string()),
         }
     }
@@ -339,7 +369,11 @@ impl Value {
                 b.multiply(&o.to_amount()?).map_err(amt_err)?;
                 Ok(Value::Balance(b))
             }
-            (Value::String(s), Value::Integer(n)) => Ok(Value::String(s.repeat((*n).max(0) as usize))),
+            (Value::String(s), n) => Ok(Value::String(s.repeat(n.to_long()?.max(0) as usize))),
+            (Value::Sequence(items), n) => {
+                let count = n.to_long()?.max(0) as usize;
+                Ok(Value::Sequence(items.iter().cloned().cycle().take(items.len() * count).collect()))
+            }
             _ => Err(Error::new(format!("Cannot multiply {} with {}", self.label(), o.label()))),
         }
     }

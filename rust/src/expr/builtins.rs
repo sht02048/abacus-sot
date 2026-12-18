@@ -7,12 +7,13 @@ use crate::journal::post::{POST_CALCULATED, POST_MUST_BALANCE, POST_VIRTUAL};
 use crate::journal::{AccountId, Journal, ObjRef};
 use crate::value::{add_or_set, Value};
 
-use super::eval::{calc, Env, Frame};
+use super::eval::{calc, CallArgs, Env, Frame};
 use super::op::{Func, Op};
 
 const POST_NAMES: &[&str] = &[
     "a", "amount", "account", "account_base", "any", "all", "b", "code", "cost", "calculated", "commodity", "d",
     "date", "depth", "has_cost", "note", "p", "payee", "post", "price", "real", "virtual", "xact", "generated",
+    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date",
 ];
 const XACT_NAMES: &[&str] = &["p", "payee", "code", "magnitude", "any", "all", "d", "date", "note"];
 const ITEM_NAMES: &[&str] = &[
@@ -22,7 +23,7 @@ const ITEM_NAMES: &[&str] = &[
 ];
 const ACCOUNT_NAMES: &[&str] = &[
     "amount", "account", "account_base", "depth", "has_tag", "has_meta", "meta", "tag", "note", "parent", "total",
-    "count", "subcount", "is_account",
+    "count", "subcount", "is_account", "depth_spacer", "depth_parent", "partial_account", "has_children_to_display",
 ];
 const GLOBAL_NAMES: &[&str] = &[
     "account", "min", "max", "abs", "now", "today", "str", "int", "quantity", "roundto", "floor", "ceiling",
@@ -37,6 +38,7 @@ pub fn lookup_obj(env: &Env, obj: ObjRef, name: &str) -> Option<Rc<Op>> {
             (plain && XACT_NAMES.contains(&name)) || ITEM_NAMES.contains(&name)
         }
         ObjRef::Account(_) => ACCOUNT_NAMES.contains(&name),
+        ObjRef::Report => false,
     };
     known.then(|| Op::function(name, Some(obj)))
 }
@@ -45,14 +47,11 @@ pub fn lookup_global(name: &str) -> Option<Rc<Op>> {
     GLOBAL_NAMES.contains(&name).then(|| Op::function(name, None))
 }
 
-fn arg(env: &mut Env, args: &[Rc<Op>], i: usize, locus: &mut Option<Rc<Op>>) -> Result<Value> {
-    match args.get(i) {
-        Some(a) => calc(a, env, locus),
-        None => Ok(Value::Null),
-    }
+fn arg(env: &mut Env, args: &mut CallArgs, i: usize, locus: &mut Option<Rc<Op>>) -> Result<Value> {
+    args.opt(env, i, locus)
 }
 
-fn simplified_or_zero(v: Value) -> Value {
+pub fn simplified_or_zero(v: Value) -> Value {
     match v {
         Value::Null => Value::Integer(0),
         Value::Balance(b) => match b.len() {
@@ -97,12 +96,12 @@ fn state_value(s: State) -> Value {
     })
 }
 
-fn tag_args(env: &mut Env, args: &[Rc<Op>], locus: &mut Option<Rc<Op>>) -> Result<(Value, Value)> {
+fn tag_args(env: &mut Env, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<(Value, Value)> {
     if args.is_empty() {
-        return Err(Error::new("Too few arguments to function"));
+        return Err(Error::calc("Too few arguments to function"));
     }
     if args.len() > 2 {
-        return Err(Error::new("Too many arguments to function"));
+        return Err(Error::calc("Too many arguments to function"));
     }
     Ok((arg(env, args, 0, locus)?, arg(env, args, 1, locus)?))
 }
@@ -155,10 +154,11 @@ fn find_tag(j: &Journal, obj: ObjRef, name: &Value, val: &Value) -> Result<Optio
             }
             None => Ok(None),
         },
+        ObjRef::Report => Ok(None),
     }
 }
 
-fn any_all(env: &mut Env, obj: ObjRef, args: &[Rc<Op>], locus: &mut Option<Rc<Op>>, want_any: bool) -> Result<Value> {
+fn any_all(env: &mut Env, obj: ObjRef, args: &mut CallArgs, locus: &mut Option<Rc<Op>>, want_any: bool) -> Result<Value> {
     let j = env.journal()?;
     let xid = match obj {
         ObjRef::Post(p) => j.posts[p].xact,
@@ -166,10 +166,10 @@ fn any_all(env: &mut Env, obj: ObjRef, args: &[Rc<Op>], locus: &mut Option<Rc<Op
         _ => None,
     };
     let Some(xid) = xid else { return Ok(Value::Bool(!want_any)) };
-    let Some(expr) = args.first() else { return Err(Error::new("Too few arguments to function")) };
-    let expr = match calc(expr, env, locus)? {
+    let Some(expr) = args.op(0).cloned() else { return Err(Error::calc("Too few arguments to function")) };
+    let expr = match calc(&expr, env, locus)? {
         Value::Expr(e) => e,
-        _ => expr.clone(),
+        _ => expr,
     };
     for pid in j.xacts[xid].posts.clone() {
         env.frames.push(Frame::Obj(ObjRef::Post(pid)));
@@ -182,14 +182,20 @@ fn any_all(env: &mut Env, obj: ObjRef, args: &[Rc<Op>], locus: &mut Option<Rc<Op
     Ok(Value::Bool(!want_any))
 }
 
-pub fn call(env: &mut Env, f: &Func, args: &[Rc<Op>], locus: &mut Option<Rc<Op>>) -> Result<Value> {
+pub fn call(env: &mut Env, f: &Func, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<Value> {
     match f.ctx {
         Some(obj) => call_obj(env, obj, &f.name, args, locus),
         None => call_global(env, &f.name, args, locus),
     }
 }
 
-fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &[Rc<Op>], locus: &mut Option<Rc<Op>>) -> Result<Value> {
+fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<Value> {
+    if obj == ObjRef::Report {
+        return crate::report::functions::call(env, name, args, locus);
+    }
+    if let Some(v) = crate::report::scoped::call(env, obj, name, args, locus)? {
+        return Ok(v);
+    }
     let j = env.journal()?;
     match name {
         "any" => return any_all(env, obj, args, locus, true),
@@ -268,6 +274,40 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &[Rc<Op>], locus: &mut
                 "d" | "date" => Value::Date(j.post_date(pid)),
                 "primary_date" | "actual_date" => Value::Date(j.post_primary_date(pid)),
                 "aux_date" | "effective_date" => j.post_aux_date(pid).map(Value::Date).unwrap_or(Value::Null),
+                "note" => {
+                    let xnote = post.xact.and_then(|x| j.xacts[x].item.note.clone());
+                    match (&post.item.note, xnote) {
+                        (None, None) => Value::Null,
+                        (own, xnote) => {
+                            let mut note = own.clone().unwrap_or_default();
+                            if let Some(x) = xnote {
+                                if !note.is_empty() {
+                                    note.push('\n');
+                                }
+                                note.push_str(&x);
+                            }
+                            Value::String(note)
+                        }
+                    }
+                }
+                "total" => post.amount.clone().map(Value::Amount).unwrap_or(Value::Integer(0)),
+                "count" | "index" | "n" | "N" => Value::Integer(1),
+                "O" => post.amount.clone().map(Value::Amount).unwrap_or(Value::Integer(0)),
+                "R" => Value::Bool(!post.has_flags(POST_VIRTUAL)),
+                "payee_changed" => Value::Bool(false),
+                "value_date" => Value::Date(j.post_date(pid)),
+                "display_account" => {
+                    let name = j.fullname(post.account).to_string();
+                    if post.has_flags(POST_VIRTUAL) {
+                        if post.has_flags(POST_MUST_BALANCE) {
+                            Value::String(format!("[{}]", name))
+                        } else {
+                            Value::String(format!("({})", name))
+                        }
+                    } else {
+                        Value::String(name)
+                    }
+                }
                 _ => return item_fn(j, &post.item, name),
             })
         }
@@ -296,6 +336,7 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &[Rc<Op>], locus: &mut
                 _ => Value::Null,
             })
         }
+        ObjRef::Report => Ok(Value::Null),
     }
 }
 
@@ -337,7 +378,7 @@ fn item_fn(_j: &Journal, item: &Item, name: &str) -> Result<Value> {
     })
 }
 
-fn call_global(env: &mut Env, name: &str, args: &[Rc<Op>], locus: &mut Option<Rc<Op>>) -> Result<Value> {
+fn call_global(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<Value> {
     let a0 = arg(env, args, 0, locus)?;
     Ok(match name {
         "account" => {
@@ -402,6 +443,6 @@ fn call_global(env: &mut Env, name: &str, args: &[Rc<Op>], locus: &mut Option<Rc
         },
         "strip" => a0.strip_annotations(),
         "is_seq" => Value::Bool(matches!(a0, Value::Sequence(_))),
-        _ => return Err(Error::new(format!("Unknown identifier '{}'", name))),
+        _ => return Err(Error::calc(format!("Unknown identifier '{}'", name))),
     })
 }

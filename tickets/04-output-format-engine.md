@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03
 
 ## 포팅 전 동작
@@ -49,3 +49,8 @@
 - [decisions/default-formats-as-data](../sot/decisions/default-formats-as-data.md)
 - [rules/behavior-parity](../sot/rules/behavior-parity.md)
 - [rules/error-output-layout](../sot/rules/error-output-layout.md)
+
+## 메모
+
+- 합격 기준 fixture 는 모두 통과. 검증용 최소 경로로 balance·register·print·csv 명령이 이 엔진 위에서 동작한다(필터 사슬은 limit/interval/calc/0 금액 거르기만, 나머지는 10·11·12).
+- `default-formats-budget`·`-cleared`·`-prices`·`-pricedb` 는 명령 자체가 없어 실패한다(15·19·20 에서 명령만 더하면 이 엔진을 쓴다).

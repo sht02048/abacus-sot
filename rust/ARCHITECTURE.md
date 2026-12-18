@@ -21,7 +21,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 | `times.rs` | 기간 식: `DateInterval::parse`(lexer·`determine_when`·since/until/in/this/next/last/every), `DateSpecifier`/`DateRange`/`DateDuration`(`find_nearest`), `start_of_week`·`day_of_period` 전역 | times.cc 기간 파서 |
 | `error.rs` | `Error { msg }`, 스레드 로컬 오류 맥락(`add_error_context`/`error_context`), `line_context`(caret), `source_context`(`> ` 인용), `file_context`, `warning` | error.cc |
 | `regex.rs`·`mask.rs` | std 만 쓴 역추적 정규식(코드포인트 단위, 대소문자 무시, 캡처), `Mask`(질의용 icase)·`Mask::glob`(include) | mask.cc |
-| `unistring.rs` | 화면 폭 근사(`char_width`), ANSI 제거, `justify` | unistring.h |
+| `unistring.rs` | `mk_wcwidth` 표 그대로(`wcwidth`, 제어 문자 -1 이 합에서 1 을 뺌), `raw_width`/`width`(ANSI 제외)/`length`(코드포인트), `extract_by_width`(넓은 문자 경계 `.` 채움), `strip_ansi`, `justify` | unistring.h, wcwidth.cc |
 | `value.rs` | `Value`(Null/Bool/Date/DateTime/Integer/Amount/Balance/String/Mask/Sequence/Scope/Expr): 산술·비교·`to_boolean`·`to_string`·`dump`(식 출력용 `{금액}`)·`print`(열 맞춤) | value.cc 핵심 |
 | `expr/` | 값 식: `token`(lexer), `parser`(우선순위 하강), `op`(노드·`print`·`op_context`), `eval`(`Env` 스코프 체인·`calc`·lambda·`define`), `builtins`(post/xact/account/전역 함수 이름표), `Expr`(원문+트리, 첫 `calc` 에 compile) | token.cc, parser.cc, op.cc, expr.cc |
 | `query.rs` | 보고 질의 → 식 트리(`Query::new(args, multiple_args).parse(subexpr)`), `sections`(show/only/bold/for) | query.cc |
@@ -29,7 +29,10 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 | `textual/` | 장부 파서: `mod`(줄 읽기·BOM/공백·줄 첫 글자 분기·오류 출력과 개수·`read_journal_file`), `directives`(account/commodity/payee/tag/apply/end/include/assert/check/eval/option/legacy A·C·D·N·P·Y), `xacts`(거래 머리줄·posting·cost·assertion/assignment·자동/주기 거래) | textual*.cc |
 | `options/` | 옵션 레지스트리: `table`(원본 `lookup_option` 세 개를 순서 그대로 옮긴 표·`is_eq`·`OPT`/`OPT_ALT`/`OPT_`/`OPT_CH` 매칭), `mod`(`Options` 상태 `handled`/`value`/`source`, `MergedExpr`, 이름→id), `handlers`(`Session::option_on` = 원본 `DO()`/`DO_()` 본문, `OTHER(..).on` 연쇄), `process`(`find_option`·argv·환경 변수·장부 `--opt` 줄), `formats`(기본 형식 문자열) | option.cc/h, report.h, session.h, global.h |
 | `session/` | `Session` = global scope + session + 최상위 report 를 하나로: `init`(env → init 파일), `read`(`read_journal_files`: `~/.abacus`·price db·`-f` 차례 읽기, `Failure`), `normalize`(`normalize_options`: 색·pager·열 폭·`--period`·`--meta` 등) | global.cc, session.cc, report.cc 앞부분 |
-| `commands.rs` | 명령·pre-command 이름표(`lookup_command`·`lookup_precommand`)와 실행 진입점 `run_command`/`run_precommand`(아직 `source` 만 동작) | report.cc lookup COMMAND/PRECOMMAND |
+| `period.rs` | `DateInterval` 의 `stabilize`·`find_period`·`within_period`·`increment`(`++`)·`inclusive_end` | times.cc 1704-2105 |
+| `format/` | format 문자열 엔진: `mod`(`Format::parse`/`parse_with`(`%$N` 템플릿)·`calc`, 단축 글자 표, `%{}` 를 `justify(scrub(..))`/`ansify_if` 로 감싸기, min/max 는 코드포인트), `truncate`(`truncate(s, width, abbrev_len)`, `--truncate` 전역 스타일, ABBREVIATE 산식) | format.cc |
+| `report/` | 보고 실행: `mod`(`Report` = 옵션 참조 + posting/account `xdata`(`PostX`·`AccountX`, `POST_EXT_*`·`ACCOUNT_EXT_*`), `option_expr`·`value_expr` 캐시, `display_value`), `functions`(report scope 함수: `justify`·`scrub`·`ansify_if`·`truncated`·`display_*`·`options`·옵션 값), `scoped`(xdata 를 쓰는 posting/account 함수: `total`·`count`·`payee_changed`·`depth_spacer`·`partial_account`…), `chain`(`PostHandler` 사슬: limit/only/display 필터, `IntervalPosts`, `CalcPosts`, `DisplayFilterPosts`, `pass_down_posts`, `posts_report`), `posts`(`FormatPosts`, `%/` 분할), `accounts`(account 합계, `FormatAccounts`·`accounts_report`), `print`(`PrintXacts`), `args`(`parse_query_args`), `command`(balance/register/csv/print 진입점과 출력) | report.cc/h, output.cc, chain.cc, filters.cc, print.cc |
+| `commands.rs` | 명령·pre-command 이름표(`lookup_command`·`lookup_precommand`)와 실행 진입점 `run_command`(→ `report::command::run`)/`run_precommand`(아직 `source` 만 동작) | report.cc lookup COMMAND/PRECOMMAND |
 | `cli/` | `mod`(main 흐름: 조기 argv 스캔 → `Session::initialize` → `--now` 선스캔 → 옵션 → script/명령/REPL, 종료 코드), `msg`(옵션·초기화·명령 오류 문구 모음) | main.cc, global.cc |
 
 `amount_tests.rs` 는 numbers fixture 값을 라이브러리로 재현하는 단위 테스트다(rounding-ties 전부 포함).
@@ -76,8 +79,26 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때(02 이후)
 
-- 04: 출력 스트림(`--output`, `--pager`; pager 는 `normalize_options` 뒤에도 handled 면 쓴다, `LESS` 는 `Session::new` 가 이미 넣음), `--truncate` 스타일(값 검증만 함), `--options` 출력(global.cc `report_options`)은 아직 없다. 열 폭은 `normalize_options` 가 `date-width`·`payee-width`… 값으로 채운다.
+- (04 에서 일부 반영) `--output FILE` 은 `report::command` 가 쓴다. pager 실행과 `--options` 출력(global.cc `report_options`)은 아직 없다. 열 폭은 `normalize_options` 가 `date-width`·`payee-width`… 값으로 채운다.
 - 10: `limit`·`only`·`display`·`period`·`sort`… 는 원본 핸들러대로 합쳐진 문자열이다. `--bold-if`·`--group-by`·`--revalued-total` 은 문자열만 저장한다(원본은 옵션 처리 때 식을 파싱해서 문법 오류가 그때 난다).
 - 명령 구현은 `commands::run_command`(장부 읽기·`normalize_options` 뒤)와 `run_precommand` 에 이름별로 더한다.
 - 30·32·33: `cli::run` 에서 `--script` 는 장부만 읽고 줄 실행 없이 끝나고, 명령이 없으면(REPL) 바로 0 이다. 줄 실행은 원본 `split_arguments` + `execute_command(at_repl)`(줄 옵션을 `JOURNAL_SCOPES` 로 처리, 장부는 다시 안 읽음) + push/pop 이 필요하다. `--version`·`--help` 핸들러는 비어 있다(`options/handlers.rs` 의 global 줄).
 - 15: price db 경로·`Transactions not allowed in price history file` 은 `read_journal_files` 에 있다. `--download`·`--getquote` 는 값만 있다. `--master-account`·`--day-break`·`--time-round`·`--lot-matching` 은 장부 쪽 필드가 없어 아직 반영하지 않는다.
+
+## 출력 엔진(04)
+
+- 식 평가 scope: `Report::env(&journal)` 가 `Frame::Obj(ObjRef::Report)` 를 깔고, 그 위에 `push_obj(Post/Account/Xact)` 를 쌓는다(원본 `bind_scope_t(report, post)`). 이름 찾기는 안쪽 객체 → report 프레임(define → `lookup_global` 의 session 함수 → session 옵션 → report 함수 → report 옵션) 순이다. 옵션은 `option:<id>` 함수로 돌아오고, 인자 없는 옵션은 handled bool, `OPTION_INT`(폭 옵션)는 정수(빈 값 0), 나머지는 문자열이다.
+- 함수 인자는 `eval::CallArgs` 로 게으르게 평가한다(`get`/`opt`/`has`). 원본이 인자를 꺼내는 순서대로 꺼내야 `While calling function 'f (…)':` 문맥이 같다(해결된 인자는 값, 아니면 `<#EXPR …>`). `justify` 는 GCC 의 오른쪽→왼쪽 평가 때문에 3,4,5 → 0 → 2 → 1 순이다.
+- `Error::calc`(원본 calc_error)만 format 평가에서 `While calculating format expression:` 문맥을 얻는다. 새 오류가 calc_error 이면 `Error::calc` 로 만든다.
+- `op_context` 는 relaxed 로 찍는다(`{3}` 가 아니라 `3`). `<#EXPR …>` 안은 relaxed 아님.
+- 사슬(`report::chain`)은 원본 순서의 일부만 있다: 바깥 limit → interval(`--period`) → calc_posts → display_filter(0 금액 거르기만, rounding 조정 posting 없음) → only/display → 출력. 생성 posting(interval)은 `journal.xacts`/`posts` arena 에 `ITEM_GENERATED` 로 더한다(`xact_list` 에는 안 오름).
+- 출력은 `String` 에 모았다가 명령 끝(오류 포함)에 stdout 또는 `--output` 파일로 쓴다.
+
+## 이어받을 때(04 이후)
+
+- 10: `chain_post_handlers`/`chain_pre_post_handlers` 에 나머지 필터(sort·sort_xacts, collapse/depth, subtotal, head/tail, related, budget/forecast, transfer_details, anonymize…)를 원본 순서로 끼우면 된다. `parse_query_args` 는 alias 확장이 빠졌다. `--sort` 의 accounts 정렬(`sorted_accounts_iterator`)도 없다(`accounts_report` 는 이름순 DFS 만).
+- 11: balance 트리는 `FormatAccounts`(mark_accounts/post_account/flush)로 이미 나온다. `--flat`·`--depth`·`-%`·`--collapse-if` 는 표시 조건만 옮겼고 합계식(`FLAT_TOTAL_EXPR` 등)은 옵션 핸들러에 달렸다. `scrub` 의 `--empty` 0 금액 보강은 없다.
+- 12: register 는 기본 format 으로 동작한다. `display_filter_posts` 의 rounding 조정(`<Adjustment>`), `--empty` 의 빈 기간 posting, `-s` subtotal 은 없다.
+- 13: `print` 는 `report::print` 에 원본 레이아웃대로 있다(`--raw` 없음).
+- 15/16/19/20: prices·pricedb·cleared·budget 은 `report::command::run` 에 명령과 사슬(commodities_report 등)만 더하면 format 엔진은 그대로 쓴다. csv 는 이미 register 와 같은 경로로 나온다.
+- `--truncate` 는 `format::truncate::set_default_style`(스레드 전역, 원본 static)로 넘어간다.

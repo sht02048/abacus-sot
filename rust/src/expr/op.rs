@@ -242,7 +242,7 @@ impl Op {
 /// The expression printed with carets under `locus`.
 pub fn op_context(op: &Rc<Op>, locus: Option<&Rc<Op>>) -> String {
     let mut buf = String::from("  ");
-    let mut ctx = PrintCtx { find: locus.map(|l| Rc::as_ptr(l)), start: None, end: None, relaxed: false };
+    let mut ctx = PrintCtx { find: locus.map(|l| Rc::as_ptr(l)), start: None, end: None, relaxed: true };
     if op.print(&mut buf, &mut ctx) {
         buf.push('\n');
         let start = ctx.start.unwrap_or(0);

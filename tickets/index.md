@@ -6,7 +6,7 @@
 * [01 장부 읽기·파싱·오류 보고](01-journal-parsing.md) - 닫힘, 의존: 03
 * [02 옵션·환경 변수·init 파일·종료 코드](02-options-env-init-exit.md) - 닫힘, 의존: 01, 03
 * [03 숫자·금액·commodity·가격](03-amounts-commodities-prices.md) - 닫힘, 의존: 00
-* [04-output-format-engine.md](04-output-format-engine.md) - 열림, 의존: 01, 02, 03
+* [04-output-format-engine.md](04-output-format-engine.md) - 닫힘, 의존: 01, 02, 03
 * [10-report-query-filter-chain.md](10-report-query-filter-chain.md) - 열림, 의존: 01, 02, 03
 * [11-balance.md](11-balance.md) - 열림, 의존: 01, 02, 03, 04, 10
 * [12-register.md](12-register.md) - 열림, 의존: 01, 02, 03, 04, 10

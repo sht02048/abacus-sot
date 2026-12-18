@@ -28,6 +28,8 @@ pub enum ObjRef {
     Post(PostId),
     Xact(XactId),
     Account(AccountId),
+    /// The running report (`options`).
+    Report,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]

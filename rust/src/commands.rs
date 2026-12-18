@@ -50,8 +50,9 @@ pub fn lookup_precommand(verb: &str) -> Option<&'static str> {
 }
 
 /// Runs a command whose journal is already read and options normalized. Commands are
-/// implemented by their own tickets; until then they produce no output.
-pub fn run_command(_sess: &mut Session, _name: &str, _args: &[String]) -> Result<(), Failure> {
+/// implemented by their own tickets; the others produce no output yet.
+pub fn run_command(sess: &mut Session, name: &str, args: &[String]) -> Result<(), Failure> {
+    crate::report::command::run(sess, name, args)?;
     Ok(())
 }
 

@@ -313,7 +313,7 @@ impl Session {
     }
 
     /// A `--period` with a begin or end limits the report; without a duration it is dropped.
-    fn normalize_period(&mut self) -> Result<()> {
+    pub(crate) fn normalize_period(&mut self) -> Result<()> {
         let interval = DateInterval::parse(self.opts.str("period")?)?;
         let begin = interval.begin();
         let end = interval.end();

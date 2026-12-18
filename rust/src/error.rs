@@ -8,11 +8,17 @@ use crate::amount::AmountError;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Error {
     pub msg: String,
+    /// The original threw a `calc_error` (format evaluation adds its own context for these).
+    pub calc: bool,
 }
 
 impl Error {
     pub fn new(msg: impl Into<String>) -> Error {
-        Error { msg: msg.into() }
+        Error { msg: msg.into(), calc: false }
+    }
+
+    pub fn calc(msg: impl Into<String>) -> Error {
+        Error { msg: msg.into(), calc: true }
     }
 }
 
@@ -24,7 +30,7 @@ impl fmt::Display for Error {
 
 impl From<AmountError> for Error {
     fn from(e: AmountError) -> Error {
-        Error { msg: e.msg }
+        Error { msg: e.msg, calc: false }
     }
 }
 
