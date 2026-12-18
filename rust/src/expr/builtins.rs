@@ -379,7 +379,7 @@ fn post_cost(post: &crate::journal::Post) -> Value {
     }
 }
 
-fn find_account_re(j: &Journal, id: AccountId, m: &crate::mask::Mask) -> Option<AccountId> {
+pub(crate) fn find_account_re(j: &Journal, id: AccountId, m: &crate::mask::Mask) -> Option<AccountId> {
     if m.is_match(j.fullname(id)) {
         return Some(id);
     }

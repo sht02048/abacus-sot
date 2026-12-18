@@ -20,7 +20,7 @@
 * [20-budget-forecast.md](20-budget-forecast.md) - 닫힘, 의존: 01, 02, 03, 04, 10, 11, 12
 * [21-emacs-xml.md](21-emacs-xml.md) - 닫힘, 의존: 01, 02, 03, 10
 * [22-select.md](22-select.md) - 닫힘, 의존: 01, 02, 03, 04, 10
-* [23-entry-xact.md](23-entry-xact.md) - 열림, 의존: 01, 02, 03, 13
+* [23-entry-xact.md](23-entry-xact.md) - 닫힘, 의존: 01, 02, 03, 13
 * [24 convert (CSV → 장부 거래)](24-convert.md) - 열림, 의존: 01, 02, 03, 13
 * [30 pre-command (eval·parse·expr·format·period·args·query·template·source·push·pop)](30-pre-commands.md) - 열림, 의존: 01, 02, 03, 04
 * [31 디버그 명령(echo·reload)과 디버그 옵션(--debug·--verify·--trace·--verbose)](31-debug-commands-options.md) - 열림, 의존: 01, 02

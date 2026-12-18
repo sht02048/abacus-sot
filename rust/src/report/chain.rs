@@ -440,3 +440,13 @@ impl PostHandler for IgnorePosts {
         Ok(())
     }
 }
+
+/// `report_t::xact_report`: one transaction's postings through the whole chain.
+pub fn xact_report(cx: &mut Ctx, base: Handler, xact: crate::journal::XactId) -> Result<()> {
+    let handler = chain_post_handlers(base, cx.report, false)?;
+    let mut handler = chain_pre_post_handlers(cx, handler)?;
+    for p in cx.journal.xacts[xact].posts.clone() {
+        handler.handle(cx, p)?;
+    }
+    handler.flush(cx)
+}

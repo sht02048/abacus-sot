@@ -42,7 +42,7 @@ fn stoi(s: &str) -> Result<i32> {
         .ok_or_else(|| Error::new(msg::STOI))
 }
 
-fn day_of_week(s: &str) -> Option<u32> {
+pub fn day_of_week(s: &str) -> Option<u32> {
     const NAMES: [(&str, &str); 7] = [
         ("sun", "sunday"),
         ("mon", "monday"),

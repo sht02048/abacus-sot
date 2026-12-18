@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02, 03, 13
 
 ## 포팅 전 동작
@@ -25,3 +25,7 @@
 ## 참조 SoT
 
 - [rules/width-vs-codepoint](../sot/rules/width-vs-codepoint.md)
+
+## 메모
+- `xact X 3 @@ $3` 처럼 금액 뒤에 `@`/`@@` 가 오면 원본은 빈 posting 을 역참조해 segfault(139)로 끝난다. Rust 는 `Invalid xact command arguments` 오류(1)로 끝낸다(재현하지 않음).
+- 과거 거래 찾기(`lookup_probable_account`)는 ICU 빌드처럼 대소문자를 구분해 점수를 매긴다(채점 환경 기준). 맥 원본(ICU 없음)은 소문자로 바꿔 비교하므로 대소문자가 다른 payee 에서 결과가 다를 수 있다.

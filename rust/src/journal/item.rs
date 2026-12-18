@@ -70,6 +70,10 @@ impl Metadata {
         self.entries.iter().find(|(k, _)| icmp(k, key) == Ordering::Equal).map(|(_, v)| v)
     }
 
+    pub fn remove(&mut self, key: &str) {
+        self.entries.retain(|(k, _)| icmp(k, key) != Ordering::Equal);
+    }
+
     /// Inserts or (when `overwrite`) replaces a tag; returns the stored entry.
     pub fn set(&mut self, key: &str, value: Option<Value>, overwrite: bool) -> &mut TagData {
         let data = match value {
