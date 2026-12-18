@@ -20,3 +20,9 @@
 ## 참조 SoT
 - [sot/rules/rust-cargo-project.md](../sot/rules/rust-cargo-project.md)
 - [sot/decisions/fixtures-recorded-on-linux.md](../sot/decisions/fixtures-recorded-on-linux.md)
+
+## 메모
+
+- 한 것: `scripts/linux/Dockerfile.rust`(Debian 12 + rustup 1.97.1), `scripts/linux/test.sh`(컨테이너에서 `cargo build --release --locked` → `file` → fixture 전체 → `git rev-parse HEAD`). `rust-toolchain.toml` 은 1.97.1 고정, `Cargo.lock` 있음(의존 crate 없음), `scripts/check.sh` 통과. 소스에 플랫폼 분기(`cfg(target_os)`·`std::os`)는 없다.
+- 못 한 것: 컨테이너 안 빌드. 로컬에 Linux 용 Rust 툴체인·이미지가 없고, rustup·`debian:12` 이미지를 내려받는 것은 AGENTS.md 의 인터넷 금지에 걸려 실행하지 않았다. 그래서 상태를 닫지 않는다.
+- 질문: 채점 전에 사람이 네트워크가 되는 곳에서 `scripts/linux/test.sh` 를 한 번 돌려 주면 된다. (임시 선택: 맥 결과로 대신 보고, `cli/help/*` 는 `PATH` 에서 man 을 뺀 실행으로 통과 확인.)

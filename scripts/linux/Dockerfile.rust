@@ -1,0 +1,15 @@
+# Rust 포팅을 채점 환경(Debian 12 x86-64, Rust 1.97.1)과 같은 조건으로 빌드·검사하는 이미지.
+# 이미지 빌드(rustup 내려받기에 네트워크 필요):
+#   docker --context colima-abacus build --platform linux/amd64 \
+#          -t abacus-rust:debian12 -f scripts/linux/Dockerfile.rust scripts/linux
+# 사용은 scripts/linux/test.sh 참고.
+FROM --platform=linux/amd64 debian:12
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl gcc libc6-dev file git tzdata sed \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:$PATH
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.97.1 \
+    && rustc --version && cargo --version
