@@ -14,6 +14,7 @@ tags: [numbers, reports]
 - `@`/`@@` 거래도 그 날짜에 per-unit 가격을 기록해 `prices` 와 `-V` 에 쓰인다. fixated `{=}` lot 과 lot 소진 거래는 기록하지 않는다.
 - reg `-V`/`-X` 는 posting 날짜로 평가하고 값이 바뀌면 revalued 줄을 만든다.
 - commodity 를 자기 자신으로 매긴 `P` 는 오류다.
+- `prices`·`pricedb` 는 가격 이력을 합성 거래로 바꿔 전체 사슬에 흘린다. commodity(기호순)마다 가격 통화별 거래 하나(날짜는 첫 가격), 계정 이름은 commodity 기호(실제 계정 트리에 생김)이고, 날짜순 stable 정렬 뒤 차례로 낸다. `--now` 뒤의 가격은 빠지고, 같은 날짜·같은 금액은 한 번만 낸다. `--limit` 에서 `cleared`·`pending`·`uncleared|pending`·`actual`·`real` 항은 뺀다.
 
 ## 강제 수단
 
@@ -28,5 +29,7 @@ tags: [numbers, reports]
 
 - [src/report.h:851-882](../../src/report.h#L851) — -e → 평가 시점
 - [src/pool.cc:516-620](../../src/pool.cc#L516) — P 파싱
+- [src/iterators.cc:71-263](../../src/iterators.cc#L71) — 가격 이력 → 합성 거래
+- [src/report.cc:716-790](../../src/report.cc#L716) — commodities_report 의 limit 정리
 - [src/history.cc:195-245](../../src/history.cc#L195) — 시점 조회
 - [src/filters.cc:1139-1255](../../src/filters.cc#L1139) — revalued
