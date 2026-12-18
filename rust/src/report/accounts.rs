@@ -7,6 +7,7 @@ use crate::journal::account::ACCOUNT_KNOWN;
 use crate::journal::{AccountId, Journal, ObjRef};
 use crate::value::Value;
 
+use super::group::{ChainFactory, PostFlush, PostSplitter};
 use super::chain::{self, Ctx, IgnorePosts};
 use super::posts::{pad_left, split_format, write_with_append};
 use super::sort::SortOrder;
@@ -112,6 +113,7 @@ impl FormatAccounts {
             return Ok(0);
         }
         rep.with_account(a, |x| x.flags |= ACCOUNT_EXT_DISPLAYED);
+        rep.emit_group_title(cx.journal, ObjRef::Account(a), cx.out)?;
         if let Some(prepend) = &self.prepend {
             let text = Self::eval(cx, prepend, a)?;
             cx.out.push_str(&pad_left(&text, self.prepend_width));
@@ -227,11 +229,8 @@ fn push_sorted_accounts(cx: &Ctx, order: &mut SortOrder<AccountId>, a: AccountId
 
 /// `report_t::accounts_report`: totals the matching postings into their accounts, then
 /// hands every account (depth first, by name or by `--sort`) to `format_accounts`.
-pub fn accounts_report(cx: &mut Ctx, mut handler: FormatAccounts) -> Result<()> {
-    let base = chain::chain_post_handlers(Box::new(IgnorePosts), cx.report, true)?;
-    let mut chain = chain::chain_pre_post_handlers(cx, base)?;
-    chain::pass_down_posts(cx, &mut chain)?;
-
+/// Walks the account tree (sorted with `--sort`) into `handler` and prints it.
+fn flush_accounts(cx: &mut Ctx, handler: &mut FormatAccounts) -> Result<()> {
     let mut accounts = Vec::new();
     if cx.report.handled("sort") {
         let mut order = SortOrder::new(cx.report.opts.str("sort")?)?;
@@ -246,4 +245,28 @@ pub fn accounts_report(cx: &mut Ctx, mut handler: FormatAccounts) -> Result<()> 
         handler.add(a);
     }
     handler.flush(cx)
+}
+
+pub fn accounts_report(cx: &mut Ctx, mut handler: FormatAccounts) -> Result<()> {
+    if cx.report.handled("group-by") {
+        let text = cx.report.opts.str("group-by")?.to_string();
+        let shared = std::rc::Rc::new(std::cell::RefCell::new(handler));
+        let factory: ChainFactory = Box::new(|cx: &Ctx| chain::chain_post_handlers(Box::new(IgnorePosts), cx.report, true));
+        let postflush: PostFlush = Box::new(move |cx: &mut Ctx| {
+            flush_accounts(cx, &mut shared.borrow_mut())?;
+            if cx.report.handled("group-by-cumulative") {
+                cx.report.clear_display_state();
+            } else {
+                cx.report.clear_xdata();
+            }
+            Ok(())
+        });
+        let splitter = PostSplitter::new(&text, factory, Some(postflush))?;
+        let mut chain = chain::chain_pre_post_handlers(cx, Box::new(splitter))?;
+        return chain::pass_down_posts(cx, &mut chain);
+    }
+    let base = chain::chain_post_handlers(Box::new(IgnorePosts), cx.report, true)?;
+    let mut chain = chain::chain_pre_post_handlers(cx, base)?;
+    chain::pass_down_posts(cx, &mut chain)?;
+    flush_accounts(cx, &mut handler)
 }

@@ -325,6 +325,9 @@ impl PostHandler for PrintXacts {
 
     fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
         let rep = cx.report;
+        if rep.group_title.borrow_mut().take().is_some() && !rep.first_group_title.replace(false) {
+            cx.out.push('\n');
+        }
         let width = |name: &str| -> Result<Option<usize>> {
             if rep.handled(name) {
                 Ok(Some(lexical_cast_long(rep.opts.str(name)?)? as usize))

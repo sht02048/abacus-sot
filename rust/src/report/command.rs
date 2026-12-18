@@ -9,7 +9,7 @@ use crate::options::{BUDGET_BUDGETED, BUDGET_WRAP_VALUES};
 use crate::session::{lexical_cast_long, Session};
 
 use super::accounts::{accounts_report, FormatAccounts};
-use super::chain::{posts_report, posts_report_quick, Ctx, Handler};
+use super::chain::{posts_report, posts_report_grouped, posts_report_quick, posts_report_quick_grouped, Ctx, Handler};
 use super::lists::{ReportAccounts, ReportCommodities, ReportPayees, ReportTags};
 use super::posts::FormatPosts;
 use super::prices::{commodities_report, pricemap, restore_limit, strip_state_limit};
@@ -90,6 +90,17 @@ fn pipe_to_pager(pager: &str, text: &str) {
     };
     if !ok {
         eprintln!("Warning: pager process exited abnormally");
+    }
+}
+
+/// The listing commands' handlers, which only see the outer chain.
+fn quick_handler(name: &str) -> Handler {
+    match name {
+        "accounts" => Box::new(ReportAccounts::default()),
+        "payees" => Box::new(ReportPayees::default()),
+        "tags" => Box::new(ReportTags::default()),
+        "commodities" => Box::new(ReportCommodities::default()),
+        _ => Box::new(ReportStatistics::default()),
     }
 }
 
@@ -188,11 +199,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
             write_output(sess, &format!("{}\n", first))?;
             return Ok(true);
         }
-        "accounts" => Kind::Quick(Box::new(ReportAccounts::default())),
-        "payees" => Kind::Quick(Box::new(ReportPayees::default())),
-        "tags" => Kind::Quick(Box::new(ReportTags::default())),
-        "commodities" => Kind::Quick(Box::new(ReportCommodities::default())),
-        "stats" => Kind::Quick(Box::new(ReportStatistics::default())),
+        "accounts" | "payees" | "tags" | "commodities" | "stats" => Kind::Quick(quick_handler(name)),
         _ => return Ok(false),
     };
     if !matches!(name, "select" | "entry" | "xact" | "draft" | "convert") {
@@ -207,7 +214,14 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         report.origin = sess.report.origin;
         report.budget_flags = sess.report.budget_flags;
         let mut cx = Ctx { journal: &mut sess.journal, report: &report, out: &mut out };
+        let grouped = sess.opts.handled("group-by");
         match kind {
+            Kind::Posts(h) if grouped => posts_report_grouped(&mut cx, Box::new(move || Box::new(h.clone()))),
+            Kind::Quick(_) if grouped => {
+                let name = name.to_string();
+                posts_report_quick_grouped(&mut cx, Box::new(move || quick_handler(&name)))
+            }
+            Kind::Print(raw) if grouped => posts_report_grouped(&mut cx, Box::new(move || Box::new(PrintXacts::raw(raw)))),
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
             Kind::Handler(h) => posts_report(&mut cx, h),
             Kind::Convert(args) => super::convert::convert(&mut cx, &args),

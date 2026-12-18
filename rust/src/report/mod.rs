@@ -18,6 +18,7 @@ pub mod emacs;
 pub mod equity;
 pub mod filters;
 pub mod functions;
+pub mod group;
 pub mod lists;
 pub mod lookup;
 pub mod posts;
@@ -101,6 +102,9 @@ pub struct Report<'s> {
     posts: RefCell<HashMap<PostId, PostX>>,
     accounts: RefCell<HashMap<AccountId, AccountX>>,
     exprs: RefCell<HashMap<String, Expr>>,
+    /// `--group-by` title waiting for the next line a formatter writes.
+    pub group_title: RefCell<Option<String>>,
+    pub first_group_title: std::cell::Cell<bool>,
 }
 
 /// `add_or_set_value` for any value.
@@ -123,6 +127,8 @@ impl<'s> Report<'s> {
             posts: RefCell::new(HashMap::new()),
             accounts: RefCell::new(HashMap::new()),
             exprs: RefCell::new(HashMap::new()),
+            group_title: RefCell::new(None),
+            first_group_title: std::cell::Cell::new(true),
         }
     }
 
@@ -198,6 +204,37 @@ impl<'s> Report<'s> {
 
     pub fn account(&self, id: AccountId) -> AccountX {
         self.accounts.borrow().get(&id).cloned().unwrap_or_default()
+    }
+
+    /// `journal_t::clear_xdata`: forget every posting's and account's report state.
+    pub fn clear_xdata(&self) {
+        self.posts.borrow_mut().clear();
+        self.accounts.borrow_mut().clear();
+    }
+
+    /// `account_t::clear_display_state` over every account: display flags and the tree
+    /// totals are reset while visited postings still count.
+    pub fn clear_display_state(&self) {
+        for x in self.accounts.borrow_mut().values_mut() {
+            x.flags = ACCOUNT_EXT_VISITED;
+            x.amount = None;
+            x.total = None;
+        }
+    }
+
+    /// Prints a pending `--group-by` title through `--group-title-format`, with a blank
+    /// line before every title but the first.
+    pub fn emit_group_title(&self, journal: &Journal, obj: ObjRef, out: &mut String) -> Result<()> {
+        let Some(title) = self.group_title.borrow_mut().take() else { return Ok(()) };
+        if !self.first_group_title.replace(false) {
+            out.push('\n');
+        }
+        let fmt = crate::format::Format::parse(self.opts.value("group-title-format"))?;
+        let mut env = self.env(journal);
+        env.push_obj(obj);
+        env.push_value(Value::String(title));
+        out.push_str(&fmt.calc(&mut env)?);
+        Ok(())
     }
 
     pub fn has_account_xdata(&self, id: AccountId) -> bool {

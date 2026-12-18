@@ -18,6 +18,7 @@ use super::equity::PostsAsEquity;
 use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
 use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
 use super::subtotal::{ByPayeePosts, DayOfWeekPosts, IntervalPosts, SubtotalPosts, Subtotals};
+use super::group::{ChainFactory, PostFlush, PostSplitter};
 use super::transfer::{Element, RewritePosts, TransferDetails};
 use super::{add_or_set_value, Report, ACCOUNT_EXT_VISITED, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_MATCHES, POST_EXT_VISITED};
 
@@ -424,6 +425,30 @@ pub fn pass_down_posts(cx: &mut Ctx, handler: &mut Handler) -> Result<()> {
 pub fn posts_report(cx: &mut Ctx, base: Handler) -> Result<()> {
     let handler = chain_post_handlers(base, cx.report, false)?;
     let mut handler = chain_pre_post_handlers(cx, handler)?;
+    pass_down_posts(cx, &mut handler)
+}
+
+/// `posts_report` with `--group-by`: each group runs through a fresh inner chain built
+/// on `make_base()`, and report state is cleared after every group.
+pub fn posts_report_grouped(cx: &mut Ctx, mut make_base: Box<dyn FnMut() -> Handler>) -> Result<()> {
+    let factory: ChainFactory = Box::new(move |cx: &Ctx| chain_post_handlers(make_base(), cx.report, false));
+    report_grouped(cx, factory)
+}
+
+/// `posts_report_quick` with `--group-by`: a fresh listing handler per group.
+pub fn posts_report_quick_grouped(cx: &mut Ctx, mut make_base: Box<dyn FnMut() -> Handler>) -> Result<()> {
+    let factory: ChainFactory = Box::new(move |_: &Ctx| Ok(make_base()));
+    report_grouped(cx, factory)
+}
+
+fn report_grouped(cx: &mut Ctx, factory: ChainFactory) -> Result<()> {
+    let text = cx.report.opts.str("group-by")?.to_string();
+    let postflush: PostFlush = Box::new(|cx: &mut Ctx| {
+        cx.report.clear_xdata();
+        Ok(())
+    });
+    let splitter = PostSplitter::new(&text, factory, Some(postflush))?;
+    let mut handler = chain_pre_post_handlers(cx, Box::new(splitter))?;
     pass_down_posts(cx, &mut handler)
 }
 

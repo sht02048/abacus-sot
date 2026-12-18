@@ -64,6 +64,7 @@ pub fn pad_left(text: &str, width: usize) -> String {
     }
 }
 
+#[derive(Clone)]
 pub struct FormatPosts {
     first_line: Format,
     next_lines: Format,
@@ -103,6 +104,7 @@ impl PostHandler for FormatPosts {
             return Ok(());
         }
         let obj = ObjRef::Post(post);
+        cx.report.emit_group_title(cx.journal, obj, cx.out)?;
         if let Some(prepend) = &self.prepend {
             let text = Self::eval(cx, prepend, obj)?;
             cx.out.push_str(&pad_left(&text, self.prepend_width));
