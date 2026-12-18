@@ -124,6 +124,21 @@ impl<K: Copy + Eq + Hash> SortOrder<K> {
     }
 }
 
+/// `convert_sort_values_for_exchange`: with `-X`, amount and balance keys compare in the
+/// target commodity.
+fn exchange_sort_values(cx: &Ctx, values: &mut [SortValue]) -> Result<()> {
+    if !cx.report.handled("exchange") {
+        return Ok(());
+    }
+    let spec = cx.report.opts.str("exchange")?;
+    for sv in values {
+        if matches!(sv.value, Value::Amount(_) | Value::Balance(_)) {
+            sv.value = sv.value.exchange_commodities(spec, false, None)?;
+        }
+    }
+    Ok(())
+}
+
 impl SortOrder<PostId> {
     /// Sorts postings, evaluating the keys in each posting's scope.
     pub fn sort_posts(&mut self, cx: &Ctx, posts: &mut [PostId]) -> Result<()> {
@@ -132,6 +147,7 @@ impl SortOrder<PostId> {
             env.push_obj(ObjRef::Post(p));
             let mut out = Vec::new();
             push_sort_values(&mut out, op, &mut env)?;
+            exchange_sort_values(cx, &mut out)?;
             Ok(out)
         };
         stable_sort(posts, &mut |l, r| self.less(l, r, &mut eval))
@@ -149,6 +165,7 @@ impl SortOrder<AccountId> {
             env.push_obj(ObjRef::Account(a));
             let mut out = Vec::new();
             push_sort_values(&mut out, &op, &mut env)?;
+            exchange_sort_values(cx, &mut out)?;
             Ok(out)
         };
         stable_sort(accounts, &mut |l, r| self.less(l, r, &mut eval))
