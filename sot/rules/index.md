@@ -13,7 +13,9 @@
 * [원본과 같은 동작](behavior-parity.md) - 원본과 무엇을 같게 맞춰야 하는지에 관한 과제 조건.
 * [commodity 표시 자릿수는 파일 전체에서 배운다](commodity-precision-learned.md) - posting 금액이 자릿수를 올리고 가격·cost·lot 가격은 올리지 않으며 format 은 고정한다.
 * [commodity 스타일 플래그는 OR 로만 쌓인다](commodity-style-flags-accumulate.md) - 접미·띄어쓰기·천단위·소수점 쉼표 플래그는 한 번 켜지면 꺼지지 않는다.
+* [convert 의 CSV 읽기는 원본 istream 동작대로](convert-csv-reading.md) - 머리줄 이름 → 열 종류는 첫 일치 마스크로 정하고, 필드 읽기의 따옴표 처리 버릇까지 그대로 옮긴다.
 * [날짜 파싱: 형식 순서·구분자·오류 문구](date-parsing-formats.md) - 날짜는 정해진 형식 순서로 시도하고 `-`/`.` 을 `/` 로 바꿔 파싱하며 왕복 검증한다.
+* [xact 초안은 과거 posting 을 복사 생성자로 복사한다](draft-copies-posting.md) - 복사된 posting 에는 금액 식·쓴 그대로의 cost·자기 payee 가 없어서 print 가 `@ 가격` 을 찍지 않는다.
 * [표시 반올림은 이진 근사 후 half-even](display-rounding-binary-half-even.md) - 출력 반올림은 유리수를 고정밀 이진수로 바꾼 뒤 그 값을 half-even 으로 반올림한다.
 * [오류 출력의 맥락 줄 순서와 접두어](error-output-layout.md) - stderr 는 맥락 줄을 쌓인 순서로 찍고 Error: 를 붙인다. 초기화 오류는 접두어가 다르다.
 * [종료 코드는 0, 1, 또는 파싱 오류 개수](exit-code-error-count.md) - 성공 0, 일반 오류 1, 장부 파싱 오류면 오류 개수의 하위 8비트가 종료 코드다.
