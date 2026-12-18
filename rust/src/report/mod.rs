@@ -20,6 +20,7 @@ pub mod print;
 pub mod revalue;
 pub mod scoped;
 pub mod sort;
+pub mod stats;
 pub mod subtotal;
 pub mod transfer;
 

@@ -15,7 +15,7 @@
 * [15-prices-pricedb.md](15-prices-pricedb.md) - 닫힘, 의존: 01, 02, 03, 04
 * [16-csv.md](16-csv.md) - 닫힘, 의존: 01, 02, 03, 04
 * [17-equity.md](17-equity.md) - 닫힘, 의존: 01, 02, 03, 10, 13
-* [18-stats.md](18-stats.md) - 열림, 의존: 01, 02, 10
+* [18-stats.md](18-stats.md) - 닫힘, 의존: 01, 02, 10
 * [19-cleared.md](19-cleared.md) - 열림, 의존: 01, 02, 03, 04, 11
 * [20-budget-forecast.md](20-budget-forecast.md) - 열림, 의존: 01, 02, 03, 04, 10, 11, 12
 * [21-emacs-xml.md](21-emacs-xml.md) - 열림, 의존: 01, 02, 03, 10

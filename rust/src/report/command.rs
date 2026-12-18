@@ -13,6 +13,7 @@ use super::lists::{ReportAccounts, ReportCommodities, ReportPayees, ReportTags};
 use super::posts::FormatPosts;
 use super::prices::{commodities_report, pricemap, restore_limit, strip_state_limit};
 use super::print::PrintXacts;
+use super::stats::ReportStatistics;
 use super::Report;
 
 /// `report_format`: `--format` when given, else the command's own format option.
@@ -121,6 +122,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         "payees" => Kind::Quick(Box::new(ReportPayees::default())),
         "tags" => Kind::Quick(Box::new(ReportTags::default())),
         "commodities" => Kind::Quick(Box::new(ReportCommodities::default())),
+        "stats" => Kind::Quick(Box::new(ReportStatistics::default())),
         _ => return Ok(false),
     };
     sess.parse_query_args(args, &format!("#{}", name))?;
