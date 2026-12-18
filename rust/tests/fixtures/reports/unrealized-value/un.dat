@@ -1,0 +1,20 @@
+P 2026/01/01 AAPL $10
+P 2026/01/01 MSFT $50
+P 2026/03/01 AAPL $15
+P 2026/03/01 MSFT $40
+P 2026/01/01 EUR $1.10
+P 2026/03/01 EUR $1.20
+
+2026/01/05 Buy
+    Assets:Broker     10 AAPL @ $10
+    Assets:Broker     2 MSFT @ $50
+    Assets:Cash
+
+2026/02/05 FX
+    Assets:Euro      100 EUR @ $1.10
+    Assets:Cash
+
+2026/03/10 Sell
+    Assets:Broker    -5 AAPL {$10} @ $15
+    Assets:Cash       $75
+    Income:Gains

@@ -167,4 +167,7 @@
 * stats - stats(--now 고정, 경로 /tmp/abacus-fx) (관련 SoT: 없음)
 * tags - tags (관련 SoT: 없음)
 * tags-count - tags --count (관련 SoT: 없음)
+* unrealized-exchange - bal --unrealized -X 는 cost 기준으로 미실현 손익 계정을 더함 (관련 SoT: valuation-v-vs-x)
+* unrealized-gain - bal --unrealized -G (관련 SoT: valuation-v-vs-x)
+* unrealized-value - bal --unrealized -V 의 Equity:Unrealized Gains/Losses (관련 SoT: valuation-v-vs-x)
 * xact-amount - xact 금액 지정 (관련 SoT: 없음)
