@@ -38,6 +38,7 @@
 * [가격은 평가 시점 이전의 최근 값](price-lookup-timing.md) - 평가 시점 이전의 가장 최근 가격을 쓰고, 같은 시각 가격은 나중 것이 이긴다.
 * [질의: 나란히 쓴 term 은 OR, 인자 하나가 토큰 하나](query-terms-or.md) - 보고 질의에서 나란히 쓴 term 은 OR 다. CLI 인자 안 공백은 패턴의 일부다.
 * [정규식은 Unicode(ICU) 기준으로 맞춘다](regex-unicode-icu.md) - 질의·계정 패턴의 정규식은 채점 환경(Debian 원본, ICU 연결)처럼 Unicode 문자 단위로 매치한다.
+* [REPL·script 줄은 report 사본에서 돈다](repl-report-stack.md) - 줄마다 report 를 복사해 쓰고 버리므로 report 옵션은 다음 줄로 안 새지만, 전역 상태를 바꾸는 옵션은 남는다.
 * [register 열 폭 계산](register-column-widths.md) - 열 폭은 --columns > COLUMNS > stdin tty > 80 순서, 비율 상수와 축소 루프를 재현한다.
 * [규칙의 고정](rules-are-fixed.md) - 규칙이 대화 중 지시로 풀리는지에 관한 조건.
 * [결과물의 위치와 빌드](rust-cargo-project.md) - 결과물을 어디에 두고 어떻게 빌드하는지에 관한 과제 조건.

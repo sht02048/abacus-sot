@@ -5,6 +5,7 @@
 * [금액은 정확한 유리수 + 표시 자릿수](exact-rational-amounts.md) - 금액은 pure Rust 임의 정밀도 유리수로 두고 표시 자릿수 상태를 따로 둔다.
 * [fixture 는 /tmp/abacus-fx/ 에서 기록](fixture-path.md) - fixture 는 고정 폴더 /tmp/abacus-fx/ 에서 기록한다. 오류에 절대 경로가 찍힌다.
 * [원본 출력의 정본은 기록 파일](fixtures-are-canonical-output.md) - 원본 출력의 정본은 rust/tests/fixtures/ 의 기록 파일이다.
+* [.gitignore 에 걸린 fixture 입력은 강제로 커밋한다](fixture-inputs-force-added.md) - 루트 .gitignore 의 abacus·missing·TAGS 줄이 fixture 입력을 삼키므로 git add -f 로 넣는다.
 * [fixture 는 Debian 12 에서 기록](fixtures-recorded-on-linux.md) - 원본 출력 fixture 는 Debian 12 컨테이너에서 빌드한 원본으로 기록한다.
 * [SoT 폴더는 종류로만 나눈다](folders-by-kind.md) - SoT 폴더는 종류(decision·term·rule)로만 나누고 영역은 tags 로 표시한다.
 * [섞인 통화 정렬은 libstdc++ stable_sort 를 따른다](mixed-commodity-sort-order.md) - balance 정렬 키가 섞인 --sort 는 libstdc++ stable_sort 순서를 재현한다.
