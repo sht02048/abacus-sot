@@ -47,6 +47,8 @@ fn prepend_width(sess: &Session) -> Result<usize> {
 
 /// The command's output stream: `--output FILE`, else the pager, else stdout.
 pub(crate) fn write_output(sess: &Session, text: &str) -> Result<()> {
+    let prefix = sess.output_prefix.take();
+    let text = &(prefix + text);
     if sess.opts.handled("output") {
         let path = sess.opts.value("output");
         if path != "-" {

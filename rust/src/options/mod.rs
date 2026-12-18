@@ -6,6 +6,7 @@
 //! (`Session::option_on`); parsing of argv, environment and init lines in `process.rs`.
 
 pub mod formats;
+mod report;
 mod handlers;
 mod process;
 mod table;
@@ -15,6 +16,7 @@ use std::sync::OnceLock;
 
 use crate::error::{Error, Result};
 
+pub use report::report_options;
 pub use handlers::{BUDGET_BUDGETED, BUDGET_NO_BUDGET, BUDGET_UNBUDGETED, BUDGET_WRAP_VALUES};
 pub use process::{find_option, lookup_expr_option, process_arguments, process_environment, process_option, CLI_SCOPES, JOURNAL_SCOPES, REPL_SCOPES};
 

@@ -80,7 +80,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때(02 이후)
 
-- (04 에서 일부 반영) `--output FILE` 과 pager 는 `report::command::write_output` 이 쓴다(pager 는 원본처럼 공백으로 나눠 셸 없이 실행, 실패하면 `Warning: pager process exited abnormally`). `--options` 출력(global.cc `report_options`)은 아직 없다. 열 폭은 `normalize_options` 가 `date-width`·`payee-width`… 값으로 채운다.
+- (04 에서 일부 반영) `--output FILE` 과 pager 는 `report::command::write_output` 이 쓴다(pager 는 원본처럼 공백으로 나눠 셸 없이 실행, 실패하면 `Warning: pager process exited abnormally`). `--options` 는 `options::report_options`(원본 세 scope 의 출력 순서 표)가 만든 글을 `Session::output_prefix` 에 두고 `write_output` 이 명령 출력 앞에 붙인다(출력이 없는 명령도 `cli::finish_output` 이 찍음). 열 폭은 `normalize_options` 가 `date-width`·`payee-width`… 값으로 채운다.
 - 10: `limit`·`only`·`display`·`period`·`sort`… 는 원본 핸들러대로 합쳐진 문자열이다. `--bold-if`·`--group-by`·`--revalued-total` 은 문자열만 저장한다(원본은 옵션 처리 때 식을 파싱해서 문법 오류가 그때 난다).
 - 명령 구현은 `commands::run_command`(장부 읽기·`normalize_options` 뒤)와 `run_precommand` 에 이름별로 더한다.
 - (30 에서 반영됨) report 스택은 `Session::report_stack`(현재 report 아래쪽 사본들). `push_report`/`pop_report` 는 report 범위 옵션과 `ReportState` 만 되돌린다. 빈 스택 `pop` 은 원본 assert 문구(`msg::POP_EMPTY_STACK`).

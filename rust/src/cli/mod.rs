@@ -95,7 +95,9 @@ fn execute_command(sess: &mut Session, args: Vec<String>, at_repl: bool) -> Resu
     let args = if at_repl { read_command_arguments(sess, args, REPL_SCOPES)? } else { args };
     let Some(verb) = args.first().map(String::as_str) else { return Ok(()) };
     if let Some(pre) = commands::lookup_precommand(verb) {
-        return commands::run_precommand(sess, pre, &args[1..]);
+        start_output(sess);
+        let result = commands::run_precommand(sess, pre, &args[1..]);
+        return finish_output(sess, result);
     }
     if !at_repl {
         sess.journal.use_aux_date = sess.opts.handled("aux-date") && !sess.opts.handled("primary-date");
@@ -105,7 +107,24 @@ fn execute_command(sess: &mut Session, args: Vec<String>, at_repl: bool) -> Resu
     let Some(name) = commands::lookup_command(verb) else {
         return Err(Failure::Error(Error::new(msg::unrecognized_command(verb))));
     };
-    commands::run_command(sess, name, &args[1..])
+    start_output(sess);
+    let result = commands::run_command(sess, name, &args[1..]);
+    finish_output(sess, result)
+}
+
+/// The output stream opens before the command runs; `--options` is written first.
+fn start_output(sess: &Session) {
+    if sess.opts.handled("options") {
+        *sess.output_prefix.borrow_mut() = crate::options::report_options(&sess.opts);
+    }
+}
+
+/// A command that wrote nothing still shows what `--options` put on the stream.
+fn finish_output(sess: &Session, result: Result<(), Failure>) -> Result<(), Failure> {
+    if !sess.output_prefix.borrow().is_empty() {
+        let _ = crate::report::command::write_output(sess, "");
+    }
+    result
 }
 
 /// Runs one command line: ordinary errors are reported and give 1; parse-error counts

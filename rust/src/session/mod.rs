@@ -38,6 +38,8 @@ pub struct Session {
     pub quote_leeway: Option<i64>,
     /// Reports below the current one (the original `report_stack` minus its front).
     pub report_stack: Vec<(Options, ReportState)>,
+    /// Text the command's output stream starts with (`--options`).
+    pub output_prefix: std::cell::RefCell<String>,
 }
 
 impl Session {
@@ -58,6 +60,7 @@ impl Session {
             ignore_diacritics: false,
             quote_leeway: None,
             report_stack: Vec::new(),
+            output_prefix: std::cell::RefCell::new(String::new()),
         };
         s.opts.set_value("price-exp", "24");
         for (name, value) in [
