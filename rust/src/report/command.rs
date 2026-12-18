@@ -45,10 +45,8 @@ fn prepend_width(sess: &Session) -> Result<usize> {
     }
 }
 
+/// The command's output stream: `--output FILE`, else the pager, else stdout.
 pub(crate) fn write_output(sess: &Session, text: &str) -> Result<()> {
-    if text.is_empty() {
-        return Ok(());
-    }
     if sess.opts.handled("output") {
         let path = sess.opts.value("output");
         if path != "-" {
@@ -57,10 +55,42 @@ pub(crate) fn write_output(sess: &Session, text: &str) -> Result<()> {
             return Ok(());
         }
     }
+    if sess.opts.handled("pager") {
+        pipe_to_pager(sess.opts.value("pager"), text);
+        return Ok(());
+    }
+    if text.is_empty() {
+        return Ok(());
+    }
     let mut out = std::io::stdout().lock();
     let _ = out.write_all(text.as_bytes());
     let _ = out.flush();
     Ok(())
+}
+
+/// The original splits the pager on whitespace and `execvp`s it without a shell.
+fn pipe_to_pager(pager: &str, text: &str) {
+    let _ = std::io::stdout().flush();
+    let parts: Vec<&str> = pager.split_whitespace().collect();
+    let ok = match parts.split_first() {
+        Some((prog, args)) => match std::process::Command::new(prog).args(args).stdin(std::process::Stdio::piped()).spawn() {
+            Ok(mut child) => {
+                if let Some(mut stdin) = child.stdin.take() {
+                    let _ = stdin.write_all(text.as_bytes());
+                }
+                child.wait().map(|s| s.success()).unwrap_or(false)
+            }
+            Err(e) => {
+                let msg = e.to_string();
+                eprintln!("execvp: {}", msg.split(" (os error").next().unwrap_or(&msg));
+                false
+            }
+        },
+        None => false,
+    };
+    if !ok {
+        eprintln!("Warning: pager process exited abnormally");
+    }
 }
 
 enum Kind {
