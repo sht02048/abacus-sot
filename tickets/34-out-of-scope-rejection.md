@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 01, 02
 
 # 34 범위 밖 기능(Python·GPG) 거부
@@ -32,3 +32,7 @@ Python·GPG 를 지원하지 않는 원본 빌드와 똑같이 동작한다. 기
 - sot/rules/out-of-scope.md
 - sot/rules/parse-errors-collected.md
 - sot/rules/exit-code-error-count.md
+
+## 메모
+
+- 합격 기준 fixture 는 앞선 티켓(01·02·33)의 구현으로 이미 통과한다. 이 티켓에서 코드 변경은 없다. 맥 원본과 `python`/`import` 지시어(본문 줄, 인자 없는 `import`), `python foo`, `--import`, `--python` 을 비교해 같은 것을 확인했다.
