@@ -2,7 +2,7 @@
 
 진행 방법은 [AGENTS.md](../AGENTS.md) "티켓으로 일하는 법". 순서는 00 → 03 → 01 → 02 → 04 → 나머지, 제출 전 90.
 
-* [00 Rust 프로젝트 뼈대와 fixture 테스트 하네스](00-rust-scaffold-and-harness.md) - 열림, 의존: 없음
+* [00 Rust 프로젝트 뼈대와 fixture 테스트 하네스](00-rust-scaffold-and-harness.md) - 닫힘, 의존: 없음
 * [01 장부 읽기·파싱·오류 보고](01-journal-parsing.md) - 열림, 의존: 03
 * [02 옵션·환경 변수·init 파일·종료 코드](02-options-env-init-exit.md) - 열림, 의존: 01, 03
 * [03 숫자·금액·commodity·가격](03-amounts-commodities-prices.md) - 열림, 의존: 00

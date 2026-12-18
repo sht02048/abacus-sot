@@ -1,4 +1,4 @@
-상태: 열림
+상태: 닫힘
 의존: 없음
 
 # 00 Rust 프로젝트 뼈대와 fixture 테스트 하네스
@@ -21,3 +21,7 @@
 - [sot/decisions/fixture-path.md](../sot/decisions/fixture-path.md)
 - [sot/decisions/exact-rational-amounts.md](../sot/decisions/exact-rational-amounts.md)
 - [sot/rules/rust-cargo-project.md](../sot/rules/rust-cargo-project.md)
+
+## 메모
+- 로컬에는 Rust 1.95.0 만 설치돼 있어 `RUSTUP_TOOLCHAIN=stable` 로 돌린다. rust-toolchain.toml 은 지시대로 1.97.1.
+- 하네스 환경: env 파일이 없으면 TZ=UTC LANG=C HOME=/tmp/abacus-fx-home(빈 폴더)만 넘긴다.
