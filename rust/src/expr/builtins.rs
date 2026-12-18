@@ -476,7 +476,7 @@ fn call_global(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Optio
             other => other,
         },
         "strip" => a0.strip_annotations(),
-        "is_seq" => Value::Bool(matches!(a0, Value::Sequence(_))),
+        "is_seq" => Value::Bool(args.len() > 1 || matches!(a0, Value::Sequence(_))),
         _ => return Err(Error::calc(format!("Unknown identifier '{}'", name))),
     })
 }

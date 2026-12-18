@@ -305,7 +305,7 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
                 _ => Value::Null,
             }
         }
-        "is_seq" => Value::Bool(matches!(args.opt(env, 0, locus)?, Value::Sequence(_))),
+        "is_seq" => Value::Bool(args.len() > 1 || matches!(args.opt(env, 0, locus)?, Value::Sequence(_))),
         "quoted" | "quoted_rfc" => {
             let s = args.get(env, 0, locus)?.to_string();
             let esc = if name == "quoted" { "\\\"" } else { "\"\"" };

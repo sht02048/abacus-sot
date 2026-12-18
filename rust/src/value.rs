@@ -168,7 +168,7 @@ impl Value {
             Value::Balance(b) => b.to_string(),
             Value::String(s) => s.clone(),
             Value::Mask(m) => m.str().to_string(),
-            Value::Sequence(s) => s.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(", "),
+            Value::Sequence(_) => self.print(-1, -1, 0),
             Value::Scope(_) | Value::Expr(_) => String::new(),
         }
     }
