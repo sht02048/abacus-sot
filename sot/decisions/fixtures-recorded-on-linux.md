@@ -17,7 +17,7 @@ tags: [reports, cli]
 
 ## 강제 수단
 
-- fixture 기록 스크립트가 Debian 12 컨테이너 안에서만 돌게 한다(예정).
+- [scripts/record-fixture.sh](../../scripts/record-fixture.sh) 는 Debian 12 컨테이너(scripts/linux/)의 원본으로만 기록한다.
 - fixture 메타데이터에 기록 환경(OS, TZ, COLUMNS 미설정, stdin)을 적는다(예정).
 
 ## 근거
