@@ -1,10 +1,10 @@
 # 티켓
 
-공통 기반(01~04)부터 진행한다. 형식은 [spec-lives-in-tickets](../sot/decisions/spec-lives-in-tickets.md).
+공통 기반은 03 → 01 → 02 → 04 순서로 진행한다. 형식은 [spec-lives-in-tickets](../sot/decisions/spec-lives-in-tickets.md).
 
-* [01 장부 읽기·파싱·오류 보고](01-journal-parsing.md) - 의존: 02, 03
-* [02 옵션·환경 변수·init 파일·종료 코드](02-options-env-init-exit.md) - 의존: 01
-* [03 숫자·금액·commodity·가격](03-amounts-commodities-prices.md) - 의존: 01
+* [01 장부 읽기·파싱·오류 보고](01-journal-parsing.md) - 의존: 03
+* [02 옵션·환경 변수·init 파일·종료 코드](02-options-env-init-exit.md) - 의존: 01, 03
+* [03 숫자·금액·commodity·가격](03-amounts-commodities-prices.md) - 의존: 없음
 * [04-output-format-engine.md](04-output-format-engine.md) - 의존: 01, 02, 03
 * [10-report-query-filter-chain.md](10-report-query-filter-chain.md) - 의존: 01, 02, 03
 * [11-balance.md](11-balance.md) - 의존: 01, 02, 03, 04, 10
@@ -20,6 +20,7 @@
 * [21-emacs-xml.md](21-emacs-xml.md) - 의존: 01, 02, 03, 10
 * [22-select.md](22-select.md) - 의존: 01, 02, 03, 04, 10
 * [23-entry-xact.md](23-entry-xact.md) - 의존: 01, 02, 03, 13
+* [24 convert (CSV → 장부 거래)](24-convert.md) - 의존: 01, 02, 03, 13
 * [30 pre-command (eval·parse·expr·format·period·args·query·template·source·push·pop)](30-pre-commands.md) - 의존: 01, 02, 03, 04
 * [31 디버그 명령(echo·reload)과 디버그 옵션(--debug·--verify·--trace·--verbose)](31-debug-commands-options.md) - 의존: 01, 02
 * [32 REPL(명령 없을 때)과 --script FILE](32-repl-and-script.md) - 의존: 01, 02
