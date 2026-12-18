@@ -6,23 +6,22 @@ use std::collections::BTreeMap;
 
 use crate::amount::Amount;
 use crate::datetime::Date;
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::journal::item::ITEM_GENERATED;
 use crate::journal::post::{POST_MUST_BALANCE, POST_VIRTUAL};
 use crate::journal::account::ACCOUNT_TEMP;
 use crate::journal::{Account, AccountId, ObjRef, Post, PostId, Xact, XactId, XactKind};
-use crate::times::DateInterval;
 use crate::value::Value;
 
 use super::chain::{Ctx, Handler, PostHandler};
 use super::sort::SortOrder;
 use super::{
     add_or_set_value, ACCOUNT_EXT_AUTO_VIRTUALIZE, ACCOUNT_EXT_HAS_NON_VIRTUALS, ACCOUNT_EXT_HAS_UNB_VIRTUALS,
-    POST_EXT_COMPOUND, POST_EXT_HANDLED, POST_EXT_RECEIVED,
+    POST_EXT_COMPOUND, POST_EXT_DIRECT_AMT, POST_EXT_HANDLED, POST_EXT_RECEIVED,
 };
 
 /// A generated transaction (`temporaries_t::create_xact`).
-fn new_xact(cx: &mut Ctx, payee: String, date: Option<Date>) -> XactId {
+pub(super) fn new_xact(cx: &mut Ctx, payee: String, date: Option<Date>) -> XactId {
     let mut xact = Xact::plain();
     xact.kind = XactKind::Plain { code: None, payee };
     xact.item.date = date;
@@ -31,8 +30,39 @@ fn new_xact(cx: &mut Ctx, payee: String, date: Option<Date>) -> XactId {
     cx.journal.xacts.len() - 1
 }
 
+/// A temporary child of the master account at depth 0 (`temporaries_t::create_account`).
+pub(super) fn create_temp_account(cx: &mut Ctx, name: &str) -> AccountId {
+    let master = cx.journal.master;
+    let id = cx.journal.accounts.len();
+    cx.journal.accounts.push(Account {
+        parent: Some(master),
+        name: name.to_string(),
+        fullname: name.to_string(),
+        depth: 0,
+        flags: ACCOUNT_TEMP,
+        ..Account::default()
+    });
+    cx.journal.accounts[master].children.insert(name.to_string(), id);
+    id
+}
+
+/// A temporary account outside the account tree (`temps.create_account(name)` with no
+/// parent), so balance reports never list it.
+pub(super) fn create_detached_account(cx: &mut Ctx, name: &str) -> AccountId {
+    let id = cx.journal.accounts.len();
+    cx.journal.accounts.push(Account {
+        parent: None,
+        name: name.to_string(),
+        fullname: name.to_string(),
+        depth: 0,
+        flags: ACCOUNT_TEMP,
+        ..Account::default()
+    });
+    id
+}
+
 /// Where `handle_value` puts its date: the posting's own date or its value date.
-enum PostDate {
+pub(super) enum PostDate {
     None,
     Actual(Date),
     Value(Date),
@@ -41,13 +71,32 @@ enum PostDate {
 /// `handle_value`: a generated posting carrying `value`, handed to `next`. `force_virtual`
 /// is `Some(must_balance)` when the caller knows the posting is virtual; otherwise the
 /// account's xdata decides.
-fn handle_value(
+pub(super) fn handle_value(
     cx: &mut Ctx,
     value: Value,
     account: AccountId,
     xid: XactId,
     date: PostDate,
     force_virtual: Option<bool>,
+    next: &mut Handler,
+) -> Result<()> {
+    handle_value_with_total(cx, value, account, xid, date, force_virtual, Value::Null, false, true, next)
+}
+
+/// `handle_value` with its `total`, `direct_amount` and `bidir_link` arguments. The
+/// posting always joins its account's postings; `bidir_link` also lists it in the
+/// transaction.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn handle_value_with_total(
+    cx: &mut Ctx,
+    value: Value,
+    account: AccountId,
+    xid: XactId,
+    date: PostDate,
+    force_virtual: Option<bool>,
+    total: Value,
+    direct_amount: bool,
+    bidir_link: bool,
     next: &mut Handler,
 ) -> Result<()> {
     let mut post = Post::new(account);
@@ -88,7 +137,10 @@ fn handle_value(
     };
     let pid = cx.journal.posts.len();
     cx.journal.posts.push(post);
-    cx.journal.xacts[xid].posts.push(pid);
+    cx.journal.accounts[account].posts.push(pid);
+    if bidir_link {
+        cx.journal.xacts[xid].posts.push(pid);
+    }
     cx.report.with_post(pid, |x| {
         match date {
             PostDate::Actual(d) => x.date = Some(d),
@@ -99,171 +151,14 @@ fn handle_value(
             x.compound_value = c;
             x.flags |= POST_EXT_COMPOUND;
         }
+        if !total.is_null() {
+            x.total = total;
+        }
+        if direct_amount {
+            x.flags |= POST_EXT_DIRECT_AMT;
+        }
     });
     next.handle(cx, pid)
-}
-
-struct AcctValue {
-    account: AccountId,
-    value: Value,
-    is_virtual: bool,
-    must_balance: bool,
-}
-
-/// The accumulator of `subtotal_posts`: one value per account (virtual postings kept
-/// apart), reported as one generated transaction.
-#[derive(Default)]
-pub struct Subtotals {
-    component_posts: Vec<PostId>,
-    values: BTreeMap<String, AcctValue>,
-}
-
-impl Subtotals {
-    pub fn add(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        self.component_posts.push(post);
-        let rep = cx.report;
-        let amount = rep.post_amount_expr_value(cx.journal, post)?;
-        let p = &cx.journal.posts[post];
-        let compound = p.amount.clone().map(Value::Amount).unwrap_or(Value::Null);
-        rep.with_post(post, |x| {
-            x.compound_value = compound;
-            x.flags |= POST_EXT_COMPOUND;
-        });
-        let account = p.account;
-        let is_virtual = p.has_flags(POST_VIRTUAL);
-        let must_balance = p.has_flags(POST_MUST_BALANCE);
-        let mut key = cx.journal.fullname(account).to_string();
-        if is_virtual {
-            key.push('\x01');
-        }
-        match self.values.get_mut(&key) {
-            Some(v) => add_or_set_value(&mut v.value, &amount)?,
-            None => {
-                self.values.insert(key, AcctValue { account, value: amount, is_virtual, must_balance });
-            }
-        }
-        rep.with_account(account, |a| {
-            a.flags |= ACCOUNT_EXT_AUTO_VIRTUALIZE;
-            if !is_virtual {
-                a.flags |= ACCOUNT_EXT_HAS_NON_VIRTUALS;
-            } else if !must_balance {
-                a.flags |= ACCOUNT_EXT_HAS_UNB_VIRTUALS;
-            }
-        });
-        Ok(())
-    }
-
-    /// `subtotal_posts::report_subtotal`: dated from the interval when it has both ends,
-    /// otherwise from the component postings.
-    pub fn report(&mut self, cx: &mut Ctx, interval: Option<&DateInterval>, next: &mut Handler) -> Result<()> {
-        if self.component_posts.is_empty() {
-            return Ok(());
-        }
-        let mut range_start = interval.and_then(|i| i.start);
-        let mut range_finish = interval.and_then(|i| i.inclusive_end());
-        if range_start.is_none() || range_finish.is_none() {
-            for &p in &self.component_posts {
-                let date = cx.report.post_date(cx.journal, p);
-                let value_date = cx.report.post_value_date(cx.journal, p);
-                if range_start.is_none_or(|s| date < s) {
-                    range_start = Some(date);
-                }
-                if range_finish.is_none_or(|f| value_date > f) {
-                    range_finish = Some(value_date);
-                }
-            }
-        }
-        self.component_posts.clear();
-        let finish = range_finish.expect("a subtotal has an end");
-        let xid = new_xact(cx, format!("- {}", crate::datetime::printed_date(finish)), range_start);
-        for (_, v) in std::mem::take(&mut self.values) {
-            let force = if v.is_virtual { Some(v.must_balance) } else { None };
-            handle_value(cx, v.value, v.account, xid, PostDate::Value(finish), force, next)?;
-        }
-        Ok(())
-    }
-}
-
-/// `subtotal_posts` (`--subtotal`): everything as one transaction.
-pub struct SubtotalPosts {
-    pub subtotals: Subtotals,
-    pub next: Handler,
-}
-
-impl PostHandler for SubtotalPosts {
-    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        self.subtotals.add(cx, post)
-    }
-
-    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
-        self.subtotals.report(cx, None, &mut self.next)?;
-        self.next.flush(cx)
-    }
-}
-
-/// `interval_posts` (`--period`, `--monthly`, ...): one subtotal per period.
-pub struct IntervalPosts {
-    pub interval: DateInterval,
-    pub all_posts: Vec<PostId>,
-    pub subtotals: Subtotals,
-    pub next: Handler,
-}
-
-impl PostHandler for IntervalPosts {
-    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        if self.interval.duration.is_some() {
-            self.all_posts.push(post);
-        } else {
-            let date = cx.report.post_date(cx.journal, post);
-            if self.interval.find_period(date, false, true)? {
-                self.next.handle(cx, post)?;
-            }
-        }
-        Ok(())
-    }
-
-    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
-        if self.interval.duration.is_none() {
-            return self.next.flush(cx);
-        }
-        let mut posts = std::mem::take(&mut self.all_posts);
-        posts.sort_by_key(|&p| cx.report.post_date(cx.journal, p));
-        let has_begin = match self.interval.begin() {
-            Some(b) => self.interval.find_period(b, false, true)?,
-            None => false,
-        };
-        if !has_begin {
-            if let Some(&first) = posts.first() {
-                let anchor = cx.report.post_date(cx.journal, first);
-                if !self.interval.find_period(anchor, false, true)? {
-                    return Err(Error::new("Failed to find period for interval report"));
-                }
-            }
-        }
-        let mut saw_posts = false;
-        let mut i = 0;
-        while i < posts.len() {
-            let date = cx.report.post_date(cx.journal, posts[i]);
-            if self.interval.within_period(date)? {
-                self.subtotals.add(cx, posts[i])?;
-                i += 1;
-                saw_posts = true;
-            } else {
-                if saw_posts {
-                    self.subtotals.report(cx, Some(&self.interval), &mut self.next)?;
-                    saw_posts = false;
-                }
-                self.interval.increment()?;
-                if self.interval.start.is_none() {
-                    break;
-                }
-            }
-        }
-        if saw_posts {
-            self.subtotals.report(cx, Some(&self.interval), &mut self.next)?;
-        }
-        self.next.flush(cx)
-    }
 }
 
 /// `collapse_posts` (`--collapse`, `--depth N`): each transaction's postings become one
@@ -302,17 +197,7 @@ impl CollapsePosts {
         if let Some(a) = self.total_account {
             return a;
         }
-        let master = cx.journal.master;
-        let id = cx.journal.accounts.len();
-        cx.journal.accounts.push(Account {
-            parent: Some(master),
-            name: "<Total>".to_string(),
-            fullname: "<Total>".to_string(),
-            depth: 0,
-            flags: ACCOUNT_TEMP,
-            ..Account::default()
-        });
-        cx.journal.accounts[master].children.insert("<Total>".to_string(), id);
+        let id = create_temp_account(cx, "<Total>");
         self.total_account = Some(id);
         id
     }

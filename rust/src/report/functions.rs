@@ -4,7 +4,7 @@
 use std::rc::Rc;
 
 use crate::amount::{PRINT_COLORIZE, PRINT_ELIDE_COMMODITY_QUOTES, PRINT_FIT_TO_WIDEST, PRINT_RIGHT_JUSTIFY, PRINT_SHOW_ZEROS};
-use crate::datetime::{self, current_date, current_time};
+use crate::datetime;
 use crate::error::{Error, Result};
 use crate::expr::eval::CallArgs;
 use crate::expr::op::Op;
@@ -155,8 +155,8 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
         return option_value(rep, id);
     }
     Ok(match name {
-        "now" | "value_date" => Value::DateTime(current_time()),
-        "today" | "date" => Value::Date(current_date()),
+        "now" | "value_date" => Value::DateTime(rep.terminus),
+        "today" | "date" => Value::Date(rep.terminus.date()),
         "options" => Value::Scope(Some(ObjRef::Report)),
         "post" => Value::Bool(false),
         "null" => Value::Null,
@@ -327,16 +327,51 @@ pub fn call(env: &mut Env, name: &str, args: &mut CallArgs, locus: &mut Option<R
             other => other,
         },
         "market" => {
-            let v = args.get(env, 0, locus)?;
+            let mut v = args.get(env, 0, locus)?;
             let moment = match args.opt(env, 1, locus)? {
                 Value::DateTime(t) => Some(t),
                 Value::Date(d) => Some(crate::datetime::DateTime::from_date(d)),
                 _ => None,
             };
-            match &v {
-                Value::Amount(a) => a.value(moment, None).map(Value::Amount).unwrap_or(v),
-                Value::Balance(b) => b.value(moment, None).map(Value::Balance).unwrap_or(v),
-                _ => v,
+            if let Value::String(s) = &v {
+                v = Value::Amount(crate::amount::Amount::from_i64(1).with_commodity(Some(crate::pool::find_or_create(s))));
+            }
+            let target = match args.opt(env, 2, locus)? {
+                Value::Null => String::new(),
+                t => t.to_string(),
+            };
+            let convert = |e: &Value| -> Result<Value> {
+                if target.is_empty() {
+                    e.market_value(moment, None)
+                } else {
+                    e.exchange_commodities(&target, false, moment)
+                }
+            };
+            if let Value::Sequence(items) = &v {
+                let mut out = Vec::new();
+                for e in items {
+                    let r = convert(e)?;
+                    out.push(if r.is_null() && !matches!(e, Value::Integer(_)) { e.clone() } else { r });
+                }
+                return Ok(Value::Sequence(out));
+            }
+            let mut result = convert(&v)?;
+            if result.is_null() && !target.is_empty() {
+                if let Value::Amount(a) = &v {
+                    if let Some(price) = a.annotation().and_then(|ann| ann.price.clone()) {
+                        if let Some(t) = crate::pool::find(&target) {
+                            if price.commodity_or_null().referent() == t.referent() {
+                                let stripped = a.strip_annotations(&crate::annotate::KeepDetails::default());
+                                result = Value::Amount(price.times(&stripped.number()));
+                            }
+                        }
+                    }
+                }
+            }
+            if result.is_null() {
+                v
+            } else {
+                result
             }
         }
         "percent" => {

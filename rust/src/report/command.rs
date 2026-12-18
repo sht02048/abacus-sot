@@ -97,7 +97,8 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
 
     let mut out = String::new();
     let result = {
-        let report = Report::new(&sess.opts);
+        let mut report = Report::new(&sess.opts);
+        report.terminus = sess.report.terminus;
         let mut cx = Ctx { journal: &mut sess.journal, report: &report, out: &mut out };
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),

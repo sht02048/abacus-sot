@@ -14,8 +14,11 @@ pub mod functions;
 pub mod lists;
 pub mod posts;
 pub mod print;
+pub mod revalue;
 pub mod scoped;
 pub mod sort;
+pub mod subtotal;
+pub mod transfer;
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -74,6 +77,8 @@ pub struct AccountX {
 
 pub struct Report<'s> {
     pub opts: &'s Options,
+    /// Valuation moment: `--now`, or the day before `--end`.
+    pub terminus: crate::datetime::DateTime,
     posts: RefCell<HashMap<PostId, PostX>>,
     accounts: RefCell<HashMap<AccountId, AccountX>>,
     exprs: RefCell<HashMap<String, Expr>>,
@@ -93,6 +98,7 @@ impl<'s> Report<'s> {
     pub fn new(opts: &'s Options) -> Report<'s> {
         Report {
             opts,
+            terminus: crate::datetime::current_time(),
             posts: RefCell::new(HashMap::new()),
             accounts: RefCell::new(HashMap::new()),
             exprs: RefCell::new(HashMap::new()),
@@ -145,7 +151,7 @@ impl<'s> Report<'s> {
 
     /// `display_value`: annotations stripped, and unreduced unless `--base`/`-X`.
     pub fn display_value(&self, v: &Value) -> Value {
-        let stripped = v.strip_annotations();
+        let stripped = v.strip_annotations_keeping(&self.what_to_keep());
         if self.handled("base") || self.handled("exchange") {
             stripped
         } else {
@@ -223,7 +229,14 @@ impl<'s> Report<'s> {
 pub fn unreduced(v: &Value) -> Value {
     match v {
         Value::Amount(a) => Value::Amount(a.unreduced()),
-        Value::Balance(b) => Value::Balance(b.map(|a| a.unreduced())),
+        Value::Balance(b) => {
+            // Rebuilt by addition, as the original does, so zero entries drop out.
+            let mut t = crate::balance::Balance::new();
+            for a in b.amounts() {
+                t.add_amount(&a.unreduced()).expect("same commodity");
+            }
+            Value::Balance(t)
+        }
         Value::Sequence(s) => Value::Sequence(s.iter().map(unreduced).collect()),
         other => other.clone(),
     }

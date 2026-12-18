@@ -3,7 +3,7 @@ use std::rc::Rc;
 use crate::datetime::{current_date, current_time};
 use crate::error::{Error, Result};
 use crate::journal::item::{Item, State, ITEM_GENERATED};
-use crate::journal::post::{POST_CALCULATED, POST_MUST_BALANCE, POST_VIRTUAL};
+use crate::journal::post::{POST_CALCULATED, POST_COST_CALCULATED, POST_MUST_BALANCE, POST_VIRTUAL};
 use crate::journal::{AccountId, Journal, ObjRef};
 use crate::value::{add_or_set, Value};
 
@@ -13,7 +13,7 @@ use super::op::{Func, Op};
 const POST_NAMES: &[&str] = &[
     "a", "amount", "account", "account_base", "any", "all", "b", "code", "cost", "calculated", "commodity", "d",
     "date", "depth", "has_cost", "note", "p", "payee", "post", "price", "real", "virtual", "xact", "generated",
-    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date",
+    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date", "use_direct_amount",
 ];
 const XACT_NAMES: &[&str] = &["p", "payee", "code", "magnitude", "any", "all", "d", "date", "note"];
 const ITEM_NAMES: &[&str] = &[
@@ -24,7 +24,7 @@ const ITEM_NAMES: &[&str] = &[
 const ACCOUNT_NAMES: &[&str] = &[
     "amount", "account", "account_base", "depth", "has_tag", "has_meta", "meta", "tag", "note", "parent", "total",
     "count", "subcount", "is_account", "depth_spacer", "depth_parent", "partial_account", "has_children_to_display",
-    "display_parent",
+    "display_parent", "use_direct_amount",
 ];
 const GLOBAL_NAMES: &[&str] = &[
     "account", "min", "max", "abs", "now", "today", "str", "int", "quantity", "roundto", "floor", "ceiling",
@@ -216,14 +216,21 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
             let post = &j.posts[pid];
             Ok(match name {
                 "a" | "amount" => post.amount.clone().map(Value::Amount).unwrap_or(Value::Integer(0)),
-                "b" | "cost" => match post.cost.as_ref().or(post.amount.as_ref()) {
-                    Some(a) => Value::Amount(a.clone()),
-                    None => Value::Integer(0),
-                },
+                "b" | "cost" => post_cost(post),
                 "has_cost" => Value::Bool(post.cost.is_some()),
-                "price" => match (&post.cost, &post.amount) {
-                    (Some(c), Some(a)) if !a.is_realzero() => Value::Amount(c.divided_by(a)?.abs()),
-                    _ => Value::Integer(0),
+                "price" => match &post.amount {
+                    None => Value::Integer(0),
+                    Some(a) => match a.annotation().filter(|ann| ann.price.is_some()) {
+                        Some(ann) => {
+                            let calculated = ann.has_flags(crate::annotate::PRICE_CALCULATED);
+                            match (&post.given_cost, &post.cost) {
+                                (Some(g), _) if !calculated => Value::Amount(g.clone()),
+                                (_, Some(c)) if calculated => Value::Amount(c.clone()),
+                                _ => a.price().map(Value::Amount).unwrap_or(Value::Integer(0)),
+                            }
+                        }
+                        None => post_cost(post),
+                    },
                 },
                 "account" => {
                     if args.is_empty() {
@@ -334,10 +341,28 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
                 "parent" => Value::Scope(a.parent.map(ObjRef::Account)),
                 "count" | "subcount" => Value::Integer(a.posts.len() as i64),
                 "is_account" => Value::Bool(true),
+                "use_direct_amount" => Value::Bool(false),
                 _ => Value::Null,
             })
         }
         ObjRef::Report => Ok(Value::Null),
+    }
+}
+
+/// `get_cost`: the cost, or for a posting without one its lot price times the amount,
+/// else the amount.
+fn post_cost(post: &crate::journal::Post) -> Value {
+    match (&post.cost, &post.amount) {
+        (Some(c), Some(a))
+            if post.has_flags(POST_COST_CALCULATED)
+                && a.annotation().is_some_and(|ann| ann.price.is_some())
+                && c.commodity_or_null().referent() == a.commodity_or_null().referent() =>
+        {
+            a.price().map(Value::Amount).unwrap_or(Value::Integer(0))
+        }
+        (Some(c), _) => Value::Amount(c.clone()),
+        (None, None) => Value::Integer(0),
+        (None, Some(a)) => Value::Amount(a.price().unwrap_or_else(|| a.clone())),
     }
 }
 

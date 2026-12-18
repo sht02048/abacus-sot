@@ -12,7 +12,7 @@ use crate::journal::post::{POST_MUST_BALANCE, POST_VIRTUAL};
 use crate::journal::{AccountId, Journal, ObjRef, PostId};
 use crate::value::Value;
 
-use super::{Report, ACCOUNT_EXT_TO_DISPLAY, POST_EXT_COMPOUND, POST_EXT_PAYEE_CHANGED, POST_EXT_VISITED};
+use super::{Report, ACCOUNT_EXT_TO_DISPLAY, POST_EXT_COMPOUND, POST_EXT_DIRECT_AMT, POST_EXT_PAYEE_CHANGED, POST_EXT_VISITED};
 
 /// `None` lets the plain journal function answer.
 pub fn call(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: &mut Option<Rc<Op>>) -> Result<Option<Value>> {
@@ -39,6 +39,14 @@ fn post_fn(
     let amount = || j.posts[p].amount.clone().map(Value::Amount).unwrap_or(Value::Integer(0));
     Ok(Some(match name {
         "a" | "amount" if x.flags & POST_EXT_COMPOUND != 0 => x.compound_value,
+        "b" | "cost" if j.posts[p].cost.is_none() && x.flags & POST_EXT_COMPOUND != 0 => x.compound_value,
+        "price"
+            if j.posts[p].cost.is_none()
+                && x.flags & POST_EXT_COMPOUND != 0
+                && j.posts[p].amount.as_ref().is_some_and(|a| a.annotation().is_none_or(|ann| ann.price.is_none())) =>
+        {
+            x.compound_value
+        }
         "total" | "O" => {
             if has_x && !x.total.is_null() {
                 x.total
@@ -48,6 +56,7 @@ fn post_fn(
         }
         "count" | "index" | "n" | "N" => Value::Integer(if has_x { x.count as i64 } else { 1 }),
         "payee_changed" => Value::Bool(x.flags & POST_EXT_PAYEE_CHANGED != 0),
+        "use_direct_amount" => Value::Bool(x.flags & POST_EXT_DIRECT_AMT != 0),
         "value_date" => Value::Date(rep.post_value_date(j, p)),
         "d" | "date" => Value::Date(rep.post_date(j, p)),
         "display_account" => {

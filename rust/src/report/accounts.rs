@@ -229,7 +229,7 @@ fn push_sorted_accounts(cx: &Ctx, order: &mut SortOrder<AccountId>, a: AccountId
 /// hands every account (depth first, by name or by `--sort`) to `format_accounts`.
 pub fn accounts_report(cx: &mut Ctx, mut handler: FormatAccounts) -> Result<()> {
     let base = chain::chain_post_handlers(Box::new(IgnorePosts), cx.report, true)?;
-    let mut chain = chain::chain_pre_post_handlers(base, cx.report);
+    let mut chain = chain::chain_pre_post_handlers(base, cx.report)?;
     chain::pass_down_posts(cx, &mut chain)?;
 
     let mut accounts = Vec::new();

@@ -12,9 +12,10 @@ use crate::session::lexical_cast_int;
 use crate::times::DateInterval;
 use crate::value::Value;
 
-use super::filters::{
-    CollapsePosts, IntervalPosts, RelatedPosts, SortPosts, SortXacts, SubtotalPosts, Subtotals, TruncateXacts,
-};
+use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
+use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
+use super::subtotal::{ByPayeePosts, DayOfWeekPosts, IntervalPosts, SubtotalPosts, Subtotals};
+use super::transfer::{Element, TransferDetails};
 use super::{add_or_set_value, Report, ACCOUNT_EXT_VISITED, POST_EXT_DISPLAY_TOTAL_CACHED, POST_EXT_MATCHES, POST_EXT_VISITED};
 
 /// What every handler works with: the journal (generated postings are added to its
@@ -66,6 +67,10 @@ impl PostHandler for FilterPosts {
 pub struct CalcPosts {
     calc_running_total: bool,
     maintain_stripped_total: bool,
+    /// `--average` over periods: each generated posting continues its own account's
+    /// running total.
+    period_average: bool,
+    account_period_totals: std::collections::HashMap<crate::journal::AccountId, Value>,
     last_post: Option<PostId>,
     next: Handler,
 }
@@ -82,12 +87,21 @@ impl PostHandler for CalcPosts {
         let account = cx.journal.posts[post].account;
         let calc_running = self.calc_running_total;
         let maintain = self.maintain_stripped_total;
-        rep.with_post(post, |x| -> Result<()> {
+        let keep = rep.what_to_keep();
+        let per_account = self.period_average && generated;
+        let account_total = if per_account { self.account_period_totals.get(&account).cloned() } else { None };
+        let total = rep.with_post(post, |x| -> Result<Value> {
             match &last {
                 Some(l) => {
                     x.count = if same_group { l.count } else { l.count + 1 };
                     if calc_running {
-                        x.total = l.total.clone();
+                        if per_account {
+                            if let Some(t) = &account_total {
+                                x.total = t.clone();
+                            }
+                        } else {
+                            x.total = l.total.clone();
+                        }
                     }
                 }
                 None => x.count = 1,
@@ -101,12 +115,15 @@ impl PostHandler for CalcPosts {
                     if let Some(l) = last.as_ref().filter(|l| l.flags & POST_EXT_DISPLAY_TOTAL_CACHED != 0) {
                         x.display_total = l.display_total.clone();
                     }
-                    add_or_set_value(&mut x.display_total, &visited.strip_annotations())?;
+                    add_or_set_value(&mut x.display_total, &visited.strip_annotations_keeping(&keep))?;
                     x.flags |= POST_EXT_DISPLAY_TOTAL_CACHED;
                 }
             }
-            Ok(())
+            Ok(x.total.clone())
         })?;
+        if calc_running && per_account {
+            self.account_period_totals.insert(account, total);
+        }
         rep.with_account(account, |a| a.flags |= ACCOUNT_EXT_VISITED);
         self.next.handle(cx, post)?;
         self.last_post = Some(post);
@@ -118,17 +135,91 @@ impl PostHandler for CalcPosts {
     }
 }
 
-/// `display_filter_posts` without the rounding adjustments: drops postings whose display
-/// amount is zero unless `--empty`.
+/// `display_filter_posts`: drops postings whose display amount is zero unless `--empty`,
+/// and with `show_rounding` adds an `<Adjustment>` posting wherever display rounding made
+/// the running total drift from the sum of the shown amounts.
 pub struct DisplayFilterPosts {
+    show_rounding: bool,
+    incremental: bool,
+    last_display_total: Value,
+    last_stripped_display_total: Value,
+    has_stripped_cache: bool,
+    accounts: SharedAccounts,
     next: Handler,
+}
+
+impl DisplayFilterPosts {
+    fn output_rounding(&mut self, cx: &mut Ctx, post: PostId) -> Result<bool> {
+        let (rounding_account, revalued_account) = shared_accounts(cx, &self.accounts);
+        let rep = cx.report;
+        let keep = rep.what_to_keep();
+        let account = cx.journal.posts[post].account;
+        let mut new_display_total = Value::Null;
+        if self.show_rounding {
+            let x = rep.post(post);
+            if self.has_stripped_cache
+                && self.incremental
+                && account != revalued_account
+                && rep.has_post_xdata(post)
+                && x.flags & POST_EXT_VISITED != 0
+                && !x.visited_value.is_null()
+            {
+                new_display_total = self.last_stripped_display_total.clone();
+                add_or_set_value(&mut new_display_total, &x.visited_value.strip_annotations_keeping(&keep))?;
+            } else {
+                let expr = rep.option_expr("display-total")?;
+                new_display_total = eval_post(cx, &expr, post)?.strip_annotations_keeping(&keep);
+            }
+        }
+        if account == revalued_account {
+            if self.show_rounding {
+                self.last_display_total = new_display_total;
+            }
+            self.has_stripped_cache = false;
+            return Ok(true);
+        }
+        let expr = rep.option_expr("display-amount")?;
+        let repriced_amount = eval_post(cx, &expr, post)?.strip_annotations_keeping(&keep);
+        if !repriced_amount.to_boolean()? {
+            return Ok(rep.handled("empty"));
+        }
+        if !self.last_display_total.is_null() {
+            let precise = new_display_total.display_rounded()?.sub(&repriced_amount.display_rounded()?)?;
+            let diff = precise.sub(&self.last_display_total)?;
+            if diff.to_boolean()? {
+                let xid = cx.journal.posts[post].xact.expect("posting in a transaction");
+                handle_value_with_total(
+                    cx,
+                    diff,
+                    rounding_account,
+                    xid,
+                    PostDate::None,
+                    None,
+                    precise,
+                    true,
+                    false,
+                    &mut self.next,
+                )?;
+            }
+        }
+        if self.show_rounding {
+            self.last_display_total = new_display_total.clone();
+            self.last_stripped_display_total = new_display_total.clone();
+            self.has_stripped_cache = true;
+            if rep.has_post_xdata(post) {
+                rep.with_post(post, |x| {
+                    x.display_total = new_display_total;
+                    x.flags |= POST_EXT_DISPLAY_TOTAL_CACHED;
+                });
+            }
+        }
+        Ok(true)
+    }
 }
 
 impl PostHandler for DisplayFilterPosts {
     fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
-        let expr = cx.report.option_expr("display-amount")?;
-        let shown = eval_post(cx, &expr, post)?.strip_annotations().to_boolean()?;
-        if shown || cx.report.handled("empty") {
+        if self.output_rounding(cx, post)? {
             self.next.handle(cx, post)?;
         }
         Ok(())
@@ -139,10 +230,17 @@ impl PostHandler for DisplayFilterPosts {
     }
 }
 
+/// `report_t::total_is_running_total`: `--total` untouched except by `--flat`.
+fn total_is_running_total(report: &Report) -> bool {
+    let total = report.opts.expr("total");
+    total.base_expr == "total" && total.exprs.iter().all(|e| e == crate::options::formats::FLAT_TOTAL_EXPR)
+}
+
 /// Builds the inner chain (`chain_post_handlers`) in front of `base`. Handlers are added
 /// from the output inward, so postings meet them in the reverse of this order.
 pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: bool) -> Result<Handler> {
     let mut handler = base;
+    let accounts = SharedAccounts::default();
     if report.handled("forecast-while") {
         handler = Box::new(FilterPosts { option: "forecast-while", next: handler });
     }
@@ -159,21 +257,50 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
         if report.handled("only") {
             handler = Box::new(FilterPosts { option: "only", next: handler });
         }
-        handler = Box::new(DisplayFilterPosts { next: handler });
+        let display_total = report.opts.expr("display-total");
+        let display_amount = report.opts.expr("display-amount");
+        let amount = report.opts.expr("amount");
+        let running = display_total.exprs.is_empty()
+            && display_total.base_expr == "total_expr"
+            && total_is_running_total(report);
+        let default_exprs = running
+            && display_amount.exprs.is_empty()
+            && display_amount.base_expr == "amount_expr"
+            && amount.exprs.is_empty()
+            && amount.base_expr == "amount";
+        handler = Box::new(DisplayFilterPosts {
+            show_rounding: !report.handled("no-rounding")
+                && (report.handled("revalued") || (!report.handled("base") && default_exprs)),
+            incremental: running && !report.what_to_keep().keep_all(),
+            last_display_total: Value::Null,
+            last_stripped_display_total: Value::Null,
+            has_stripped_cache: false,
+            accounts: accounts.clone(),
+            next: handler,
+        });
     }
     if for_accounts_report && report.handled("only") {
         handler = Box::new(FilterPosts { option: "only", next: handler });
     }
+    // Balance reports revalue only under --unrealized, which is not ported yet.
+    if report.handled("revalued") && !for_accounts_report {
+        handler = Box::new(ChangedValuePosts::new(accounts.clone(), handler));
+    }
     let calc_running = !for_accounts_report;
     let display_total = report.opts.expr("display-total");
-    let total = report.opts.expr("total");
     let maintain = calc_running
         && display_total.exprs.is_empty()
         && display_total.base_expr == "total_expr"
-        && total.base_expr == "total"
-        && total.exprs.iter().all(|e| e == crate::options::formats::FLAT_TOTAL_EXPR)
+        && total_is_running_total(report)
         && !report.what_to_keep().keep_all();
-    handler = Box::new(CalcPosts { calc_running_total: calc_running, maintain_stripped_total: maintain, last_post: None, next: handler });
+    handler = Box::new(CalcPosts {
+        calc_running_total: calc_running,
+        maintain_stripped_total: maintain,
+        period_average: report.handled("average") && !report.handled("collapse") && !report.handled("depth"),
+        account_period_totals: Default::default(),
+        last_post: None,
+        next: handler,
+    });
 
     if !for_accounts_report {
         let sort_xacts = report.opts.value("sort-xacts");
@@ -201,9 +328,32 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
             handler = Box::new(SubtotalPosts { subtotals: Subtotals::default(), next: handler });
         }
     }
+    if report.handled("dow") {
+        handler = Box::new(DayOfWeekPosts::new(handler));
+    } else if report.handled("by-payee") {
+        handler = Box::new(ByPayeePosts::new(handler));
+    }
     if report.handled("period") {
-        let interval = DateInterval::parse(report.opts.value("period"))?;
-        handler = Box::new(IntervalPosts { interval, all_posts: Vec::new(), subtotals: Subtotals::default(), next: handler });
+        let mut posts = IntervalPosts::new(DateInterval::parse(report.opts.value("period"))?, handler);
+        if report.handled("begin") && posts.interval.begin().is_none() {
+            posts.begin_of_report = DateInterval::parse(report.opts.str("begin")?)?.begin();
+        }
+        if report.handled("end") && posts.interval.end().is_none() && report.handled("empty") && !report.handled("average") {
+            posts.end_of_report = DateInterval::parse(report.opts.str("end")?)?.begin();
+        }
+        posts.exact = report.handled("exact");
+        posts.generate_empty = report.handled("empty");
+        posts.align = report.handled("align-intervals");
+        handler = Box::new(posts);
+    }
+    if report.handled("date") {
+        handler = Box::new(TransferDetails::new(Element::Date, report.opts.str("date")?, handler)?);
+    }
+    if report.handled("account") {
+        handler = Box::new(TransferDetails::new(Element::Account, report.opts.str("account")?, handler)?);
+    }
+    if report.handled("payee") {
+        handler = Box::new(TransferDetails::new(Element::Payee, report.opts.str("payee")?, handler)?);
     }
     if report.handled("related") {
         handler = Box::new(RelatedPosts::new(report.handled("related-all"), handler));
@@ -212,12 +362,18 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
 }
 
 /// Builds the outer chain (`chain_pre_post_handlers`): the `--limit` predicate.
-pub fn chain_pre_post_handlers(base: Handler, report: &Report) -> Handler {
-    if report.handled("limit") {
-        Box::new(FilterPosts { option: "limit", next: base })
-    } else {
-        base
+pub fn chain_pre_post_handlers(base: Handler, report: &Report) -> Result<Handler> {
+    let mut handler = base;
+    if report.handled("pivot-only") && !report.handled("account") {
+        handler = Box::new(TransferDetails::pivot(Element::AccountReplace, report.opts.str("pivot-only")?, handler)?);
     }
+    if report.handled("limit") {
+        handler = Box::new(FilterPosts { option: "limit", next: handler });
+    }
+    if report.handled("pivot") && !report.handled("account") {
+        handler = Box::new(TransferDetails::pivot(Element::Account, report.opts.str("pivot")?, handler)?);
+    }
+    Ok(handler)
 }
 
 /// `pass_down_posts` over every posting of every transaction, then the final flush.
@@ -238,13 +394,13 @@ pub fn pass_down_posts(cx: &mut Ctx, handler: &mut Handler) -> Result<()> {
 /// `report_t::posts_report`.
 pub fn posts_report(cx: &mut Ctx, base: Handler) -> Result<()> {
     let handler = chain_post_handlers(base, cx.report, false)?;
-    let mut handler = chain_pre_post_handlers(handler, cx.report);
+    let mut handler = chain_pre_post_handlers(handler, cx.report)?;
     pass_down_posts(cx, &mut handler)
 }
 
 /// `report_t::posts_report_quick`: only the outer chain, for the listing commands.
 pub fn posts_report_quick(cx: &mut Ctx, base: Handler) -> Result<()> {
-    let mut handler = chain_pre_post_handlers(base, cx.report);
+    let mut handler = chain_pre_post_handlers(base, cx.report)?;
     pass_down_posts(cx, &mut handler)
 }
 

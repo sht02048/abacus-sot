@@ -1,0 +1,151 @@
+//! `transfer_details` (`--date`, `--account`, `--payee`, `--pivot`, `--pivot-only`): each
+//! posting is copied into a copy of its transaction and one detail of the copy is
+//! replaced by an expression's value.
+
+use crate::datetime::Date;
+use crate::error::{add_error_context, Error, Result};
+use crate::expr::Expr;
+use crate::journal::account::ACCOUNT_TEMP;
+use crate::journal::item::ITEM_TEMP;
+use crate::journal::xact::XactKind;
+use crate::journal::{AccountId, ObjRef, PostId};
+use crate::value::Value;
+
+use super::chain::{Ctx, Handler, PostHandler};
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Element {
+    Date,
+    Account,
+    AccountReplace,
+    Payee,
+}
+
+pub struct TransferDetails {
+    which: Element,
+    expr: Expr,
+    next: Handler,
+}
+
+impl TransferDetails {
+    pub fn new(which: Element, text: &str, next: Handler) -> Result<TransferDetails> {
+        Ok(TransferDetails { which, expr: Expr::parse(text)?, next })
+    }
+
+    /// `--pivot TAG`: `"TAG:" + tag("TAG")`.
+    pub fn pivot(which: Element, tag: &str, next: Handler) -> Result<TransferDetails> {
+        Self::new(which, &format!("\"{0}:\" + tag(\"{0}\")", tag), next)
+    }
+}
+
+fn value_to_date(v: &Value) -> Result<Date> {
+    match v {
+        Value::Date(d) => Ok(*d),
+        Value::DateTime(t) => Ok(t.date()),
+        Value::String(s) => crate::datetime::parse_date(s).map_err(Error::new),
+        _ => {
+            add_error_context(&format!("While converting {}:", v.to_string()));
+            Err(Error::new(format!("Cannot convert {} to a date", v.label())))
+        }
+    }
+}
+
+/// `create_temp_account_from_path`: the first segment is found or made (temporary)
+/// below the master account, the rest below it.
+fn temp_account_from_path(cx: &mut Ctx, path: &str) -> Result<AccountId> {
+    let master = cx.journal.master;
+    let mut account: Option<AccountId> = None;
+    for name in path.split(':') {
+        account = Some(match account {
+            Some(a) => cx.journal.find_account_from(a, name, true)?.expect("auto-created"),
+            None => match cx.journal.find_account_from(master, name, false)? {
+                Some(a) => a,
+                None => {
+                    let a = cx.journal.find_account_from(master, name, true)?.expect("auto-created");
+                    cx.journal.accounts[a].flags |= ACCOUNT_TEMP;
+                    a
+                }
+            },
+        });
+    }
+    Ok(account.expect("a path has a segment"))
+}
+
+impl TransferDetails {
+    fn calc(&self, cx: &Ctx, expr: &Expr, post: PostId) -> Result<Value> {
+        let mut env = cx.report.env(cx.journal);
+        env.push_obj(ObjRef::Post(post));
+        expr.calc(&mut env)
+    }
+}
+
+impl PostHandler for TransferDetails {
+    fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
+        let orig_xact = cx.journal.posts[post].xact.expect("posting in a transaction");
+        let mut xact = cx.journal.xacts[orig_xact].clone();
+        xact.item.flags |= ITEM_TEMP;
+        xact.item.date = Some(cx.report.post_date(cx.journal, post));
+        let xid = cx.journal.xacts.len();
+        cx.journal.xacts.push(xact);
+
+        let mut temp = cx.journal.posts[post].clone();
+        temp.xact = Some(xid);
+        temp.item.flags |= ITEM_TEMP;
+        let account = temp.account;
+        let tid = cx.journal.posts.len();
+        cx.journal.posts.push(temp);
+        cx.journal.xacts[xid].posts.push(tid);
+        cx.journal.accounts[account].posts.push(tid);
+        if cx.report.has_post_xdata(post) {
+            let x = cx.report.post(post);
+            cx.report.with_post(tid, |t| *t = x);
+        }
+
+        let substitute = self.calc(cx, &self.expr, tid)?;
+        if !substitute.is_null() {
+            match self.which {
+                Element::Date => cx.journal.posts[tid].item.date = Some(value_to_date(&substitute)?),
+                Element::Account | Element::AccountReplace => {
+                    let mut name = substitute.to_string();
+                    if let Some(prop) = name.strip_suffix(':').filter(|_| !name.is_empty()) {
+                        let prop = prop.to_string();
+                        let found = Expr::parse(&prop).and_then(|e| self.calc(cx, &e, tid));
+                        crate::error::error_context();
+                        if let Ok(v) = found {
+                            if !v.is_null() {
+                                let s = v.to_string();
+                                if !s.is_empty() {
+                                    name = format!("{}:{}", prop, s);
+                                }
+                            }
+                        }
+                    }
+                    if !name.is_empty() && !name.ends_with(':') {
+                        let prev = cx.journal.posts[tid].account;
+                        cx.journal.accounts[prev].posts.retain(|&p| p != tid);
+                        if self.which == Element::Account {
+                            name = format!("{}:{}", name, cx.journal.fullname(prev));
+                        }
+                        let new_account = temp_account_from_path(cx, &name)?;
+                        cx.journal.posts[tid].account = new_account;
+                        cx.journal.accounts[new_account].posts.push(tid);
+                        let flags = cx.journal.accounts[prev].flags;
+                        cx.journal.accounts[new_account].flags |= flags;
+                        let prev_x = cx.report.account(prev).flags;
+                        cx.report.with_account(new_account, |a| a.flags |= prev_x);
+                    }
+                }
+                Element::Payee => {
+                    if let XactKind::Plain { payee, .. } = &mut cx.journal.xacts[xid].kind {
+                        *payee = substitute.to_string();
+                    }
+                }
+            }
+        }
+        self.next.handle(cx, tid)
+    }
+
+    fn flush(&mut self, cx: &mut Ctx) -> Result<()> {
+        self.next.flush(cx)
+    }
+}

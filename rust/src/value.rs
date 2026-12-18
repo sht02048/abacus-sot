@@ -270,7 +270,27 @@ impl Value {
     }
 
     pub fn sub(&self, o: &Value) -> Result<Value> {
-        self.arith(o, '-')
+        let r = self.arith(o, '-')?;
+        let numeric = |v: &Value| matches!(v, Value::Integer(_) | Value::Amount(_) | Value::Balance(_));
+        if numeric(self) && numeric(o) && !matches!((self, o), (Value::Integer(_), Value::Integer(_))) {
+            return Ok(r.simplified());
+        }
+        Ok(r)
+    }
+
+    /// `value_t::in_place_simplify`: a real zero becomes the integer 0, a one-commodity
+    /// balance its amount.
+    pub fn simplified(self) -> Value {
+        if self.is_null() {
+            return self;
+        }
+        if self.is_realzero() {
+            return Value::Integer(0);
+        }
+        match self {
+            Value::Balance(b) if b.len() == 1 => Value::Amount(b.amounts().next().unwrap().clone()),
+            other => other,
+        }
     }
 
     fn arith(&self, o: &Value, op: char) -> Result<Value> {
@@ -312,7 +332,9 @@ impl Value {
             (Value::Integer(_) | Value::Amount(_), Value::Integer(_) | Value::Amount(_)) => {
                 let l = self.to_amount()?;
                 let r = o.to_amount()?;
-                if l.commodity() == r.commodity() {
+                // The original subtracts an amount from an integer as plain amounts, so
+                // the result keeps the integer's lack of commodity.
+                if l.commodity() == r.commodity() || (op == '-' && matches!(self, Value::Integer(_))) {
                     let mut x = l;
                     if op == '+' {
                         x.add(&r).map_err(amt_err)?;
@@ -337,7 +359,12 @@ impl Value {
             }
             (Value::Balance(l), Value::Integer(_) | Value::Amount(_)) => {
                 let mut b = l.clone();
-                b.add_amount(&signed(&o.to_amount()?)).map_err(amt_err)?;
+                let r = o.to_amount()?;
+                if op == '+' {
+                    b.add_amount(&r).map_err(amt_err)?;
+                } else {
+                    b.sub_amount(&r).map_err(amt_err)?;
+                }
                 Ok(Value::Balance(b))
             }
             (Value::Sequence(a), Value::Sequence(b)) => {
@@ -530,12 +557,115 @@ impl Value {
     }
 
     pub fn strip_annotations(&self) -> Value {
-        let keep = crate::annotate::KeepDetails::default();
+        self.strip_annotations_keeping(&crate::annotate::KeepDetails::default())
+    }
+
+    pub fn strip_annotations_keeping(&self, keep: &crate::annotate::KeepDetails) -> Value {
         match self {
-            Value::Amount(a) => Value::Amount(a.strip_annotations(&keep)),
-            Value::Balance(b) => Value::Balance(b.strip_annotations(&keep)),
+            Value::Amount(a) => Value::Amount(a.strip_annotations(keep)),
+            Value::Balance(b) => Value::Balance(b.strip_annotations(keep)),
+            Value::Sequence(s) => Value::Sequence(s.iter().map(|v| v.strip_annotations_keeping(keep)).collect()),
             other => other.clone(),
         }
+    }
+
+    /// `value_t::value`: market value at `moment`, `Null` when nothing could be priced.
+    pub fn market_value(&self, moment: Option<DateTime>, in_terms_of: Option<&crate::commodity::Commodity>) -> Result<Value> {
+        Ok(match self {
+            Value::Null | Value::Integer(_) => Value::Null,
+            Value::Amount(a) => a.value(moment, in_terms_of).map(Value::Amount).unwrap_or(Value::Null),
+            Value::Balance(b) if b.is_empty() => self.clone(),
+            Value::Balance(b) => b.value(moment, in_terms_of).map(Value::Balance).unwrap_or(Value::Null),
+            Value::Sequence(s) => {
+                Value::Sequence(s.iter().map(|v| v.market_value(moment, in_terms_of)).collect::<Result<_>>()?)
+            }
+            _ => {
+                add_error_context(&format!("While finding valuation of {}:", self.dump(false)));
+                return Err(Error::new(format!("Cannot find the value of {}", self.label())));
+            }
+        })
+    }
+
+    /// `value_t::exchange_commodities`: `-X` targets `A,B`, `A:B` (only A into B), `A!`
+    /// (convert even amounts already in a target) and `A=PRICE`.
+    pub fn exchange_commodities(&self, spec: &str, add_prices: bool, moment: Option<DateTime>) -> Result<Value> {
+        use crate::commodity::Commodity;
+        if let Value::Sequence(s) = self {
+            return Ok(Value::Sequence(
+                s.iter().map(|v| v.exchange_commodities(spec, add_prices, moment)).collect::<Result<_>>()?,
+            ));
+        }
+        if !spec.contains([',', '=', ':']) {
+            return self.market_value(moment, Some(&crate::pool::find_or_create(spec)));
+        }
+        let mut comms: Vec<Commodity> = Vec::new();
+        let mut sources: Vec<Option<Commodity>> = Vec::new();
+        let mut force: Vec<bool> = Vec::new();
+        for name in spec.split(',') {
+            let (source_name, target_name) = match name.find(':') {
+                Some(i) => (&name[..i], &name[i + 1..]),
+                None => ("", name),
+            };
+            let forced = target_name.ends_with('!');
+            let expr_name = if forced { &target_name[..target_name.len() - 1] } else { target_name };
+            let comm = crate::pool::parse_price_expression(expr_name, add_prices, moment).map_err(amt_err)?;
+            comms.push(comm.referent());
+            force.push(forced);
+            sources.push(if source_name.is_empty() {
+                None
+            } else {
+                crate::pool::find(source_name).map(|c| c.referent())
+            });
+        }
+        let should_convert = |index: usize, comm: &Commodity| match &sources[index] {
+            Some(src) => comm.referent() == *src,
+            None => force[index] || !comms.contains(&comm.referent()),
+        };
+        for (index, target) in comms.iter().enumerate() {
+            match self {
+                Value::Amount(a) => {
+                    if should_convert(index, &a.commodity_or_null()) {
+                        if let Some(v) = a.value(moment, Some(target)) {
+                            return Ok(Value::Amount(v));
+                        }
+                    }
+                }
+                Value::Balance(b) => {
+                    let mut temp = Balance::new();
+                    let mut repriced = false;
+                    for a in b.amounts() {
+                        if !should_convert(index, &a.commodity_or_null()) {
+                            temp.add_amount(a).map_err(amt_err)?;
+                        } else if let Some(v) = a.value(moment, Some(target)) {
+                            temp.add_amount(&v).map_err(amt_err)?;
+                            repriced = true;
+                        } else {
+                            temp.add_amount(a).map_err(amt_err)?;
+                        }
+                    }
+                    if repriced {
+                        return Ok(Value::Balance(temp));
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(self.clone())
+    }
+
+    /// `value_t::display_rounded`: every amount rounded to its display precision; zero
+    /// entries stay in a balance.
+    pub fn display_rounded(&self) -> Result<Value> {
+        Ok(match self {
+            Value::Integer(_) => self.clone(),
+            Value::Amount(a) => Value::Amount(a.display_rounded()),
+            Value::Balance(b) => Value::Balance(b.map(|a| a.display_rounded())),
+            Value::Sequence(s) => Value::Sequence(s.iter().map(|v| v.display_rounded()).collect::<Result<_>>()?),
+            _ => {
+                add_error_context(&format!("While display-rounding {}:", self.dump(false)));
+                return Err(Error::new(format!("Cannot display-round {}", self.label())));
+            }
+        })
     }
 }
 
