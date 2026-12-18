@@ -13,13 +13,13 @@ use super::op::{Func, Op};
 const POST_NAMES: &[&str] = &[
     "a", "amount", "account", "account_base", "any", "all", "b", "code", "cost", "calculated", "commodity", "d",
     "date", "depth", "has_cost", "note", "p", "payee", "post", "price", "real", "virtual", "xact", "generated",
-    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date", "use_direct_amount", "datetime",
+    "total", "count", "index", "n", "N", "O", "R", "payee_changed", "display_account", "value_date", "use_direct_amount", "datetime", "parent",
 ];
 const XACT_NAMES: &[&str] = &["p", "payee", "code", "magnitude", "any", "all", "d", "date", "note"];
 const ITEM_NAMES: &[&str] = &[
     "actual", "L", "aux_date", "beg_line", "beg_pos", "cleared", "end_line", "end_pos", "effective_date", "filename",
     "has_tag", "has_meta", "meta", "pending", "primary_date", "status", "state", "seq", "tag", "uncleared", "uuid",
-    "comment", "note", "date", "d",
+    "comment", "note", "date", "d", "is_account", "parent",
 ];
 const ACCOUNT_NAMES: &[&str] = &[
     "amount", "account", "account_base", "depth", "has_tag", "has_meta", "meta", "tag", "note", "parent", "total",
@@ -290,7 +290,7 @@ fn call_obj(env: &mut Env, obj: ObjRef, name: &str, args: &mut CallArgs, locus: 
                 "post" => Value::Scope(Some(obj)),
                 "real" => Value::Bool(!post.has_flags(POST_VIRTUAL)),
                 "virtual" => Value::Bool(post.has_flags(POST_VIRTUAL) && !post.has_flags(POST_MUST_BALANCE)),
-                "xact" => Value::Scope(post.xact.map(ObjRef::Xact)),
+                "xact" | "parent" => Value::Scope(post.xact.map(ObjRef::Xact)),
                 "d" | "date" => Value::Date(j.post_date(pid)),
                 "datetime" => Value::DateTime(crate::datetime::DateTime::from_date(j.post_date(pid))),
                 "primary_date" | "actual_date" => Value::Date(j.post_primary_date(pid)),
@@ -398,6 +398,7 @@ fn item_fn(_j: &Journal, item: &Item, name: &str) -> Result<Value> {
         "uncleared" => Value::Bool(item.state == State::Uncleared),
         "status" | "state" => state_value(item.state),
         "actual" | "L" => Value::Bool(!item.has_any(crate::journal::item::ITEM_GENERATED)),
+        "is_account" | "parent" => Value::Bool(false),
         "note" | "comment" => item.note.clone().map(Value::String).unwrap_or(Value::Null),
         "d" | "date" | "primary_date" => item.date.map(Value::Date).unwrap_or(Value::Null),
         "aux_date" | "effective_date" => item.date_aux.map(Value::Date).unwrap_or(Value::Null),

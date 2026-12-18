@@ -286,11 +286,11 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
     if for_accounts_report && report.handled("only") {
         handler = Box::new(FilterPosts { option: "only", next: handler });
     }
-    // Balance reports revalue only under --unrealized, which is not ported yet.
-    if report.handled("revalued") && !for_accounts_report {
-        handler = Box::new(ChangedValuePosts::new(accounts.clone(), handler));
+    let unrealized = report.handled("unrealized");
+    if report.handled("revalued") && (!for_accounts_report || unrealized) {
+        handler = Box::new(ChangedValuePosts::new(accounts.clone(), for_accounts_report, unrealized, handler));
     }
-    let calc_running = !for_accounts_report;
+    let calc_running = !for_accounts_report || (report.handled("revalued") && unrealized);
     let display_total = report.opts.expr("display-total");
     let maintain = calc_running
         && display_total.exprs.is_empty()

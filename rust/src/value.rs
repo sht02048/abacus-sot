@@ -504,6 +504,16 @@ impl Value {
             (Value::Balance(_), Value::Balance(_)) => {
                 Some(Self::amount_cmp(&self.to_amount()?, &o.to_amount()?)? == Ordering::Less)
             }
+            (Value::Sequence(items), Value::Integer(_) | Value::Amount(_)) => {
+                let mut res = !items.is_empty();
+                for x in items {
+                    if !x.is_less_than(o)? {
+                        res = false;
+                        break;
+                    }
+                }
+                Some(res)
+            }
             (Value::String(a), Value::String(b)) => Some(a < b),
             (Value::Sequence(a), Value::Sequence(b)) => {
                 let mut res = None;
@@ -547,6 +557,14 @@ impl Value {
                     }
                 }
                 Ok(!none)
+            }
+            (Value::Sequence(items), Value::Integer(_) | Value::Amount(_)) => {
+                for x in items {
+                    if !x.is_greater_than(o)? {
+                        return Ok(false);
+                    }
+                }
+                Ok(!items.is_empty())
             }
             _ => match o.is_less_than(self) {
                 Ok(v) => Ok(v),

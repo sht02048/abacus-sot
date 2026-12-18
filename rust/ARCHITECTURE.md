@@ -117,7 +117,7 @@ std 만 쓴다(외부 crate·C 연결 금지). 동작의 정답은 `tests/fixtur
 
 ## 이어받을 때(10 이후)
 
-- 사슬에 아직 없는 것: balance 의 `--unrealized`(changed_value_posts 의 계정 보고 경로·cost baseline). `--inject` 는 `transfer::InjectPosts`(원본처럼 생성 posting 이 원래 계정 목록에 남아 balance 에 더해짐).
+- `--unrealized` 는 `revalue::ChangedValuePosts` 의 계정 보고 경로: `uses_cost_baseline` 이면 posting 마다 `cost_baseline` 을 더해 두었다가 flush 때 terminus 값과의 차를, 아니면 posting 사이 재평가 차를 `Equity:Unrealized Gains/Losses`(생성 계정, 방문 표시)에 반대 부호로 넣는다. 계정 보고에서도 이때는 running total 을 계산한다. `--inject` 는 `transfer::InjectPosts`(원본처럼 생성 posting 이 원래 계정 목록에 남아 balance 에 더해짐).
 - `--group-by` 는 `report::group::PostSplitter`(값 순서로 묶음, 묶음마다 새 안쪽 사슬, 누적이면 사슬 유지). 원본의 `clear()` 대신 사슬을 다시 만들므로 posts/print/목록 명령은 기본 handler 를 만드는 클로저를 넘긴다(`chain::posts_report_grouped`·`posts_report_quick_grouped`). 계정 보고는 공유 `FormatAccounts` 를 묶음 뒤(postflush)에 찍는다. 제목은 `Report::group_title` 에 두고 formatter 가 첫 줄을 쓸 때 `emit_group_title` 로 찍는다(print 는 flush 때 빈 줄만). `-X` 정렬 키 변환은 `sort::exchange_sort_values`.
 - `--payee-rewrite`·`--account-rewrite` 는 `transfer::RewritePosts`(늘 사슬에 있고 규칙이 없으면 그대로 넘김). `-H` 의 `nail_down` 은 report 함수로, commodity 에 계산된 `value_expr` annotation 을 붙인다. 그 식(과 `((expr))` lot)은 `cli::run` 이 꽂는 `expr::valuation_price` 훅으로 평가한다.
 - (14 에서 반영됨) 목록 네 명령은 `report::lists` + `command::run` 의 `Kind::Quick`. commodities 는 기호 문자열로 묶어(원본 `commodity_compare`) lot 이 기본 commodity 와 한 줄이 된다.
