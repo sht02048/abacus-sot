@@ -103,7 +103,7 @@ pub fn run(sess: &mut Session, name: &str, args: &[String]) -> Result<bool> {
         match kind {
             Kind::Posts(h) => posts_report(&mut cx, Box::new(h)),
             Kind::Accounts(h) => accounts_report(&mut cx, h),
-            Kind::Print => posts_report(&mut cx, Box::new(PrintXacts::new())),
+            Kind::Print => posts_report(&mut cx, Box::new(PrintXacts::raw(report.handled("raw")))),
             Kind::Quick(h) => posts_report_quick(&mut cx, h),
         }
     };

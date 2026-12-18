@@ -12,6 +12,7 @@ use crate::session::lexical_cast_int;
 use crate::times::DateInterval;
 use crate::value::Value;
 
+use super::anon::AnonymizePosts;
 use super::revalue::{shared_accounts, ChangedValuePosts, SharedAccounts};
 use super::filters::{handle_value_with_total, CollapsePosts, PostDate, RelatedPosts, SortPosts, SortXacts, TruncateXacts};
 use super::subtotal::{ByPayeePosts, DayOfWeekPosts, IntervalPosts, SubtotalPosts, Subtotals};
@@ -364,6 +365,9 @@ pub fn chain_post_handlers(base: Handler, report: &Report, for_accounts_report: 
 /// Builds the outer chain (`chain_pre_post_handlers`): the `--limit` predicate.
 pub fn chain_pre_post_handlers(base: Handler, report: &Report) -> Result<Handler> {
     let mut handler = base;
+    if report.handled("anon") {
+        handler = Box::new(AnonymizePosts::new(handler));
+    }
     if report.handled("pivot-only") && !report.handled("account") {
         handler = Box::new(TransferDetails::pivot(Element::AccountReplace, report.opts.str("pivot-only")?, handler)?);
     }

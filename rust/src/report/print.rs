@@ -1,6 +1,6 @@
 //! `print`: the matching transactions written back as journal text (`print.cc`).
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use crate::amount::{PRINT_NO_COMPUTED_ANNOTATIONS, PRINT_PRESERVE_TOTAL_COST, PRINT_RIGHT_JUSTIFY};
 use crate::datetime::Date;
@@ -270,15 +270,38 @@ fn print_xact(out: &mut String, j: &Journal, w: &Widths, xid: XactId) {
 }
 
 /// `print_xacts`: collects each displayed posting's transaction once, prints at flush.
+/// `raw` (`print --raw`) copies each transaction's source text instead.
 pub struct PrintXacts {
     xacts: Vec<XactId>,
     seen: HashSet<XactId>,
+    raw: bool,
 }
 
 impl PrintXacts {
     pub fn new() -> PrintXacts {
-        PrintXacts { xacts: Vec::new(), seen: HashSet::new() }
+        PrintXacts { xacts: Vec::new(), seen: HashSet::new(), raw: false }
     }
+
+    pub fn raw(raw: bool) -> PrintXacts {
+        PrintXacts { raw, ..PrintXacts::new() }
+    }
+}
+
+/// `print_item` without a prefix: the item's bytes from its source file, trailing line
+/// ends dropped.
+fn print_raw_item(out: &mut String, item: &Item, files: &mut HashMap<String, Option<Vec<u8>>>) {
+    let Some(pos) = &item.pos else { return };
+    if pos.pathname.is_empty() || pos.end_pos <= pos.beg_pos {
+        return;
+    }
+    let data = files.entry(pos.pathname.to_string()).or_insert_with(|| std::fs::read(&*pos.pathname).ok());
+    let Some(data) = data else { return };
+    let beg = (pos.beg_pos as usize).min(data.len());
+    let mut end = (pos.end_pos as usize).min(data.len());
+    while end > beg && matches!(data[end - 1], b'\n' | b'\r') {
+        end -= 1;
+    }
+    out.push_str(&String::from_utf8_lossy(&data[beg..end]));
 }
 
 impl Default for PrintXacts {
@@ -316,11 +339,17 @@ impl PostHandler for PrintXacts {
             generated: rep.handled("generated"),
             date_format: rep.handled("date-format").then(|| rep.opts.value("date-format").to_string()),
         };
+        let mut files = HashMap::new();
         for (i, &x) in self.xacts.iter().enumerate() {
             if i > 0 {
                 cx.out.push('\n');
             }
-            print_xact(cx.out, cx.journal, &w, x);
+            if self.raw {
+                print_raw_item(cx.out, &cx.journal.xacts[x].item, &mut files);
+                cx.out.push('\n');
+            } else {
+                print_xact(cx.out, cx.journal, &w, x);
+            }
         }
         Ok(())
     }

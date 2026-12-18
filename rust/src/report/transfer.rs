@@ -52,7 +52,7 @@ fn value_to_date(v: &Value) -> Result<Date> {
 
 /// `create_temp_account_from_path`: the first segment is found or made (temporary)
 /// below the master account, the rest below it.
-fn temp_account_from_path(cx: &mut Ctx, path: &str) -> Result<AccountId> {
+pub(super) fn temp_account_from_path(cx: &mut Ctx, path: &str) -> Result<AccountId> {
     let master = cx.journal.master;
     let mut account: Option<AccountId> = None;
     for name in path.split(':') {
@@ -83,6 +83,8 @@ impl PostHandler for TransferDetails {
     fn handle(&mut self, cx: &mut Ctx, post: PostId) -> Result<()> {
         let orig_xact = cx.journal.posts[post].xact.expect("posting in a transaction");
         let mut xact = cx.journal.xacts[orig_xact].clone();
+        // The original's transaction copy starts without postings.
+        xact.posts.clear();
         xact.item.flags |= ITEM_TEMP;
         xact.item.date = Some(cx.report.post_date(cx.journal, post));
         let xid = cx.journal.xacts.len();

@@ -6,6 +6,7 @@
 //! expression functions (`justify`, `scrub`, `display_total`, option values, ...).
 
 pub mod accounts;
+pub mod anon;
 pub mod args;
 pub mod chain;
 pub mod command;
