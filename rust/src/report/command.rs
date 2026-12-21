@@ -75,6 +75,10 @@ fn pipe_to_pager(pager: &str, text: &str) {
     let _ = std::io::stdout().flush();
     let parts: Vec<&str> = pager.split_whitespace().collect();
     let ok = match parts.split_first() {
+        Some((prog, _)) if !crate::cli::program_in_path(prog) => {
+            eprintln!("execvp: No such file or directory");
+            false
+        }
         Some((prog, args)) => match std::process::Command::new(prog).args(args).stdin(std::process::Stdio::piped()).spawn() {
             Ok(mut child) => {
                 if let Some(mut stdin) = child.stdin.take() {

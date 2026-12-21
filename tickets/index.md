@@ -27,6 +27,6 @@
 * [32 REPL(명령 없을 때)과 --script FILE](32-repl-and-script.md) - 닫힘, 의존: 01, 02
 * [33 --version 과 --help](33-version-and-help.md) - 닫힘, 의존: 02
 * [34 범위 밖 기능(Python·GPG) 거부](34-out-of-scope-rejection.md) - 닫힘, 의존: 01, 02
-* [90 Linux 빌드와 제출 확인](90-linux-build-and-submit.md) - 열림, 의존: 00
+* [90 Linux 빌드와 제출 확인](90-linux-build-and-submit.md) - 닫힘, 의존: 00
 
 * [questions.md](questions.md) - 원본 실행으로 답한 질문 기록

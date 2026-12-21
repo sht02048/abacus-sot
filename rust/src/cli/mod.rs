@@ -38,17 +38,25 @@ fn handle_debug_options(args: &[String]) -> Early {
     e
 }
 
+pub fn program_in_path(prog: &str) -> bool {
+    if prog.contains('/') {
+        return std::path::Path::new(prog).is_file();
+    }
+    let path = std::env::var("PATH").unwrap_or_else(|_| "/bin:/usr/bin".to_string());
+    path.split(':').any(|d| {
+        let d = if d.is_empty() { "." } else { d };
+        std::path::Path::new(d).join(prog).is_file()
+    })
+}
+
 /// `--help`: shows `man 1 abacus` and exits 0 whatever happens. A missing `man` is
 /// reported the way the original's forked child does, with `perror("execlp: man")`.
 pub fn visit_man_page() -> ! {
     let _ = std::io::stdout().flush();
-    match std::process::Command::new("man").args(["1", "abacus"]).status() {
-        Ok(_) => {}
-        Err(e) => {
-            let text = e.to_string();
-            let reason = text.split(" (os error").next().unwrap_or(&text);
-            let _ = writeln!(std::io::stderr(), "execlp: man: {}", reason);
-        }
+    if !program_in_path("man") {
+        let _ = writeln!(std::io::stderr(), "execlp: man: No such file or directory");
+    } else {
+        let _ = std::process::Command::new("man").args(["1", "abacus"]).status();
     }
     std::process::exit(0)
 }
